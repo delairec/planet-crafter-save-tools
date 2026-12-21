@@ -5,6 +5,8 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {load, resolve} from './hooks.js';
 
+/** @import {ResolveFnOutput} from 'node:module' */
+
 describe('Node source hooks', () => {
   /** @type {string} */
   let directory;
@@ -18,13 +20,13 @@ describe('Node source hooks', () => {
   });
 
   /**
-   * @returns {{nextResolve: (specifier: string, context: object) => Promise<object>, resolvedSpecifiers: string[]}}
+   * @returns {{nextResolve: (specifier: string, context: object) => ResolveFnOutput, resolvedSpecifiers: string[]}}
    */
   function createResolveRecorder() {
     /** @type {string[]} */
     const resolvedSpecifiers = [];
     return {
-      nextResolve: async (specifier) => {
+      nextResolve: (specifier) => {
         resolvedSpecifiers.push(specifier);
         return {url: specifier};
       },
@@ -40,7 +42,7 @@ describe('Node source hooks', () => {
       const {nextResolve, resolvedSpecifiers} = createResolveRecorder();
 
       // Act
-      await resolve('./MergeSaveFiles', {parentURL}, nextResolve);
+      resolve('./MergeSaveFiles', {parentURL}, nextResolve);
 
       // Assert
       expect(resolvedSpecifiers).toEqual([pathToFileURL(path.join(directory, 'MergeSaveFiles.ts')).href]);
@@ -55,7 +57,7 @@ describe('Node source hooks', () => {
       const {nextResolve, resolvedSpecifiers} = createResolveRecorder();
 
       // Act
-      await resolve('./parseSaveSections', {parentURL}, nextResolve);
+      resolve('./parseSaveSections', {parentURL}, nextResolve);
 
       // Assert
       expect(resolvedSpecifiers).toEqual([pathToFileURL(path.join(directory, 'parseSaveSections.js')).href]);
@@ -71,7 +73,7 @@ describe('Node source hooks', () => {
       const {nextResolve, resolvedSpecifiers} = createResolveRecorder();
 
       // Act
-      await resolve('./platform.js', {parentURL}, nextResolve);
+      resolve('./platform.js', {parentURL}, nextResolve);
 
       // Assert
       expect(resolvedSpecifiers).toEqual([pathToFileURL(path.join(directory, 'platform.js')).href]);
@@ -79,13 +81,13 @@ describe('Node source hooks', () => {
   });
 
   describe('When no file matches a relative specifier', () => {
-    it('should hand the specifier unchanged to the default resolver', async () => {
+    it('should hand the specifier unchanged to the default resolver', () => {
       // Arrange
       const parentURL = pathToFileURL(path.join(directory, 'merge-cli.js')).href;
       const {nextResolve, resolvedSpecifiers} = createResolveRecorder();
 
       // Act
-      await resolve('./missingModule', {parentURL}, nextResolve);
+      resolve('./missingModule', {parentURL}, nextResolve);
 
       // Assert
       expect(resolvedSpecifiers).toEqual(['./missingModule']);
@@ -93,13 +95,13 @@ describe('Node source hooks', () => {
   });
 
   describe('When the specifier is a package name', () => {
-    it('should hand it unchanged to the default resolver', async () => {
+    it('should hand it unchanged to the default resolver', () => {
       // Arrange
       const parentURL = pathToFileURL('/repository/packages/cli-merge/cli/merge-cli.js').href;
       const {nextResolve, resolvedSpecifiers} = createResolveRecorder();
 
       // Act
-      await resolve('core-mapping/controllers/MergeSaveFilesController', {parentURL}, nextResolve);
+      resolve('core-mapping/controllers/MergeSaveFilesController', {parentURL}, nextResolve);
 
       // Assert
       expect(resolvedSpecifiers).toEqual(['core-mapping/controllers/MergeSaveFilesController']);
@@ -111,10 +113,10 @@ describe('Node source hooks', () => {
       // Arrange
       const modulePath = path.join(directory, 'computeTerraformationSummary.ts');
       await fs.writeFile(modulePath, 'const total: number = 42;\n', 'utf8');
-      const nextLoad = async () => { throw new Error('the default loader must not be called'); };
+      const nextLoad = () => { throw new Error('the default loader must not be called'); };
 
       // Act
-      const result = await load(pathToFileURL(modulePath).href, {}, nextLoad);
+      const result = load(pathToFileURL(modulePath).href, {}, nextLoad);
 
       // Assert
       expect(result).toEqual({format: 'module', shortCircuit: true, source: 'const total = 42;\n'});
@@ -128,10 +130,10 @@ describe('Node source hooks', () => {
         "import {Summary} from './Summary';\nconst summarize = (summary: Summary): number => summary.total;\n",
         'utf8'
       );
-      const nextLoad = async () => { throw new Error('the default loader must not be called'); };
+      const nextLoad = () => { throw new Error('the default loader must not be called'); };
 
       // Act
-      const result = await load(pathToFileURL(modulePath).href, {}, nextLoad);
+      const result = load(pathToFileURL(modulePath).href, {}, nextLoad);
 
       // Assert
       expect(result).toEqual({
@@ -145,10 +147,10 @@ describe('Node source hooks', () => {
       // Arrange
       const modulePath = path.join(directory, 'MergeSaveFiles.ts');
       await fs.writeFile(modulePath, 'class MergeSaveFiles {\n  constructor(private readonly merger: object) {}\n}\n', 'utf8');
-      const nextLoad = async () => { throw new Error('the default loader must not be called'); };
+      const nextLoad = () => { throw new Error('the default loader must not be called'); };
 
       // Act
-      const result = await load(pathToFileURL(modulePath).href, {}, nextLoad);
+      const result = load(pathToFileURL(modulePath).href, {}, nextLoad);
 
       // Assert
       expect(result).toEqual({
@@ -160,18 +162,18 @@ describe('Node source hooks', () => {
   });
 
   describe('When the module is not a TypeScript file', () => {
-    it('should hand it unchanged to the default loader', async () => {
+    it('should hand it unchanged to the default loader', () => {
       // Arrange
       const url = pathToFileURL('/repository/packages/cli-merge/cli/merge-cli.js').href;
       /** @type {string[]} */
       const loadedUrls = [];
-      const nextLoad = async (loadedUrl) => {
+      const nextLoad = (loadedUrl) => {
         loadedUrls.push(loadedUrl);
         return {format: 'module', source: ''};
       };
 
       // Act
-      await load(url, {}, nextLoad);
+      load(url, {}, nextLoad);
 
       // Assert
       expect(loadedUrls).toEqual([url]);
