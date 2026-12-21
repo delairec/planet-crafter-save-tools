@@ -123,6 +123,25 @@ describe('Merge terraformation levels', () => {
       expect(result[0]?.unitPurificationLevel).toBe(500.0);
     });
   });
+  describe('When neither save carries the fields release 2.210 adds', () => {
+    it('should leave them out of the merged level, as its format lacks them', () => {
+      // Arrange
+      const levelA = createTerraformationLevelEntry({planetId: 'Prime', unitOxygenLevel: 10.0});
+      const levelB = createTerraformationLevelEntry({planetId: 'Prime', unitOxygenLevel: 20.0});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel).toStrictEqual({
+        planetId: 'Prime',
+        unitOxygenLevel: 20.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0,
+        unitPlantsLevel: 400.0, unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0,
+        unitPurificationLevel: 700.0
+      });
+    });
+  });
+
   describe('When both saves carry the magnetic stabilization level of the same planet', () => {
     it('should take the higher magnetic stabilization level', () => {
       // Arrange
