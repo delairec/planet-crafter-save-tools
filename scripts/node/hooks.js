@@ -1,29 +1,18 @@
-import {access, readFile} from 'node:fs/promises';
+import {existsSync, readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {transform} from 'esbuild';
+import {transformSync} from 'esbuild';
+
+/** @import {LoadFnOutput, ResolveFnOutput} from 'node:module' */
 
 const SOURCE_EXTENSIONS = ['', '.ts', '.js'];
 
 /**
- * @param {string} url
- * @returns {Promise<boolean>}
- */
-async function fileExists(url) {
-  try {
-    await access(fileURLToPath(url));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/**
  * @param {string} specifier
  * @param {{parentURL?: string}} context
- * @param {(specifier: string, context: object) => Promise<object>} nextResolve
- * @returns {Promise<object>}
+ * @param {(specifier: string, context: object) => ResolveFnOutput} nextResolve
+ * @returns {ResolveFnOutput}
  */
-export async function resolve(specifier, context, nextResolve) {
+export function resolve(specifier, context, nextResolve) {
   if (!specifier.startsWith('.') || !context.parentURL) {
     return nextResolve(specifier, context);
   }
@@ -31,7 +20,7 @@ export async function resolve(specifier, context, nextResolve) {
   for (const extension of SOURCE_EXTENSIONS) {
     const candidate = new URL(specifier + extension, context.parentURL).href;
 
-    if (await fileExists(candidate)) {
+    if (existsSync(fileURLToPath(candidate))) {
       return nextResolve(candidate, context);
     }
   }
@@ -42,16 +31,16 @@ export async function resolve(specifier, context, nextResolve) {
 /**
  * @param {string} url
  * @param {object} context
- * @param {(url: string, context: object) => Promise<object>} nextLoad
- * @returns {Promise<object>}
+ * @param {(url: string, context: object) => LoadFnOutput} nextLoad
+ * @returns {LoadFnOutput}
  */
-export async function load(url, context, nextLoad) {
+export function load(url, context, nextLoad) {
   if (!url.endsWith('.ts')) {
     return nextLoad(url, context);
   }
 
-  const typeScriptSource = await readFile(fileURLToPath(url), 'utf8');
-  const {code} = await transform(typeScriptSource, {loader: 'ts', format: 'esm', sourcefile: fileURLToPath(url)});
+  const typeScriptSource = readFileSync(fileURLToPath(url), 'utf8');
+  const {code} = transformSync(typeScriptSource, {loader: 'ts', format: 'esm', sourcefile: fileURLToPath(url)});
 
   return {format: 'module', shortCircuit: true, source: code};
 }

@@ -504,12 +504,15 @@ DECISION NodeCommandsRunSourcesThroughModuleHooks
 	SPEC "Node commands run the repository sources through Node module customization hooks,"
 		+ "installed by one registration module that nothing else loads"
 		IMPL "scripts/node/hooks.js"
-		IMPL "scripts/node/register.js::register('./hooks.js', import.meta.url);"
+		IMPL "scripts/node/register.js::registerHooks({resolve, load});"
 	REJECTED "Bundling the sources with the Bun tooling: the Node fallback would depend on Bun"
 	REJECTED "Committing a bundle"
 	REJECTED "Maintaining source rules by hand: 112 non-conforming files"
+	REJECTED "Asynchronous hooks installed by module.register: Node deprecates it (DEP0205), and"
+		+ "its warning on stderr precedes the one-line failure of every Node command"
 	SOURCE "Pull request"
 		PR 34
+		PR 295
 
 DECISION NpmIsSupportedForUsersNotForTheProject
 	SPEC "The workspace declares explicit version ranges rather than catalog references, a shared"
