@@ -3171,4 +3171,13 @@ TASK FIX197
 			+ "show it after purification, in teslas"
 		IMPL "packages/ui-save-manager/e2e/display-overview.e2e.ts::should list it on the card of"
 			+ "the planet after purification, in teslas"
+	SPEC "the energy table holds the energy of every world object of release 2.210, the world"
+		+ "objects it adds included, each with a label; no earlier release needs a table of its own"
+		+ "for it, since 2.210 changes no value of 2.102"
+		IMPL "packages/data-energy/energyLevels.json::PlasmaCollector4"
+		IMPL "packages/data-world-objects/worldObjectLabels.json::PlasmaCollector4"
+		IMPL "packages/core-mapping/src/display/domain/worldObjectNames.ts::'PlasmaCollector4'"
+		IMPL "packages/core-mapping/src/display/infrastructure/EnergyLevelsReaderService.spec.ts::should"
+			+ "charge %s, a world object grouped as an energy consumer"
+		REF @DECISION.TheEnergyOfASaveTakesTheValuesOfItsRelease
 	DELIVERED_BY 294

@@ -2879,6 +2879,14 @@ DECISION TheEnergyOfASaveTakesTheValuesOfItsRelease
 	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
 		+ "leaves"
 		PR 241
+	SOURCE "Game asset resources.assets of release 2.210, Steam build 27444506, read on 2026-12-21:"
+		+ "the serialized unitGenerationEnergy of its GroupDataConstructible objects equals every"
+		+ "row of the energy table but DeparturePlatformHumble, which names no group and which"
+		+ "JSONExport renames DeparturePlatform when it loads a save, and adds LaunchPlatform2,"
+		+ "MagnetarWaterCollector1, MagnetismCraftStation1, PlasmaCollector1 to 4 and"
+		+ "ScreenMagnetism1; 2.210 thus needs no table for 2.102"
+		REF @GAME_RELEASE.2.210
+		PR 294
 
 DECISION TheConsumptionModifierIsAppliedByThePlanetEnergyGrid
 	SPEC "PlanetEnergyGrid multiplies each base consumption level by modifierPowerConsumption once,"
