@@ -4957,4 +4957,5 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 		+ "constructs a fresh entry with"
 		REF @DECISION.MissingPlayerFieldsAreWrittenAsZero
 	SOURCE "Ruled while delivering FIX197 on 2026-12-21, from the assembly of release 2.210"
+		PR 294
 		REF @GAME_RELEASE.2.210
