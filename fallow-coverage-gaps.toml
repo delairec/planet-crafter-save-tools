@@ -1,5 +1,8 @@
 # Every module exempt from the coverage-gaps rule of fallow.toml, one entry per module with the test that reaches it
 # (@DECISION.ACoverageGapExemptionIsATestRootDeclaredInOneFile, @LIMITATION.ARuntimeReachedModuleEscapesTheStaticCoverageGate).
+# A config that fallow.toml extends: an inline plugin declares the exempt modules test roots, and the workspace settings
+# below switch off the built-in entry patterns that would keep the same modules runtime roots.
+[[framework]]
 name = "coverage-gap-exemptions"
 # A plugin with no enabler is never active; fallow is the one dependency every run of it has.
 enablers = ["fallow"]
@@ -27,4 +30,14 @@ entryPoints = [
     # Type declarations only, no runtime code for a test to reach.
     "packages/core-mapping/src/save/infrastructure/wireFormat/jsonSourceTextAccess.d.ts",
     "packages/shared-platforms/RuntimePlatform.ts",
+]
+
+# The SolidStart plugin of fallow 3.42 and later makes the entries, the application and the file routes runtime roots
+# and credits their default exports, which no test imports; switched off here so that they stay the test roots above.
+[workspaces.settings."packages/ui-save-manager"]
+ignorePluginEntries = [
+    "src/entry-client.{tsx,jsx}",
+    "src/entry-server.{tsx,jsx}",
+    "src/app.{tsx,jsx}",
+    "src/routes/**/*.{js,jsx,ts,tsx}",
 ]

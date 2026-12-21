@@ -23,14 +23,12 @@ entry = [
     "scripts/release/*.spec.ts",
     "packages/**/*.spec.js",
     "packages/**/*.spec.ts",
-    "testSetup.ts",
-    "packages/*/testSetup.ts",
     "testIsolation.spec.ts",
 ]
 
 # The modules exempt from coverage-gaps, declared test roots in this one file
 # (@DECISION.ACoverageGapExemptionIsATestRootDeclaredInOneFile, @LIMITATION.ARuntimeReachedModuleEscapesTheStaticCoverageGate).
-plugins = ["fallow-coverage-gaps.toml"]
+extends = ["fallow-coverage-gaps.toml"]
 
 ignorePatterns = [
     "output/**",
