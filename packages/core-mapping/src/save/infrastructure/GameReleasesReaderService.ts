@@ -6,6 +6,7 @@ import playersSchema from "./wireFormat/schemas/section2-players.schema.json" wi
 import playersOf2210Schema from "./wireFormat/schemas/section2-players-2210.schema.json" with {type: 'json'};
 import {findSaveFileSchema} from "./validateSchemas.js";
 import {resolveSectionIndexes} from "./wireFormat/sectionIndexes.js";
+import {findCarriedRelease} from "./wireFormat/gameReleases.js";
 import {GameReleasesReaderPort} from "../application/ports/GameReleasesReaderPort";
 import {GameReleaseValueObject} from "../domain/valueObjects/GameReleaseValueObject";
 import {SaveFormatFields} from "../domain/save/SaveFormatFields";
@@ -25,9 +26,8 @@ export class GameReleasesReaderService implements GameReleasesReaderPort {
   }
 }
 
-function mapGameReleaseRow({release, splitPartsCount, terraformationLevelMarker}: GameReleaseRow, _index: number, gameReleaseRows: readonly GameReleaseRow[]): GameReleaseValueObject {
-  const firstRowOfFormat = gameReleaseRows.find((row) => row.splitPartsCount === splitPartsCount && row.terraformationLevelMarker === terraformationLevelMarker);
-  const format = (firstRowOfFormat as GameReleaseRow).release;
+function mapGameReleaseRow({release, splitPartsCount, terraformationLevelMarker}: GameReleaseRow): GameReleaseValueObject {
+  const format = findCarriedRelease(splitPartsCount, terraformationLevelMarker === undefined ? [] : [terraformationLevelMarker]) as string;
 
   return {release, format, formatFields: readFormatFields(format)};
 }
