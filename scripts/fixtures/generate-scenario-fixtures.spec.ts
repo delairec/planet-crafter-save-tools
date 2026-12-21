@@ -95,4 +95,14 @@ describe('SCENARIO_FIXTURES', () => {
       expect(content).toContain('"version":"2.103"');
     });
   });
+
+  describe('When it generates the magnetic stabilization fixture', () => {
+    it('should carry the level on Magnetaris, the planet that has the unit, in the format of game 2.210', () => {
+      // Act
+      const content = SCENARIO_FIXTURES.find(({fileName}) => fileName === 'magnetic-stabilization_valid.json')?.generateContent();
+
+      // Assert
+      expect(content).toContain('{"planetId":"Magnetaris","unitOxygenLevel":100.0,"unitHeatLevel":200.0,"unitPressureLevel":300.0,"unitPlantsLevel":400.0,"unitInsectsLevel":500.0,"unitAnimalsLevel":600.0,"unitPurificationLevel":-3.4028234663852887e38,"unitMagneticStabilizationLevel":800.0,"specificUnlocks":false}');
+    });
+  });
 });
