@@ -1,15 +1,10 @@
 /** @import { Player, Inventory, SaveConfiguration, GlobalMetadata, TerraformationLevel, Statistics, WorldObject, MailboxMessage, TerrainLayer, WorldEvent } from '../gameDefinitions' */
 
-// Single source of the factories building the individual records of a save file, in business
-// language. No other testing module defines or re-exports them: `createFakeSaveContent.js` renders
-// them as a save string, `createFakeParsedSave.js` as already parsed sections.
+/** @typedef {'2.004' | '2.210'} RecordFormatRelease */
 
-/**
- * @param {Partial<Player>} overrides
- * @returns {Player}
- */
-export function createPlayer(overrides = {}) {
-  return {
+/** @type {Readonly<Record<RecordFormatRelease, Player>>} */
+const PLAYER_OF_FORMAT_RELEASE = {
+  '2.004': {
     id: '76561190000000001',
     name: 'Nikowa',
     inventoryId: 44,
@@ -24,9 +19,34 @@ export function createPlayer(overrides = {}) {
     planetId: 'Toxicity',
     cameraView: 0,
     totalCraftedObjects: 1820,
+    totalTerraTokenEarned: 9000
+  },
+  '2.210': {
+    id: '76561190000000001',
+    name: 'Nikowa',
+    inventoryId: 44,
+    equipmentId: 45,
+    playerPosition: '1751.865,472.58,-1106.104',
+    playerRotation: '0,0.5740051,0,-0.8188518',
+    playerGaugeOxygen: 280.0,
+    playerGaugeThirst: 96.3858642578125,
+    playerGaugeHealth: 72.67363739013672,
+    playerGaugeDamages: 0.0,
+    host: true,
+    planetId: 'Toxicity',
+    totalCraftedObjects: 1820,
     totalTerraTokenEarned: 9000,
-    ...overrides
-  };
+    cameraView: 0
+  }
+};
+
+/**
+ * @param {Partial<Player>} overrides
+ * @param {RecordFormatRelease} formatRelease
+ * @returns {Player}
+ */
+export function createPlayer(overrides = {}, formatRelease = '2.004') {
+  return {...PLAYER_OF_FORMAT_RELEASE[formatRelease], ...overrides};
 }
 
 /**
@@ -94,12 +114,19 @@ export function createGlobalMetadata(overrides = {}) {
   };
 }
 
-/**
- * @param {Partial<TerraformationLevel>} overrides
- * @returns {TerraformationLevel}
- */
-export function createTerraformationLevel(overrides = {}) {
-  return {
+/** @type {Readonly<Record<RecordFormatRelease, TerraformationLevel>>} */
+const TERRAFORMATION_LEVEL_OF_FORMAT_RELEASE = {
+  '2.004': {
+    planetId: 'Toxicity',
+    unitOxygenLevel: 100.0,
+    unitHeatLevel: 200.0,
+    unitPressureLevel: 300.0,
+    unitPlantsLevel: 400.0,
+    unitInsectsLevel: 500.0,
+    unitAnimalsLevel: 600.0,
+    unitPurificationLevel: 700.0
+  },
+  '2.210': {
     planetId: 'Toxicity',
     unitOxygenLevel: 100.0,
     unitHeatLevel: 200.0,
@@ -108,8 +135,18 @@ export function createTerraformationLevel(overrides = {}) {
     unitInsectsLevel: 500.0,
     unitAnimalsLevel: 600.0,
     unitPurificationLevel: 700.0,
-    ...overrides
-  };
+    unitMagneticStabilizationLevel: 800.0,
+    specificUnlocks: false
+  }
+};
+
+/**
+ * @param {Partial<TerraformationLevel>} overrides
+ * @param {RecordFormatRelease} formatRelease
+ * @returns {TerraformationLevel}
+ */
+export function createTerraformationLevel(overrides = {}, formatRelease = '2.004') {
+  return {...TERRAFORMATION_LEVEL_OF_FORMAT_RELEASE[formatRelease], ...overrides};
 }
 
 /**
@@ -126,8 +163,6 @@ export function createStatistics(overrides = {}) {
 }
 
 /**
- * A world object carried in an inventory: only the two fields every world object holds. A placed
- * machine adds its `pos` and its `planet` through the overrides.
  * @param {Partial<WorldObject>} overrides
  * @returns {WorldObject}
  */
@@ -163,50 +198,6 @@ export function createTerrainLayer(overrides = {}) {
     colorCustom: '1-1-1-1',
     colorBaseLerp: 100,
     colorCustomLerp: 0,
-    ...overrides
-  };
-}
-/**
- * @param {Partial<TerraformationLevel>} overrides
- * @returns {TerraformationLevel}
- */
-export function createTerraformationLevelOf2210(overrides = {}) {
-  return {
-    planetId: 'Toxicity',
-    unitOxygenLevel: 100.0,
-    unitHeatLevel: 200.0,
-    unitPressureLevel: 300.0,
-    unitPlantsLevel: 400.0,
-    unitInsectsLevel: 500.0,
-    unitAnimalsLevel: 600.0,
-    unitPurificationLevel: 700.0,
-    unitMagneticStabilizationLevel: 800.0,
-    specificUnlocks: false,
-    ...overrides
-  };
-}
-
-/**
- * @param {Partial<Player>} overrides
- * @returns {Player}
- */
-export function createPlayerOf2210(overrides = {}) {
-  return {
-    id: '76561190000000001',
-    name: 'Nikowa',
-    inventoryId: 44,
-    equipmentId: 45,
-    playerPosition: '1751.865,472.58,-1106.104',
-    playerRotation: '0,0.5740051,0,-0.8188518',
-    playerGaugeOxygen: 280.0,
-    playerGaugeThirst: 96.3858642578125,
-    playerGaugeHealth: 72.67363739013672,
-    playerGaugeDamages: 0.0,
-    host: true,
-    planetId: 'Toxicity',
-    totalCraftedObjects: 1820,
-    totalTerraTokenEarned: 9000,
-    cameraView: 0,
     ...overrides
   };
 }

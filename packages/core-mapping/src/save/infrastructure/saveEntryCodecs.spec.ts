@@ -4,9 +4,7 @@ import {
   createGlobalMetadata,
   createInventory,
   createPlayer,
-  createPlayerOf2210,
   createTerraformationLevel,
-  createTerraformationLevelOf2210,
   createWorldObject
 } from './wireFormat/testing/createSaveRecords.js';
 import {
@@ -248,11 +246,11 @@ describe('Save entry codecs', () => {
     });
   });
   describe('When a terraformation level of 2.210 carries float.MinValue for the units the planet does not have', () => {
-    const levelWithoutUnits = createTerraformationLevelOf2210({
+    const levelWithoutUnits = createTerraformationLevel({
       planetId: 'Prime',
       unitPurificationLevel: -3.4028234663852887e38,
       unitMagneticStabilizationLevel: -3.4028234663852887e38
-    });
+    }, '2.210');
 
     it('should hand over its terraformation level without a purification level nor a magnetic stabilization level', () => {
       // Act
@@ -276,7 +274,7 @@ describe('Save entry codecs', () => {
   describe('When a player of 2.210 carries the damages gauge', () => {
     it('should write it back byte for byte', () => {
       // Act
-      const text = writeBack(createPlayerOf2210(), PLAYER_CODEC);
+      const text = writeBack(createPlayer({}, '2.210'), PLAYER_CODEC);
 
       // Assert
       expect(text).toBe('{"id":"76561190000000001","name":"Nikowa","inventoryId":44,"equipmentId":45,'

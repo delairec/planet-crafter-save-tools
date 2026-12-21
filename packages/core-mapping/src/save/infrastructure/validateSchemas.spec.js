@@ -6,7 +6,7 @@ import {UnknownSaveFormatReleaseError} from './errors/UnknownSaveFormatReleaseEr
 import {VALIDATION_ISSUE_CODES} from '../domain/validation/validationIssueCodes.ts';
 import {LEGACY_TERRAIN_LAYERS_SECTION_INDEX, PLAYERS_SECTION_INDEX, RESERVED_TRAILING_SECTION_INDEX, STATISTICS_SECTION_INDEX, WORLD_OBJECTS_SECTION_INDEX} from './wireFormat/sectionIndexes.js';
 import {createFakeParsedSave} from './wireFormat/testing/createFakeParsedSave.js';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
 import {createPlayer, createTerrainLayer, createWorldEvent, createWorldObject} from './wireFormat/testing/createSaveRecords.js';
 import {parseSaveSections} from './wireFormat/parseSaveSections.js';
 
@@ -48,7 +48,7 @@ describe('validateSchemas', () => {
   describe('When the save carries the format of 1.618', () => {
     it('should validate its twelve parts, the Terrain Layers section included, without an issue the format alone produces', () => {
       // Arrange
-      const {sections} = parseSaveSections(createLegacyFakeSaveContent());
+      const {sections} = parseSaveSections(createFakeSaveContent({}, '1.618'));
 
       // Act
       const issues = validateSchemas(sections, '1.618');

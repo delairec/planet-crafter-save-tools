@@ -7,8 +7,7 @@ import {
   createPlayerEntry,
   createSaveConfigurationEntry,
   createStatisticsEntry,
-  createTerraformationLevelEntry,
-  createTerraformationLevelEntryOf2210
+  createTerraformationLevelEntry
 } from '../../save/testing/createSaveEntries';
 import {SaveSectionsMapperService} from './SaveSectionsMapperService';
 import {createSaveSections} from '../../save/testing/createSaveSections';
@@ -400,7 +399,7 @@ describe('SaveSectionsMapperService', () => {
   describe('When the terraformation levels carry the magnetic stabilization level', () => {
     it('should hand it to the terraformation level', () => {
       // Arrange
-      const service = new SaveSectionsMapperService(createSaveSections({terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime'})]}));
+      const service = new SaveSectionsMapperService(createSaveSections({terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'}, '2.210')]}));
 
       // Act
       const [level] = service.getTerraformationLevels();

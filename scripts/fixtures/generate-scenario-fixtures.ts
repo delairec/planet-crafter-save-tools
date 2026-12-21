@@ -1,6 +1,6 @@
 import {writeFile} from 'node:fs/promises';
 import {runAsEntryPointWith} from '../common/runAsEntryPointWith.ts';
-import {createFakeSaveContent, createFakeSaveContentOf2210, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
 import {
   createEquipment,
   createGlobalMetadata,
@@ -104,10 +104,10 @@ export const SCENARIO_FIXTURES: ScenarioFixture[] = [
   {fileName: 'baseline_valid.json', generateContent: () => createFakeSaveContent()},
   {fileName: 'other-player_valid.json', generateContent: generateOtherPlayerContent},
   {fileName: 'negative-gauge_invalid.json', generateContent: () => createFakeSaveContent({players: [createPlayer({playerGaugeToxic: -1})]})},
-  {fileName: 'legacy-format_valid.json', generateContent: () => createLegacyFakeSaveContent()},
+  {fileName: 'legacy-format_valid.json', generateContent: () => createFakeSaveContent({}, '1.618')},
   {fileName: 'skeo-update_valid.json', generateContent: generateSkeoUpdateContent},
   {fileName: 'energy-consumption_valid.json', generateContent: generateEnergyConsumptionContent},
-  {fileName: 'magnetic-stabilization_valid.json', generateContent: () => createFakeSaveContentOf2210()}
+  {fileName: 'magnetic-stabilization_valid.json', generateContent: () => createFakeSaveContent({}, '2.210')}
 ];
 
 export function resolveScenarioFixturePath(fileName: string): string {

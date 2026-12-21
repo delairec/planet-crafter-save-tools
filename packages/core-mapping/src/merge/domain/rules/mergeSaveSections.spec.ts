@@ -2,10 +2,8 @@ import {describe, expect, it} from 'bun:test';
 import {mergeSaveSections} from './mergeSaveSections';
 import {
   createPlayerEntry,
-  createPlayerEntryOf2210,
   createSaveConfigurationEntry,
   createTerraformationLevelEntry,
-  createTerraformationLevelEntryOf2210,
   createTerrainLayerEntry
 } from '../../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../../save/testing/createSaveSections';
@@ -150,8 +148,8 @@ describe('Merge saves', () => {
   describe('When a save of 2.103 is merged with a save of 2.210', () => {
     const levelOf2103 = createTerraformationLevelEntry({planetId: 'Prime'});
     const playerOf2103 = createPlayerEntry({id: '76561190000000001', name: 'Nikowa', host: true});
-    const levelOf2210 = createTerraformationLevelEntryOf2210({planetId: 'Aqualis', specificUnlocks: true});
-    const playerOf2210 = createPlayerEntryOf2210({id: '76561190000000007', name: 'Sakia', host: false, inventoryId: 50, equipmentId: 51});
+    const levelOf2210 = createTerraformationLevelEntry({planetId: 'Aqualis', specificUnlocks: true}, '2.210');
+    const playerOf2210 = createPlayerEntry({id: '76561190000000007', name: 'Sakia', host: false, inventoryId: 50, equipmentId: 51}, '2.210');
     const saveOf2103 = createSaveSections({formatRelease: '2.004', terraformationLevels: [levelOf2103], players: [playerOf2103]});
     const saveOf2210 = createSaveSections({formatRelease: '2.210', terraformationLevels: [levelOf2210], players: [playerOf2210]});
 
@@ -161,7 +159,7 @@ describe('Merge saves', () => {
 
       // Assert
       expect(result.sections.terraformationLevels).toEqual([
-        createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: 0, specificUnlocks: false}),
+        createTerraformationLevelEntry({planetId: 'Prime', unitMagneticStabilizationLevel: 0, specificUnlocks: false}, '2.210'),
         levelOf2210
       ]);
     });
@@ -221,16 +219,16 @@ describe('Merge saves', () => {
   describe('When two saves of 2.210 are merged', () => {
     it('should keep the fields of 2.210 and report nothing', () => {
       // Arrange
-      const saveA = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime'})], players: [createPlayerEntryOf2210()]});
-      const saveB = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: true})], players: [createPlayerEntryOf2210()]});
+      const saveA = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'}, '2.210')], players: [createPlayerEntry({}, '2.210')]});
+      const saveB = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime', specificUnlocks: true}, '2.210')], players: [createPlayerEntry({}, '2.210')]});
 
       // Act
       const result = mergeSaveSections(saveA, saveB, mergeOptions);
 
       // Assert
       expect([result.sections.terraformationLevels, result.sections.players.fromSaveA, result.warnings]).toEqual([
-        [createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: true})],
-        [createPlayerEntryOf2210()],
+        [createTerraformationLevelEntry({planetId: 'Prime', specificUnlocks: true}, '2.210')],
+        [createPlayerEntry({}, '2.210')],
         []
       ]);
     });

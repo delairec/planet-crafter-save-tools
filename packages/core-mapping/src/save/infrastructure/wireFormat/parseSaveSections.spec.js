@@ -2,10 +2,9 @@ import {describe, it, expect} from 'bun:test';
 import {parseSaveSections} from './parseSaveSections.js';
 import {createFakeSaveString, createLegacyFakeSaveString} from './testing/createFakeSaveString.js';
 import {
-  createPlayerOf2210,
   createSaveConfiguration,
-  createTerraformationLevel,
-  createTerraformationLevelOf2210
+  createPlayer,
+  createTerraformationLevel
 } from './testing/createSaveRecords.js';
 import {
   GLOBAL_METADATA_SECTION_INDEX,
@@ -413,7 +412,7 @@ describe('parseSaveSections', () => {
   describe('When the terraformation levels carry the magnetic stabilization level', () => {
     it('should name 2.210 as the release whose format it carries', () => {
       // Arrange
-      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevelOf2210()], players: [createPlayerOf2210()]});
+      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevel({}, '2.210')], players: [createPlayer({}, '2.210')]});
 
       // Act
       const {formatRelease} = parseSaveSections(save);
@@ -426,7 +425,7 @@ describe('parseSaveSections', () => {
   describe('When the terraformation levels carry no magnetic stabilization level', () => {
     it('should name 2.004 as the release whose format it carries, whatever its players carry', () => {
       // Arrange
-      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevel()], players: [createPlayerOf2210()]});
+      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevel()], players: [createPlayer({}, '2.210')]});
 
       // Act
       const {formatRelease} = parseSaveSections(save);

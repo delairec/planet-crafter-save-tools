@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'bun:test';
 import {SaveValidatorService} from './SaveValidatorService';
 import {VALIDATION_ISSUE_CODES} from '../domain/validation/validationIssueCodes';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
 import {createSaveConfiguration, createWorldObject} from './wireFormat/testing/createSaveRecords.js';
 
 describe('SaveValidatorService', () => {
@@ -59,7 +59,7 @@ describe('SaveValidatorService', () => {
     it('should return a valid result reporting the legacy save format warning', () => {
       // Arrange
       const service = new SaveValidatorService();
-      const content = createLegacyFakeSaveContent();
+      const content = createFakeSaveContent({}, '1.618');
 
       // Act
       const result = service.validate(content);

@@ -1,7 +1,7 @@
 import {runAsEntryPointWith} from '../common/runAsEntryPointWith.ts';
 import {writeSaveFixtures, type SaveFixture} from './writeSaveFixtures.ts';
 import {appendUnreadablePlayerEntry} from './appendUnreadablePlayerEntry.ts';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
 import {
   createGlobalMetadata,
   createSaveConfiguration,
@@ -42,14 +42,14 @@ export const MERGE_CLI_FIXTURES: SaveFixture[] = [
   {fileName: 'terra-tokens-20_valid.json', generateContent: () => generateContentHoldingTerraTokens(20)},
   {
     fileName: 'legacy-format-terra-tokens-10_valid.json',
-    generateContent: () => createLegacyFakeSaveContent({globalMetadata: createGlobalMetadata({terraTokens: 10, allTimeTerraTokens: 10})})
+    generateContent: () => createFakeSaveContent({globalMetadata: createGlobalMetadata({terraTokens: 10, allTimeTerraTokens: 10})}, '1.618')
   },
   {fileName: 'unreadable-player-entry_invalid.json', generateContent: () => appendUnreadablePlayerEntry(generateContentHoldingTerraTokens(10))},
   {fileName: 'no-global-metadata_invalid.json', generateContent: generateContentWithoutGlobalMetadata},
   {fileName: 'deprecated-group-ids_valid.json', generateContent: generateContentCarryingDeprecatedGroupIds},
   {
     fileName: 'legacy-format-current-group-ids_valid.json',
-    generateContent: () => createLegacyFakeSaveContent({worldObjects: WORLD_OBJECTS_WITHOUT_DEPRECATED_GROUP_ID})
+    generateContent: () => createFakeSaveContent({worldObjects: WORLD_OBJECTS_WITHOUT_DEPRECATED_GROUP_ID}, '1.618')
   },
   {fileName: 'current-group-ids_valid.json', generateContent: () => createFakeSaveContent({worldObjects: WORLD_OBJECTS_WITHOUT_DEPRECATED_GROUP_ID})},
   {
@@ -63,7 +63,7 @@ export const MERGE_CLI_FIXTURES: SaveFixture[] = [
   {fileName: 'unlocks-group-b_valid.json', generateContent: () => generateContentUnlockingOnly(GROUP_UNLOCKED_BY_SAVE_B_ONLY)},
   {
     fileName: 'legacy-format-unlocks-group-a_valid.json',
-    generateContent: () => createLegacyFakeSaveContent({globalMetadata: createGlobalMetadata({unlockedGroups: GROUP_UNLOCKED_BY_SAVE_A_ONLY})})
+    generateContent: () => createFakeSaveContent({globalMetadata: createGlobalMetadata({unlockedGroups: GROUP_UNLOCKED_BY_SAVE_A_ONLY})}, '1.618')
   }
 ];
 

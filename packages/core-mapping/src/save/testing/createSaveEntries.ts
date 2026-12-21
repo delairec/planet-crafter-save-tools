@@ -8,8 +8,10 @@ import {TerraformationLevelEntry} from '../domain/save/TerraformationLevelEntry'
 import {TerrainLayerEntry} from '../domain/save/TerrainLayerEntry';
 import {WorldEventEntry} from '../domain/save/WorldEventEntry';
 
-export function createPlayerEntry(overrides: Partial<PlayerEntry> = {}): PlayerEntry {
-  return {
+type EntryFormatRelease = '2.004' | '2.210';
+
+const PLAYER_ENTRY_OF_FORMAT_RELEASE: Readonly<Record<EntryFormatRelease, PlayerEntry>> = {
+  '2.004': {
     id: '76561190000000001',
     name: 'Nikowa',
     inventoryId: 44,
@@ -24,9 +26,29 @@ export function createPlayerEntry(overrides: Partial<PlayerEntry> = {}): PlayerE
     planetId: 'Toxicity',
     cameraView: 0,
     totalCraftedObjects: 1820,
+    totalTerraTokenEarned: 9000
+  },
+  '2.210': {
+    id: '76561190000000001',
+    name: 'Nikowa',
+    inventoryId: 44,
+    equipmentId: 45,
+    playerPosition: '1751.865,472.58,-1106.104',
+    playerRotation: '0,0.5740051,0,-0.8188518',
+    playerGaugeOxygen: 280.0,
+    playerGaugeThirst: 96.3858642578125,
+    playerGaugeHealth: 72.67363739013672,
+    playerGaugeDamages: 0.0,
+    host: true,
+    planetId: 'Toxicity',
+    totalCraftedObjects: 1820,
     totalTerraTokenEarned: 9000,
-    ...overrides
-  };
+    cameraView: 0
+  }
+};
+
+export function createPlayerEntry(overrides: Partial<PlayerEntry> = {}, formatRelease: EntryFormatRelease = '2.004'): PlayerEntry {
+  return {...PLAYER_ENTRY_OF_FORMAT_RELEASE[formatRelease], ...overrides};
 }
 
 export function createSaveConfigurationEntry(overrides: Partial<SaveConfigurationEntry> = {}): SaveConfigurationEntry {
@@ -70,8 +92,18 @@ export function createGlobalMetadataEntry(overrides: Partial<GlobalMetadataEntry
   };
 }
 
-export function createTerraformationLevelEntry(overrides: Partial<TerraformationLevelEntry> = {}): TerraformationLevelEntry {
-  return {
+const TERRAFORMATION_LEVEL_ENTRY_OF_FORMAT_RELEASE: Readonly<Record<EntryFormatRelease, TerraformationLevelEntry>> = {
+  '2.004': {
+    planetId: 'Toxicity',
+    unitOxygenLevel: 100.0,
+    unitHeatLevel: 200.0,
+    unitPressureLevel: 300.0,
+    unitPlantsLevel: 400.0,
+    unitInsectsLevel: 500.0,
+    unitAnimalsLevel: 600.0,
+    unitPurificationLevel: 700.0
+  },
+  '2.210': {
     planetId: 'Toxicity',
     unitOxygenLevel: 100.0,
     unitHeatLevel: 200.0,
@@ -80,8 +112,13 @@ export function createTerraformationLevelEntry(overrides: Partial<Terraformation
     unitInsectsLevel: 500.0,
     unitAnimalsLevel: 600.0,
     unitPurificationLevel: 700.0,
-    ...overrides
-  };
+    unitMagneticStabilizationLevel: 800.0,
+    specificUnlocks: false
+  }
+};
+
+export function createTerraformationLevelEntry(overrides: Partial<TerraformationLevelEntry> = {}, formatRelease: EntryFormatRelease = '2.004'): TerraformationLevelEntry {
+  return {...TERRAFORMATION_LEVEL_ENTRY_OF_FORMAT_RELEASE[formatRelease], ...overrides};
 }
 
 export function createStatisticsEntry(overrides: Partial<StatisticsEntry> = {}): StatisticsEntry {
@@ -108,42 +145,6 @@ export function createTerrainLayerEntry(overrides: Partial<TerrainLayerEntry> = 
     colorCustom: '1-1-1-1',
     colorBaseLerp: 100,
     colorCustomLerp: 0,
-    ...overrides
-  };
-}
-export function createTerraformationLevelEntryOf2210(overrides: Partial<TerraformationLevelEntry> = {}): TerraformationLevelEntry {
-  return {
-    planetId: 'Toxicity',
-    unitOxygenLevel: 100.0,
-    unitHeatLevel: 200.0,
-    unitPressureLevel: 300.0,
-    unitPlantsLevel: 400.0,
-    unitInsectsLevel: 500.0,
-    unitAnimalsLevel: 600.0,
-    unitPurificationLevel: 700.0,
-    unitMagneticStabilizationLevel: 800.0,
-    specificUnlocks: false,
-    ...overrides
-  };
-}
-
-export function createPlayerEntryOf2210(overrides: Partial<PlayerEntry> = {}): PlayerEntry {
-  return {
-    id: '76561190000000001',
-    name: 'Nikowa',
-    inventoryId: 44,
-    equipmentId: 45,
-    playerPosition: '1751.865,472.58,-1106.104',
-    playerRotation: '0,0.5740051,0,-0.8188518',
-    playerGaugeOxygen: 280.0,
-    playerGaugeThirst: 96.3858642578125,
-    playerGaugeHealth: 72.67363739013672,
-    playerGaugeDamages: 0.0,
-    host: true,
-    planetId: 'Toxicity',
-    totalCraftedObjects: 1820,
-    totalTerraTokenEarned: 9000,
-    cameraView: 0,
     ...overrides
   };
 }
