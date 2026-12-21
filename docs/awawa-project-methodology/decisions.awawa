@@ -4951,6 +4951,8 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 			+ "toxicity gauge"
 		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
 			+ "write the levels and the players of the save of 2.210 in the format of 2.103"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
+			+ "leave them out of the merged level, as its format lacks them"
 	SPEC "a merge whose two saves differ in format reports, section by section, the fields writing"
 		+ "its format dropped and those it set to their starting value"
 		IMPL "packages/core-mapping/src/merge/domain/rules/MergeWarning.ts::merged-save-fields-dropped"
@@ -4968,6 +4970,9 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 		REF @DECISION.AMergeProducesAnOrdinarySave
 	REJECTED "Writing float.MinValue for the magnetic stabilization level a save of 2.103 lacks:"
 		+ "for a planet that has the unit, the game would start it at float.MinValue instead of 0"
+	REJECTED "Merging unitMagneticStabilizationLevel and specificUnlocks as plain keys, like the"
+		+ "other units: a level of a format without them would carry them, and a merge of 1.618"
+		+ "with 2.004 would report them dropped though neither save carried them"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_TASK @TASK.FIX197
 	RESTS_ON @RULE.ATerraformationLevelCarriesMagneticStabilizationAndSpecificUnlocks
