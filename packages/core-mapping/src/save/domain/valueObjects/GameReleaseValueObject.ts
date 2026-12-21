@@ -1,5 +1,7 @@
+import {SaveFormatFields} from '../save/SaveFormatFields';
+
 export interface GameReleaseValueObject {
   readonly release: string;
-  readonly splitPartsCount: number;
   readonly format: string;
+  readonly formatFields: SaveFormatFields;
 }

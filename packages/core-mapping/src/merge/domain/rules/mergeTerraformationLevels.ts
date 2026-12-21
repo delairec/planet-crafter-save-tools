@@ -17,29 +17,13 @@ export function mergeTerraformationLevels(terraformationLevelsA: readonly Terraf
         unitInsectsLevel: Math.max(levelA.unitInsectsLevel, levelB.unitInsectsLevel),
         unitAnimalsLevel: Math.max(levelA.unitAnimalsLevel, levelB.unitAnimalsLevel),
         unitPurificationLevel: mergeUnitLevelOnPlanet(levelA.unitPurificationLevel, levelB.unitPurificationLevel),
-        ...mergeMagneticStabilizationLevel(levelA, levelB),
-        ...mergeSpecificUnlocks(levelA, levelB)
+        unitMagneticStabilizationLevel: mergeUnitLevelOnPlanet(levelA.unitMagneticStabilizationLevel, levelB.unitMagneticStabilizationLevel),
+        specificUnlocks: levelA.specificUnlocks === true || levelB.specificUnlocks === true
       };
     }
 
     return (levelA ?? levelB) as TerraformationLevelEntry;
   });
-}
-
-function mergeMagneticStabilizationLevel(levelA: TerraformationLevelEntry, levelB: TerraformationLevelEntry): Pick<TerraformationLevelEntry, 'unitMagneticStabilizationLevel'> {
-  if (!('unitMagneticStabilizationLevel' in levelA) && !('unitMagneticStabilizationLevel' in levelB)) {
-    return {};
-  }
-
-  return {unitMagneticStabilizationLevel: mergeUnitLevelOnPlanet(levelA.unitMagneticStabilizationLevel, levelB.unitMagneticStabilizationLevel)};
-}
-
-function mergeSpecificUnlocks(levelA: TerraformationLevelEntry, levelB: TerraformationLevelEntry): Pick<TerraformationLevelEntry, 'specificUnlocks'> {
-  if (!('specificUnlocks' in levelA) && !('specificUnlocks' in levelB)) {
-    return {};
-  }
-
-  return {specificUnlocks: levelA.specificUnlocks === true || levelB.specificUnlocks === true};
 }
 
 function mergeUnitLevelOnPlanet(levelA: number | undefined, levelB: number | undefined): number | undefined {

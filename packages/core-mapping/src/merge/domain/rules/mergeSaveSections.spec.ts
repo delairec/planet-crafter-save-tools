@@ -7,12 +7,15 @@ import {
   createTerrainLayerEntry
 } from '../../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../../save/testing/createSaveSections';
+import {GAME_RELEASES} from '../../../save/testing/gameReleasesFixture';
+import {TerraformationLevelEntry} from '../../../save/domain/save/TerraformationLevelEntry';
+import {NoGameReleaseOfFormatReleaseError} from '../errors/NoGameReleaseOfFormatReleaseError';
 import {InventoryEntry} from '../../../save/domain/save/InventoryEntry';
 import {WorldObjectEntry} from '../../../save/domain/save/WorldObjectEntry';
 
 describe('Merge saves', () => {
-  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false};
-  const legacyMergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: true};
+  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false, gameReleases: GAME_RELEASES};
+  const legacyMergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: true, gameReleases: GAME_RELEASES};
   const legacySaveSections = createSaveSections({formatRelease: '1.618', terrainLayers: [createTerrainLayerEntry()]});
   const currentSaveSections = createSaveSections({formatRelease: '2.004'});
 
@@ -159,20 +162,39 @@ describe('Merge saves', () => {
 
       // Assert
       expect(result.sections.terraformationLevels).toEqual([
-        createTerraformationLevelEntry({planetId: 'Prime', unitMagneticStabilizationLevel: 0, specificUnlocks: false}, '2.210'),
-        levelOf2210
+        {
+          planetId: 'Prime', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+          unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 0, specificUnlocks: false
+        },
+        {
+          planetId: 'Aqualis', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+          unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 800.0, specificUnlocks: true
+        }
       ]);
     });
 
-    it('should write the players of the save of 2.103 with the damages gauge in place of the toxicity gauge', () => {
+    it('should write the players of the save of 2.103 with the damages gauge at the value the game starts it at, in place of the toxicity gauge', () => {
       // Act
       const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
 
       // Assert
-      expect(Object.keys(result.sections.players.fromSaveA[0] ?? {})).toEqual([
-        'id', 'name', 'inventoryId', 'equipmentId', 'playerPosition', 'playerRotation', 'playerGaugeOxygen', 'playerGaugeThirst',
-        'playerGaugeHealth', 'playerGaugeDamages', 'host', 'planetId', 'totalCraftedObjects', 'totalTerraTokenEarned', 'cameraView'
-      ]);
+      expect(result.sections.players.fromSaveA).toStrictEqual([{
+        id: '76561190000000001',
+        name: 'Nikowa',
+        inventoryId: 44,
+        equipmentId: 45,
+        playerPosition: '1751.865,472.58,-1106.104',
+        playerRotation: '0,0.5740051,0,-0.8188518',
+        playerGaugeOxygen: 280.0,
+        playerGaugeThirst: 96.3858642578125,
+        playerGaugeHealth: 72.67363739013672,
+        host: true,
+        planetId: 'Toxicity',
+        cameraView: 0,
+        totalCraftedObjects: 1820,
+        totalTerraTokenEarned: 9000,
+        playerGaugeDamages: 0
+      }]);
     });
 
     it('should report the fields writing the format of 2.210 defaulted', () => {
@@ -189,15 +211,45 @@ describe('Merge saves', () => {
     });
 
     describe('When the merge asks for the legacy format', () => {
-      it('should write the levels and the players of the save of 2.210 in the format of 2.103', () => {
+      it('should write the levels of the save of 2.210 in the format of 2.103', () => {
         // Act
         const result = mergeSaveSections(saveOf2103, saveOf2210, legacyMergeOptions);
 
         // Assert
-        expect([result.sections.terraformationLevels[1], result.sections.players.fromSaveB[0]]).toEqual([
-          createTerraformationLevelEntry({planetId: 'Aqualis'}),
-          createPlayerEntry({id: '76561190000000007', name: 'Sakia', host: false, inventoryId: 50, equipmentId: 51, playerGaugeToxic: 0})
+        expect(result.sections.terraformationLevels).toStrictEqual([
+          {
+            planetId: 'Prime', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+            unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0
+          },
+          {
+            planetId: 'Aqualis', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+            unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0
+          }
         ]);
+      });
+
+      it('should write the players of the save of 2.210 with the toxicity gauge at the value the game starts it at, in place of the damages gauge', () => {
+        // Act
+        const result = mergeSaveSections(saveOf2103, saveOf2210, legacyMergeOptions);
+
+        // Assert
+        expect(result.sections.players.fromSaveB).toStrictEqual([{
+          id: '76561190000000007',
+          name: 'Sakia',
+          inventoryId: 50,
+          equipmentId: 51,
+          playerPosition: '1751.865,472.58,-1106.104',
+          playerRotation: '0,0.5740051,0,-0.8188518',
+          playerGaugeOxygen: 280.0,
+          playerGaugeThirst: 96.3858642578125,
+          playerGaugeHealth: 72.67363739013672,
+          host: false,
+          planetId: 'Toxicity',
+          totalCraftedObjects: 1820,
+          totalTerraTokenEarned: 9000,
+          cameraView: 0,
+          playerGaugeToxic: 0
+        }]);
       });
 
       it('should report the fields writing the format of 2.103 dropped and defaulted', () => {
@@ -216,21 +268,150 @@ describe('Merge saves', () => {
     });
   });
 
-  describe('When two saves of 2.210 are merged', () => {
-    it('should keep the fields of 2.210 and report nothing', () => {
+  describe('When one planet is carried by a save of each format', () => {
+    const primeOf2103 = createTerraformationLevelEntry({planetId: 'Prime', unitOxygenLevel: 900.0});
+    const primeOf2210 = createTerraformationLevelEntry({planetId: 'Prime', unitMagneticStabilizationLevel: 900.0, specificUnlocks: true}, '2.210');
+    const saveOf2103 = createSaveSections({formatRelease: '2.004', terraformationLevels: [primeOf2103]});
+    const saveOf2210 = createSaveSections({formatRelease: '2.210', terraformationLevels: [primeOf2210]});
+
+    it('should keep the magnetic stabilization level and the specific unlocks the save of 2.210 carries', () => {
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
+
+      // Assert
+      expect(result.sections.terraformationLevels).toEqual([{
+        planetId: 'Prime', unitOxygenLevel: 900.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+        unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 900.0, specificUnlocks: true
+      }]);
+    });
+
+    it('should leave the planet without the unit when the save of 2.210 says it has none', () => {
       // Arrange
-      const saveA = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'}, '2.210')], players: [createPlayerEntry({}, '2.210')]});
-      const saveB = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime', specificUnlocks: true}, '2.210')], players: [createPlayerEntry({}, '2.210')]});
+      const unitNotOnPlanet = undefined;
+      const primeWithoutTheUnit = createTerraformationLevelEntry({planetId: 'Prime', unitMagneticStabilizationLevel: unitNotOnPlanet}, '2.210');
+      const saveOf2210WithoutTheUnit = createSaveSections({formatRelease: '2.210', terraformationLevels: [primeWithoutTheUnit]});
+
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210WithoutTheUnit, mergeOptions);
+
+      // Assert
+      expect(result.sections.terraformationLevels[0]?.unitMagneticStabilizationLevel).toBeUndefined();
+    });
+  });
+
+  describe('When the save whose format is written carries no player', () => {
+    it('should still write the players of the other save in that format', () => {
+      // Arrange
+      const saveOf2103 = createSaveSections({formatRelease: '2.004', players: [createPlayerEntry({id: '76561190000000001', name: 'Nikowa', host: true})]});
+      const saveOf2210WithoutPlayer = createSaveSections({formatRelease: '2.210'});
+
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210WithoutPlayer, mergeOptions);
+
+      // Assert
+      expect(result.sections.players.fromSaveA).toStrictEqual([{
+        id: '76561190000000001',
+        name: 'Nikowa',
+        inventoryId: 44,
+        equipmentId: 45,
+        playerPosition: '1751.865,472.58,-1106.104',
+        playerRotation: '0,0.5740051,0,-0.8188518',
+        playerGaugeOxygen: 280.0,
+        playerGaugeThirst: 96.3858642578125,
+        playerGaugeHealth: 72.67363739013672,
+        host: true,
+        planetId: 'Toxicity',
+        cameraView: 0,
+        totalCraftedObjects: 1820,
+        totalTerraTokenEarned: 9000,
+        playerGaugeDamages: 0
+      }]);
+    });
+  });
+
+  describe('When a save of 1.618 is merged with a save of 2.004, both carrying levels and players', () => {
+    it('should report no field dropped nor defaulted, neither format carrying the fields of 2.210', () => {
+      // Arrange
+      const saveOf1618 = createSaveSections({formatRelease: '1.618', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'})], players: [createPlayerEntry({host: true})]});
+      const saveOf2004 = createSaveSections({formatRelease: '2.004', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'})], players: [createPlayerEntry({id: '76561190000000007', name: 'Sakia', host: false})]});
+
+      // Act
+      const result = mergeSaveSections(saveOf1618, saveOf2004, mergeOptions);
+
+      // Assert
+      expect(result.warnings).toEqual([{code: 'merged-save-format', formatRelease: '2.004'}]);
+    });
+  });
+
+  describe('When two saves of one format are merged', () => {
+    it('should keep the fields of a level only one save carries in the order it was read with', () => {
+      // Arrange
+      const levelReadOutOfTheGameOrder: TerraformationLevelEntry = {
+        unitPurificationLevel: 700.0,
+        unitAnimalsLevel: 600.0,
+        planetId: 'Aqualis',
+        unitOxygenLevel: 100.0,
+        unitHeatLevel: 200.0,
+        unitPressureLevel: 300.0,
+        unitPlantsLevel: 400.0,
+        unitInsectsLevel: 500.0
+      };
+      const saveA = createSaveSections({terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'})]});
+      const saveB = createSaveSections({terraformationLevels: [levelReadOutOfTheGameOrder]});
 
       // Act
       const result = mergeSaveSections(saveA, saveB, mergeOptions);
 
       // Assert
-      expect([result.sections.terraformationLevels, result.sections.players.fromSaveA, result.warnings]).toEqual([
-        [createTerraformationLevelEntry({planetId: 'Prime', specificUnlocks: true}, '2.210')],
-        [createPlayerEntry({}, '2.210')],
-        []
+      expect(Object.keys(result.sections.terraformationLevels[1] ?? {})).toEqual([
+        'unitPurificationLevel', 'unitAnimalsLevel', 'planetId', 'unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel',
+        'unitInsectsLevel'
       ]);
+    });
+  });
+
+  describe('When two saves of 2.210 are merged', () => {
+    const saveA = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'}, '2.210')], players: [createPlayerEntry({}, '2.210')]});
+    const saveB = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime', specificUnlocks: true}, '2.210')], players: [createPlayerEntry({id: '76561190000000007', name: 'Sakia', host: false}, '2.210')]});
+
+    it('should keep the fields of 2.210 on the levels', () => {
+      // Act
+      const result = mergeSaveSections(saveA, saveB, mergeOptions);
+
+      // Assert
+      expect(result.sections.terraformationLevels).toStrictEqual([{
+        planetId: 'Prime', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
+        unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 800.0, specificUnlocks: true
+      }]);
+    });
+
+    it('should keep the damages gauge of the players', () => {
+      // Act
+      const result = mergeSaveSections(saveA, saveB, mergeOptions);
+
+      // Assert
+      expect(result.sections.players.fromSaveA[0]?.playerGaugeDamages).toBe(0.0);
+    });
+
+    it('should report nothing', () => {
+      // Act
+      const result = mergeSaveSections(saveA, saveB, mergeOptions);
+
+      // Assert
+      expect(result.warnings).toEqual([]);
+    });
+  });
+
+  describe('When a save carries a format no game release names', () => {
+    it('should refuse to merge it', () => {
+      // Arrange
+      const saveOfAnUnknownFormat = createSaveSections({formatRelease: '9.999'});
+
+      // Act
+      const merge = () => mergeSaveSections(saveOfAnUnknownFormat, currentSaveSections, mergeOptions);
+
+      // Assert
+      expect(merge).toThrow(NoGameReleaseOfFormatReleaseError);
     });
   });
 });

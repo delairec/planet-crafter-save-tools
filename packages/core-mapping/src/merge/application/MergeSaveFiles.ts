@@ -45,7 +45,7 @@ export class MergeSaveFiles implements UseCase<MergeSaveFilesRequest> {
     }
 
     const {fileName, stem} = this.fileNameSanitizer.sanitize({sourceFileNames: [fileNameA, fileNameB], suffix: MERGED_FILE_NAME_SUFFIX});
-    const sectionsMerge = mergeSaveSections(saveA.sections, saveB.sections, {saveDisplayName: saveDisplayName ?? stem, preferLegacyFormat});
+    const sectionsMerge = mergeSaveSections(saveA.sections, saveB.sections, {saveDisplayName: saveDisplayName ?? stem, preferLegacyFormat, gameReleases: this.gameReleasesReader.readGameReleases()});
     const mergedSave = resolveIdConflicts(sectionsMerge.sections);
     const content = this.serializer.serialize(mergedSave);
 
