@@ -3126,13 +3126,20 @@ TASK FIX197
 		IMPL "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should report"
 			+ "the fields writing the format of 2.103 dropped and defaulted"
 		REF @DECISION.AMergedSaveTakesTheMoreRecentFormatUnlessAsked
-	SPEC "a unit a planet does not have is never displayed as a value, whether its save carries -1"
-		+ "or float.MinValue"
+	SPEC "a unit a planet does not have is never displayed as a value, whatever its save carries,"
+		+ "-1 and float.MinValue included"
 		IMPL "packages/core-mapping/src/save/infrastructure/saveEntryCodecs.spec.ts::should hand"
 			+ "over its terraformation level without a purification level nor a magnetic"
 			+ "stabilization level"
 		IMPL "packages/core-mapping/src/display/presentation/mappers/createPlanetTerraformationZone.ts::listPurificationLevel"
+		IMPL "packages/core-mapping/src/display/domain/rules/leaveOutLevelsOfUnitsThePlanetLacks.ts::export"
+			+ "function leaveOutLevelsOfUnitsThePlanetLacks"
+		IMPL "packages/core-mapping/src/display/application/LoadTerraformationPage.spec.ts::When"
+			+ "the save carries a level for a unit the planet does not have"
+		IMPL "packages/core-mapping/src/display/application/LoadOverviewPage.spec.ts::When the save"
+			+ "carries a level for a unit the planet does not have"
 		REF @RULE.APurificationLevelOfMinusOneMarksAPlanetThatNeedsNoPurification
+		REF @DECISION.APlanetWithoutPurificationCarriesNoPurificationLevel
 	SPEC "the terraformation index of a planet counts max(unitMagneticStabilizationLevel, 0), as"
 		+ "the game does"
 		IMPL "packages/core-mapping/src/display/domain/entities/TerraformationLevelEntity.spec.ts::should"
