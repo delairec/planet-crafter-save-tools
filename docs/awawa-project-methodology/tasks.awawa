@@ -3082,3 +3082,42 @@ TASK FEAT196
 		+ "qui ne sont pas sur les autres pages. »"
 		PR 280
 		REF @TASK.FEAT143
+
+TASK FIX197
+	TITLE "Read, validate, merge and display the saves written by game release 2.210"
+	STATUS todo
+	PRIORITY high
+	SPEC "a save written by release 2.210 validates without error: terraformation levels carrying"
+		+ "unitMagneticStabilizationLevel and specificUnlocks, player entries carrying"
+		+ "playerGaugeDamages in place of playerGaugeToxic, and a unit the planet does not have"
+		+ "carried as float.MinValue (-3.4028234663852887e38)"
+		REF @GAME_RELEASE.2.210
+	SPEC "a save written by release 2.103 or earlier validates as it did before the task, and a"
+		+ "save mixing the two player or level shapes is reported invalid"
+	SPEC "the format a save carries resolves to 2.210 from the fields its entries carry, never from"
+		+ "the version it declares alone; a save declaring 2.210 in the 2.103 format raises the"
+		+ "contradiction warning"
+		REF @DECISION.ASaveIsNeverDiscriminatedByItsVersionAlone
+	SPEC "merging two saves of 2.210 keeps unitMagneticStabilizationLevel, specificUnlocks and"
+		+ "playerGaugeDamages, each by a rule of the corpus stating how it merges"
+		REF @RULE.TerraformationLevelsTakeTheHigherValue
+	SPEC "merging a save of 2.103 with a save of 2.210 writes the 2.210 format by default and the"
+		+ "2.103 format when the legacy format is asked for, and the merge report states what"
+		+ "writing that format dropped or defaulted"
+		REF @DECISION.AMergedSaveTakesTheMoreRecentFormatUnlessAsked
+	SPEC "a unit a planet does not have is never displayed as a value, whether its save carries -1"
+		+ "or float.MinValue"
+		REF @RULE.APurificationLevelOfMinusOneMarksAPlanetThatNeedsNoPurification
+	SPEC "the terraformation index of a planet counts max(unitMagneticStabilizationLevel, 0), as"
+		+ "the game does"
+	SPEC "the rules and sections of the corpus describing the terraformation levels and the player"
+		+ "entry state what release 2.210 adds, sourced from the assembly of that release"
+	SPEC "a public fixture of the 2.210 format exercises validation, merge and display, its player"
+		+ "names and Steam identifiers synthetic"
+	RATIONALE "Release 2.210 of the game writes a save the validator rejects although the game"
+		+ "loads it; the code knows the formats up to 2.103 only. The merge across the two formats"
+		+ "applies the ruling already recorded on the format a merge writes"
+		REF @DECISION.AMergedSaveTakesTheMoreRecentFormatUnlessAsked
+	SOURCE "Owner report, 2026-12-21: a save written by 2.210 is reported invalid while the game"
+		+ "reads it; the owner asked for the task and for Ada to deliver it"
+		REF @GAME_RELEASE.2.210
