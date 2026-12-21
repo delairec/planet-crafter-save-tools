@@ -8,14 +8,15 @@ import {
 } from '../../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../../save/testing/createSaveSections';
 import {GAME_RELEASES} from '../../../save/testing/gameReleasesFixture';
+import {PLANET_UNITS} from '../../../save/testing/planetUnitsFixture';
 import {TerraformationLevelEntry} from '../../../save/domain/save/TerraformationLevelEntry';
 import {NoGameReleaseOfFormatReleaseError} from '../errors/NoGameReleaseOfFormatReleaseError';
 import {InventoryEntry} from '../../../save/domain/save/InventoryEntry';
 import {WorldObjectEntry} from '../../../save/domain/save/WorldObjectEntry';
 
 describe('Merge saves', () => {
-  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false, gameReleases: GAME_RELEASES};
-  const legacyMergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: true, gameReleases: GAME_RELEASES};
+  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false, gameReleases: GAME_RELEASES, planetUnits: PLANET_UNITS};
+  const legacyMergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: true, gameReleases: GAME_RELEASES, planetUnits: PLANET_UNITS};
   const legacySaveSections = createSaveSections({formatRelease: '1.618', terrainLayers: [createTerrainLayerEntry()]});
   const currentSaveSections = createSaveSections({formatRelease: '2.004'});
 
@@ -156,21 +157,33 @@ describe('Merge saves', () => {
     const saveOf2103 = createSaveSections({formatRelease: '2.004', terraformationLevels: [levelOf2103], players: [playerOf2103]});
     const saveOf2210 = createSaveSections({formatRelease: '2.210', terraformationLevels: [levelOf2210], players: [playerOf2210]});
 
-    it('should write the levels of the save of 2.103 in the format of 2.210, the fields they lack at the values the game starts them at', () => {
+    it('should write the levels of the save of 2.103 in the format of 2.210, without the magnetic stabilization level on a planet that does not have the unit', () => {
       // Act
       const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
 
       // Assert
-      expect(result.sections.terraformationLevels).toEqual([
+      expect(result.sections.terraformationLevels).toStrictEqual([
         {
           planetId: 'Prime', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
-          unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 0, specificUnlocks: false
+          unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: undefined, specificUnlocks: false
         },
         {
           planetId: 'Aqualis', unitOxygenLevel: 100.0, unitHeatLevel: 200.0, unitPressureLevel: 300.0, unitPlantsLevel: 400.0,
           unitInsectsLevel: 500.0, unitAnimalsLevel: 600.0, unitPurificationLevel: 700.0, unitMagneticStabilizationLevel: 800.0, specificUnlocks: true
         }
       ]);
+    });
+
+    it('should start the magnetic stabilization level of a planet of the save of 2.103 that has the unit at the value the game starts it at', () => {
+      // Arrange
+      const magnetarisOf2103 = createTerraformationLevelEntry({planetId: 'Magnetaris'});
+      const saveOf2103WithMagnetaris = createSaveSections({formatRelease: '2.004', terraformationLevels: [magnetarisOf2103], players: [playerOf2103]});
+
+      // Act
+      const result = mergeSaveSections(saveOf2103WithMagnetaris, saveOf2210, mergeOptions);
+
+      // Assert
+      expect(result.sections.terraformationLevels[0]?.unitMagneticStabilizationLevel).toBe(0);
     });
 
     it('should write the players of the save of 2.103 with the damages gauge at the value the game starts it at, in place of the toxicity gauge', () => {

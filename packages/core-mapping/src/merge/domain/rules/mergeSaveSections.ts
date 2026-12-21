@@ -23,6 +23,7 @@ import {TerraformationLevelEntry} from '../../../save/domain/save/Terraformation
 import {PlayerEntry} from '../../../save/domain/save/PlayerEntry';
 import {SaveFormatFields} from '../../../save/domain/save/SaveFormatFields';
 import {GameReleaseValueObject} from '../../../save/domain/valueObjects/GameReleaseValueObject';
+import {PlanetUnitsValueObject} from '../../../save/domain/valueObjects/PlanetUnitsValueObject';
 import type {SaveSectionName} from '../../../save/domain/save/SaveSectionLocation';
 
 const TERRAFORMATION_LEVEL_FORMAT_FIELDS_AT_GAME_START: Partial<TerraformationLevelEntry> = {unitMagneticStabilizationLevel: 0, specificUnlocks: false};
@@ -48,9 +49,10 @@ export interface MergeOptions {
   saveDisplayName: string;
   preferLegacyFormat: boolean;
   gameReleases: readonly GameReleaseValueObject[];
+  planetUnits: readonly PlanetUnitsValueObject[];
 }
 
-export function mergeSaveSections(sectionsA: SaveSections, sectionsB: SaveSections, {saveDisplayName, preferLegacyFormat, gameReleases}: MergeOptions): SaveSectionsMerge {
+export function mergeSaveSections(sectionsA: SaveSections, sectionsB: SaveSections, {saveDisplayName, preferLegacyFormat, gameReleases, planetUnits}: MergeOptions): SaveSectionsMerge {
   const [mainSave, secondarySave] = determineSaveOrder(sectionsA, sectionsB);
   const writtenFormatSave = selectWrittenFormatSave(mainSave, secondarySave, preferLegacyFormat);
   const otherFormatIsMainSave = writtenFormatSave !== mainSave;
@@ -69,7 +71,7 @@ export function mergeSaveSections(sectionsA: SaveSections, sectionsB: SaveSectio
   const sections: MergedSaveSections = {
     formatRelease: writtenFormatSave.formatRelease,
     globalMetadata: mergeGlobalMetadata(mainSave.globalMetadata, secondarySave.globalMetadata),
-    terraformationLevels: mergedLevels.map(level => conformEntryToFormat(level, selectConversion(levelsConversion, levelsOfOtherFormatOnly.includes(level)))),
+    terraformationLevels: mergedLevels.map(level => conformEntryToFormat(level, selectConversion(leaveOutUnitsThePlanetLacks(levelsConversion, level.planetId, planetUnits), levelsOfOtherFormatOnly.includes(level)))),
     players: {
       fromSaveA: mergedPlayers.fromSaveA.map(player => conformEntryToFormat(player, selectConversion(playersConversion, otherFormatIsMainSave))),
       fromSaveB: mergedPlayers.fromSaveB.map(player => conformEntryToFormat(player, selectConversion(playersConversion, !otherFormatIsMainSave)))
@@ -127,6 +129,18 @@ function convertFormatFields<Entry>(
     fieldsAdded: Object.fromEntries(fieldsAdded.map(field => [field, formatFieldsAtGameStart[field]])) as Partial<Entry>,
     fieldsDropped: fieldsLeftOut.filter(field => otherFormatFields.includes(field))
   };
+}
+
+function leaveOutUnitsThePlanetLacks(
+  conversion: FieldsConversion<TerraformationLevelEntry>,
+  planetId: string,
+  planetUnits: readonly PlanetUnitsValueObject[]
+): FieldsConversion<TerraformationLevelEntry> {
+  const isUnitLevel = (field: string) => planetUnits.some(({unitLevelFields}) => unitLevelFields.includes(field as keyof TerraformationLevelEntry));
+  const planetHasUnit = (field: string) => planetUnits.some(planet => planet.planetId === planetId && planet.unitLevelFields.includes(field as keyof TerraformationLevelEntry));
+  const fieldsAdded = Object.entries(conversion.fieldsAdded).map(([field, value]) => [field, isUnitLevel(field) && !planetHasUnit(field) ? undefined : value]);
+
+  return {...conversion, fieldsAdded: Object.fromEntries(fieldsAdded) as Partial<TerraformationLevelEntry>};
 }
 
 function selectConversion<Entry>({fieldsLeftOut, fieldsAdded}: FieldsConversion<Entry>, contributedByOtherFormat: boolean): FormatConversion<Entry> {

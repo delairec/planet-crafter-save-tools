@@ -2,6 +2,7 @@ import {SaveValidatorService} from "../../save/infrastructure/SaveValidatorServi
 import {SaveSectionsParserService} from "../../save/infrastructure/SaveSectionsParserService";
 import {SaveSectionsSerializerService} from "../infrastructure/SaveSectionsSerializerService";
 import {GameReleasesReaderService} from "../../save/infrastructure/GameReleasesReaderService";
+import {PlanetUnitsReaderService} from "../../save/infrastructure/PlanetUnitsReaderService";
 import {FileNameSanitizerService} from "../infrastructure/FileNameSanitizerService";
 import {MergeSaveFiles} from "../application/MergeSaveFiles";
 import {MergeResultPresenter} from "../presentation/MergeResultPresenter";
@@ -20,6 +21,7 @@ function createMergeSaveFilesUseCase(presenter: MergeResultPresenter): MergeSave
     new SaveSectionsParserService(),
     new SaveSectionsSerializerService(),
     new GameReleasesReaderService(),
+    new PlanetUnitsReaderService(),
     new FileNameSanitizerService(),
     presenter
   );
