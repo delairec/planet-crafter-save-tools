@@ -5,7 +5,7 @@
   "changelogLine": "Runtime platform updated",
   "type": "module",
   "exports": {
-    "./*": "./*"
+    "./*.js": "./*.js"
   },
   "scripts": {
     "test": "bun test",
