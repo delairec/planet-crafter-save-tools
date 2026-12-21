@@ -3087,7 +3087,8 @@ TASK CHORE198
 	TITLE "Make the corpus one that brigade plans into and delivers from, and document how the"
 		+ "project is registered"
 	STATUS todo
-	DESC "add AFTER on FIX197 once this branch stands on a base that defines it"
+	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
+		+ "corpus declares; add AFTER on FIX197 once this branch stands on a base that defines it"
 	SPEC "the schema declares MILESTONE in place of WAVE, and no WAVE type, field or entity is"
 		+ "left: each open wave is a planned milestone bearing the title of its GitHub milestone"
 		+ "and holding the same tasks, each delivered wave a reached one, so that registering the"
@@ -3135,7 +3136,8 @@ TASK FEAT199
 	TITLE "Detect a game release the code must follow, from the installed game and the owner's"
 		+ "saves"
 	STATUS todo
-	DESC "add AFTER on FIX197 once this branch stands on a base that defines it"
+	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
+		+ "corpus declares; add AFTER on FIX197 once this branch stands on a base that defines it"
 	SPEC "a command of the repository reads the release and the Steam build of the installed game,"
 		+ "and finds a release the corpus declares no GAME_RELEASE for; a new build of a declared"
 		+ "release is no finding by itself"
@@ -3178,6 +3180,8 @@ TASK FEAT200
 	TITLE "Have brigade open the plan of the adaptation as a pull request when the game release"
 		+ "watch fires"
 	STATUS todo
+	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
+		+ "corpus declares"
 	AFTER @TASK.CHORE198
 	AFTER @TASK.FEAT199
 	SPEC "a RECIPE of the corpus, which brigade runs on a schedule, runs the command of FEAT199"
