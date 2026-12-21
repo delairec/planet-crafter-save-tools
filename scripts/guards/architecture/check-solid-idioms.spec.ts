@@ -212,4 +212,24 @@ describe('checkSolidIdioms', () => {
       });
     });
   });
+
+  describe('When a component of an installed dependency destructures its props', () => {
+    it('should accept it, that component not being ours', async () => {
+      // Arrange
+      const {io, printed, exitCodes} = createFakeScriptIo({
+        files: {
+          'packages/ui-save-manager/node_modules/some-lib/Thing.tsx': 'export default function Thing({label}: ThingProps) {'
+        }
+      });
+
+      // Act
+      await checkSolidIdioms(io);
+
+      // Assert
+      expect({printed, exitCodes}).toEqual({
+        printed: ['check:idioms: no component breaks a Solid idiom a line reading can tell apart.'],
+        exitCodes: [0]
+      });
+    });
+  });
 });

@@ -1,5 +1,6 @@
 import {describe, expect, it} from 'bun:test';
-import {isOwnSourceFile} from './specSources.ts';
+import {createFakeScriptIo} from '../../common/testing/createFakeScriptIo.ts';
+import {isOwnSourceFile, readOwnSourceFiles} from './specSources.ts';
 
 describe('isOwnSourceFile', () => {
 
@@ -32,6 +33,27 @@ describe('isOwnSourceFile', () => {
 
       // Assert
       expect(checkedPaths).toEqual([]);
+    });
+  });
+});
+
+describe('readOwnSourceFiles', () => {
+
+  describe('When the pattern matches a file of ours and one of an installed dependency', () => {
+    it('should read ours alone', async () => {
+      // Arrange
+      const {io} = createFakeScriptIo({
+        files: {
+          'node_modules/some-lib/index.spec.js': 'expect(library).toBeDefined();',
+          'scripts/node/hooks.spec.js': 'expect(hooks).toEqual([]);'
+        }
+      });
+
+      // Act
+      const sources = await Array.fromAsync(readOwnSourceFiles(io, '**/*.spec.js'));
+
+      // Assert
+      expect(sources).toEqual([{filePath: 'scripts/node/hooks.spec.js', source: 'expect(hooks).toEqual([]);'}]);
     });
   });
 });

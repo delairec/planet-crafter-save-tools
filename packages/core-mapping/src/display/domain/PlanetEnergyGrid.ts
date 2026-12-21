@@ -146,10 +146,6 @@ export class PlanetEnergyGrid {
         quantityByName.set(producer.name, (quantityByName.get(producer.name) ?? 0) + 1);
 
         const totalFuseCount = this.fuseCountByProducerId.get(producer.id) ?? fuseCount;
-        if (totalFuseCount === 0) {
-          continue;
-        }
-
         const baseLevel = this.energyLevels.production[producer.name] ?? 0;
         const totalBoost = baseLevel * (totalFuseCount * ENERGY_FUSE_MULTIPLIER_PER_FUSE - 1);
         contribution += totalBoost * (fuseCount / totalFuseCount);

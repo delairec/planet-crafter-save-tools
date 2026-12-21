@@ -2,8 +2,6 @@ import {runAsEntryPoint, type ScriptIo} from '../../common/scriptIo.ts';
 import {maskStringLiterals, readOwnSourceFiles, reportViolations} from '../common/specSources.ts';
 
 const SCENARIO_FILES_PATTERN = '**/*.e2e.ts';
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
-const SCENARIO_EXTENSION = /\.e2e\.ts$/;
 
 const ACCESSIBILITY_LOCATOR = /\bgetBy(?:Role|Label|Text|Placeholder|AltText|Title)\s*\(/;
 const SELECTOR_QUERY = /\.locator\s*\(|\bquerySelector(?:All)?\s*\(|\bwaitForSelector\s*\(|\bframeLocator\s*\(/;
@@ -21,14 +19,6 @@ const CHECK_NAME = 'check:locators';
 export interface ScenarioLocatorViolation {
   line: number;
   reason: string;
-}
-
-/**
- * @param {string} filePath a source file path relative to the repository root
- * @returns whether that file is a scenario of the end-to-end suite
- */
-export function isScenarioFile(filePath: string): boolean {
-  return SCENARIO_EXTENSION.test(filePath) && !GENERATED_DIRECTORY.test(filePath);
 }
 
 /**
@@ -52,9 +42,6 @@ export function findScenarioLocatorViolations(source: string): ScenarioLocatorVi
 export async function checkScenarioLocators(io: ScriptIo): Promise<void> {
   const violations: string[] = [];
   for await (const {filePath, source} of readOwnSourceFiles(io, SCENARIO_FILES_PATTERN)) {
-    if (!isScenarioFile(filePath)) {
-      continue;
-    }
     findScenarioLocatorViolations(source)
       .forEach(({line, reason}) => violations.push(`${filePath}:${line}\n  ${reason}`));
   }
