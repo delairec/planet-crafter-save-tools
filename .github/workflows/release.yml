@@ -12,31 +12,31 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Create the local master the fallow scripts compare against, absent from a tag checkout
-        run: git branch master origin/master
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: package.json
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: package.json
-      - run: bun install --frozen-lockfile
-      - run: bunx playwright install --with-deps chromium firefox webkit
-        working-directory: packages/ui-save-manager
-      - run: bun run release:verify
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-report
-          path: |
-            packages/ui-save-manager/playwright-report/
-            packages/ui-save-manager/test-results/
-          retention-days: 7
+      - name: Require the master runs of the tagged commit, which check it, to succeed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAGGED_COMMIT: ${{ github.sha }}
+        run: |
+          for workflow in quality.yml ui-tests.yml dependencies.yml; do
+            run_id=''
+            for attempt in $(seq 30); do
+              run_id=$(gh run list --workflow "$workflow" --commit "$TAGGED_COMMIT" --event push --branch master --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+              [ -n "$run_id" ] && break
+              sleep 10
+            done
+            if [ -z "$run_id" ]; then
+              echo "::error::${workflow} has no run for a push of ${TAGGED_COMMIT} to master: a version tag names a commit of master."
+              exit 1
+            fi
+            gh run watch "$run_id" --exit-status --interval 30 > /dev/null || {
+              echo "::error::${workflow} failed on ${TAGGED_COMMIT}: $(gh run view "$run_id" --json url --jq .url)"
+              exit 1
+            }
+            echo "${workflow} passed on ${TAGGED_COMMIT}"
+          done
 
   build-site:
     if: startsWith(github.ref_name, 'ui-save-manager-v')

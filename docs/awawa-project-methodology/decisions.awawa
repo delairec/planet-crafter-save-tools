@@ -2065,21 +2065,30 @@ DECISION ADraftTaskReportsNoFindingUntilRatified
 		PR 129
 
 DECISION AReleaseIsVerifiedOnATagHoldingAVersionNumber
-	SPEC "the Release workflow runs release:verify on every pushed tag whose name holds v or @"
-		+ "followed by a digit, and on no other tag"
+	SPEC "the Release workflow runs on every pushed tag whose name holds v or @ followed by a"
+		+ "digit, and on no other tag"
 		IMPL ".github/workflows/release.yml::'**v[0-9]*'"
 		IMPL ".github/workflows/release.yml::'**@[0-9]*'"
-	SPEC "the release job creates a local master from origin/master before release:verify, so the"
-		+ "fallow scripts keep their --base master"
-		IMPL ".github/workflows/release.yml::branch master origin/master"
+	SPEC "a version tag passes once the Quality, UI tests and Dependencies runs of the push of its"
+		+ "commit to master succeed, and runs no check of its own"
+		IMPL ".github/workflows/release.yml::quality.yml ui-tests.yml dependencies.yml"
+	SPEC "a version tag naming a commit that no push to master ran on fails"
+		IMPL ".github/workflows/release.yml::a version tag names a commit of master"
 	REJECTED "every tag: the before-awawa rollback tag would run a release check"
-	REJECTED "a release copy of the fallow scripts on --base origin/master: two copies to keep in"
-		+ "step"
+	APPLIES_TO_TASK @TASK.CHORE201
+	REJECTED "running every check again on each version tag: the tags of one release name one"
+		+ "commit, so the checks ran once per tag, after the runs of master had already passed them"
+	REJECTED "one run elected among the tags of a commit to run the checks again: it still repeats"
+		+ "master, and less strictly, fallow scoped to an empty diff against the tagged master and"
+		+ "no coverage threshold"
 	RATIONALE "The tag form of a version is CHORE83's to pick; both patterns cover the forms its"
-		+ "candidates write, cli-merge-v1.2.0 and cli-merge@1.2.0, and a tag checkout leaves only"
-		+ "tracking references, on which --base master exits 2"
+		+ "candidates write, cli-merge-v1.2.0 and cli-merge@1.2.0. A version is tagged on a commit"
+		+ "of master, which the push workflows have already checked over the whole project"
 	SOURCE "Delivery of CHORE100"
 		PR 133
+	SOURCE "Amended with the user on 2026-12-21 after the release of 0.1.5 ran the same checks"
+		+ "three times on one commit"
+		PR 300
 
 DECISION ConsumerVersionsAreComputedByARepositoryScript
 	SPEC "Only the cli-* and ui-* packages carry a version a release raises"
@@ -2129,7 +2138,7 @@ DECISION ProductionIsPublishedByHandFromAReleaseTag
 	SPEC "Netlify cancels every build of a push to master"
 		IMPL "packages/ui-save-manager/netlify.toml::test \"$BRANCH\" = master"
 	SPEC "The Release workflow calls the Netlify build hook of master once a ui-save-manager-v* tag"
-		+ "passes release:verify, and fails instead when master has moved past the tagged commit"
+		+ "passes the verify job, and fails instead when master has moved past the tagged commit"
 		IMPL ".github/workflows/release.yml::NETLIFY_BUILD_HOOK_URL"
 		IMPL ".github/workflows/release.yml::the build hook would build"
 	SPEC "Deploy previews of pull requests against master are built on every push and stay public"

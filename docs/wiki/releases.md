@@ -35,14 +35,16 @@ git push origin <the tags it names>
 ```
 
 Run on `master` once the release pull request is merged. It sets an annotated tag `<tool>-v<version>` on that squash
-commit for every version no tag names yet. The `Release` workflow then runs `bun run release:verify` on the tagged
-commit. A tag creates no GitHub release: the `CHANGELOG.md` of each tool is its release note.
+commit for every version no tag names yet. The `Release` workflow then waits for the `Quality`, `UI tests` and
+`Dependencies` runs of the push of the tagged commit to `master`, and fails unless each succeeds: they already run
+every check a release must pass, so a tag runs none again. A tag creates no GitHub release: the `CHANGELOG.md` of
+each tool is its release note.
 
 ## Publishing the web UI
 
 Production is the deploy of the commit a `ui-save-manager-v*` tag names — the squash commit of the release pull
 request — published by hand from the Netlify dashboard. Netlify builds no push to `master`: once a
-`ui-save-manager-v*` tag passes `release:verify`, the `Release` workflow calls a Netlify build hook, which builds the
+`ui-save-manager-v*` tag passes those runs, the `Release` workflow calls a Netlify build hook, which builds the
 head of `master`, and fails instead when `master` has moved past the tagged commit. Netlify builds every push to a
 pull request against `master`, and the deploy previews stay public, but it never publishes production by itself.
 The hook address is the `NETLIFY_BUILD_HOOK_URL` secret of the repository.

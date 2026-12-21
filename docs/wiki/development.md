@@ -88,15 +88,6 @@ CI covers the same ground in two jobs, each running the half it is equipped for:
 `fallow` runs the audit and the health report through the Fallow action, which scopes them to the base of the pull
 request and renders them into the run summary.
 
-```
-bun run release:verify
-```
-
-Runs every check a release must pass on the commit it tags: `lint:types`, `audit:quality`, `bun test`, `test:ui` and
-the dependency audit, stopping at the first failure. The `Release` workflow runs it on every version tag pushed — a tag
-whose name holds `v` or `@` followed by a digit — and it can be run by hand before tagging. `test:ui` needs the
-browsers of `test:ui:install`.
-
 ## Repository scripts
 
 The scripts of the repository root live in `scripts/`, one folder per role:
