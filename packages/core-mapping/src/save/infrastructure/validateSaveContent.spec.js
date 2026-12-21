@@ -2,7 +2,7 @@ import {describe, expect, it} from 'bun:test';
 import {validateSaveContent} from './validateSaveContent.js';
 import {VALIDATION_ISSUE_CODES} from '../domain/validation/validationIssueCodes.ts';
 import {createFakeSaveString} from './wireFormat/testing/createFakeSaveString.js';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
 import {stringifyEntry} from './wireFormat/stringifyEntry.js';
 import {replaceSaveSection} from './wireFormat/replaceSaveSection.js';
 import {
@@ -554,7 +554,7 @@ describe('validateSaveContent', () => {
   describe('When the save carries the format of 1.618', () => {
     it('should accept the save, reporting only that it was written by 1.618 or earlier', () => {
       // Arrange
-      const save = createLegacyFakeSaveContent();
+      const save = createFakeSaveContent({}, '1.618');
 
       // Act
       const result = validateSaveContent(save);
@@ -567,7 +567,7 @@ describe('validateSaveContent', () => {
       it('should reject the save, naming the Terrain Layers section at its legacy index', () => {
         // Arrange
         const {colorCustomLerp: _, ...terrainLayerWithoutCustomLerp} = createTerrainLayer();
-        const save = createLegacyFakeSaveContent({terrainLayers: [terrainLayerWithoutCustomLerp]});
+        const save = createFakeSaveContent({terrainLayers: [terrainLayerWithoutCustomLerp]}, '1.618');
 
         // Act
         const result = validateSaveContent(save);
@@ -582,7 +582,7 @@ describe('validateSaveContent', () => {
     describe('When a Terrain Layers entry carries a property the game never writes', () => {
       it('should reject the save', () => {
         // Arrange
-        const save = createLegacyFakeSaveContent({terrainLayers: [{...createTerrainLayer(), opacity: 1}]});
+        const save = createFakeSaveContent({terrainLayers: [{...createTerrainLayer(), opacity: 1}]}, '1.618');
 
         // Act
         const result = validateSaveContent(save);
@@ -597,7 +597,7 @@ describe('validateSaveContent', () => {
     describe('When a Terrain Layers colour is not four numbers separated by dashes', () => {
       it('should reject the save', () => {
         // Arrange
-        const save = createLegacyFakeSaveContent({terrainLayers: [createTerrainLayer({colorBase: '0.5-0.5-0.5'})]});
+        const save = createFakeSaveContent({terrainLayers: [createTerrainLayer({colorBase: '0.5-0.5-0.5'})]}, '1.618');
 
         // Act
         const result = validateSaveContent(save);
@@ -612,7 +612,7 @@ describe('validateSaveContent', () => {
     describe('When a world event breaks its schema', () => {
       it('should reject the save, naming the world events section at its legacy index', () => {
         // Arrange
-        const save = createLegacyFakeSaveContent({worldEvents: [{planet: 110910045, seed: 42, pos: 'bad-pos'}]});
+        const save = createFakeSaveContent({worldEvents: [{planet: 110910045, seed: 42, pos: 'bad-pos'}]}, '1.618');
 
         // Act
         const result = validateSaveContent(save);
@@ -627,7 +627,7 @@ describe('validateSaveContent', () => {
     describe('When the global metadata section carries no entry', () => {
       it('should reject the save, naming the global metadata section of that format', () => {
         // Arrange
-        const sections = createLegacyFakeSaveContent().split('@');
+        const sections = createFakeSaveContent({}, '1.618').split('@');
         sections[GLOBAL_METADATA_SECTION_INDEX] = '';
         const saveWithoutGlobalMetadata = sections.join('@');
 
@@ -694,6 +694,72 @@ describe('validateSaveContent', () => {
       expect(result.errors).toEqual([
         {code: VALIDATION_ISSUE_CODES.UNEXPECTED_SECTION_COUNT, foundSectionCount: 2, expectedSectionCounts: [11, 12]}
       ]);
+    });
+  });
+  describe('When the save carries the format of 2.210', () => {
+    it('should report the save as valid, with no error and no warning', () => {
+      // Arrange
+      const save = createFakeSaveContent({}, '2.210');
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result).toMatchObject({isValid: true, errors: [], warnings: []});
+    });
+
+    it('should accept a unit the planet does not have, carried as float.MinValue', () => {
+      // Arrange
+      const save = createFakeSaveContent({
+        terraformationLevels: [createTerraformationLevel({
+          planetId: 'Prime',
+          unitPurificationLevel: -3.4028234663852887e38,
+          unitMagneticStabilizationLevel: -3.4028234663852887e38
+        }, '2.210')]
+      }, '2.210');
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result).toMatchObject({isValid: true, errors: []});
+    });
+
+    it('should reject a player entry of the format of 2.103', () => {
+      // Arrange
+      const save = createFakeSaveContent({players: [createPlayer()]}, '2.210');
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
+    });
+
+    it('should reject a terraformation level of the format of 2.103 beside one of 2.210', () => {
+      // Arrange
+      const save = createFakeSaveContent({
+        terraformationLevels: [createTerraformationLevel({}, '2.210'), createTerraformationLevel({planetId: 'Prime'})]
+      }, '2.210');
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
+    });
+  });
+
+  describe('When the save carries the format of 2.103 with a player entry of 2.210', () => {
+    it('should reject the save', () => {
+      // Arrange
+      const save = createFakeSaveContent({players: [createPlayer({}, '2.210')]});
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
     });
   });
 });

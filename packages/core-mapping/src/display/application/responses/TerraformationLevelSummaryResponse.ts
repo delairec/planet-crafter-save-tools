@@ -7,6 +7,7 @@ export interface TerraformationLevelSummaryResponse {
   readonly unitInsectsLevel: number;
   readonly unitAnimalsLevel: number;
   readonly unitPurificationLevel: number | undefined;
+  readonly unitMagneticStabilizationLevel?: number | undefined;
   readonly terraformationIndex: number;
   readonly biomass: number;
 }

@@ -5,6 +5,7 @@ const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 const legacySaveFixturePath = locateTheFixture('legacy-format_valid.json');
 const skeoUpdateSaveFixturePath = locateTheFixture('skeo-update_valid.json');
 const energyConsumptionSaveFixturePath = locateTheFixture('energy-consumption_valid.json');
+const magneticStabilizationSaveFixturePath = locateTheFixture('magnetic-stabilization_valid.json');
 const invalidSaveFixturePath = locateTheFixture('negative-gauge_invalid.json');
 
 test.describe('Overview page', () => {
@@ -196,6 +197,16 @@ test.describe('Overview page', () => {
       const productionBarWidth = (await page.getByTestId('overview-planet-0-production-bar').boundingBox())!.width;
       const consumptionBarWidth = (await page.getByTestId('overview-planet-0-consumption-bar').boundingBox())!.width;
       expect(consumptionBarWidth / productionBarWidth).toBeCloseTo(0.57, 2);
+    });
+  });
+
+  test.describe('When a save whose planet carries a magnetic stabilization level is visualized', () => {
+    test('should show it on the card of the planet, in teslas', async ({page}) => {
+      // Act
+      await visualizeTheSave(page, magneticStabilizationSaveFixturePath);
+
+      // Assert
+      await expect(page.getByTestId(/^overview-planet-0-figure-\d+-value$/)).toContainText(['800 nT']);
     });
   });
 

@@ -1,0 +1,9 @@
+[
+  {"planetName": "Aqualis", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals"]},
+  {"planetName": "Humble", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals"]},
+  {"planetName": "Magnetaris", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals", "MagneticStabilization"]},
+  {"planetName": "Prime", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals"]},
+  {"planetName": "Selenea", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals"]},
+  {"planetName": "Skeo", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals"]},
+  {"planetName": "Toxicity", "units": ["Oxygen", "Energy", "Heat", "Pressure", "Terraformation", "Biomass", "Plants", "Insects", "Animals", "Purification"]}
+]

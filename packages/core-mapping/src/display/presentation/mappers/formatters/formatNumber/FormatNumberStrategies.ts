@@ -4,6 +4,7 @@ import {formatPercentageNumber} from "./percentage.strategy";
 import {formatNumberByPartsPerThresholds} from "./partsPer.strategy";
 import {formatNumberByKelvinThresholds} from "./kelvin.strategy";
 import {formatNumberByPascalThresholds} from "./pascal.strategy";
+import {formatNumberByTeslaThresholds} from "./tesla.strategy";
 import {formatNumberByWeightThresholds} from "./weight.strategy";
 import {formatNumberByFileSizeThresholds} from "./fileSize.strategy";
 import {formatNumberBySystemTerraformationIndexThresholds} from "./systemTerraformationIndex.strategy";
@@ -15,6 +16,7 @@ export const FormatNumberStrategies = {
   PARTS_PER: formatNumberByPartsPerThresholds,
   KELVIN: formatNumberByKelvinThresholds,
   PASCAL: formatNumberByPascalThresholds,
+  TESLA: formatNumberByTeslaThresholds,
   WEIGHT: formatNumberByWeightThresholds,
   FILE_SIZE: formatNumberByFileSizeThresholds,
   SYSTEM_TERRAFORMATION_INDEX: formatNumberBySystemTerraformationIndexThresholds,

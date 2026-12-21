@@ -45,7 +45,7 @@ describe('LoadSaveIdentity', () => {
         fileName: 'Standard-1.json',
         displayName: 'Fake Save',
         mode: 'Standard',
-        gameRelease: '2.102'
+        gameRelease: '2.210'
       });
     });
   });

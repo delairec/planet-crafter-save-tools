@@ -21,9 +21,7 @@ export function detectDeclaredReleaseContradiction(
   }
 
   const declaredRelease = resolveDeclaredGameRelease(declaredVersion, gameReleases);
-  const carriedFormat = gameReleases.find(({release}) => release === carriedRelease);
-
-  if (declaredRelease === undefined || carriedFormat === undefined || declaredRelease.splitPartsCount === carriedFormat.splitPartsCount) {
+  if (declaredRelease === undefined || declaredRelease.format === carriedRelease) {
     return null;
   }
 

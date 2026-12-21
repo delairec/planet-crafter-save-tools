@@ -2,6 +2,8 @@ import type {MergeWarningResponse} from "../../application/responses/MergeWarnin
 import {SaveValidationMessageViewModel} from "../../../save/presentation/viewModels/SaveValidationMessageViewModel";
 import {
   formatMergedSaveContentNewerThanFormatWarningMessage,
+  formatMergedSaveFieldsDefaultedWarningMessage,
+  formatMergedSaveFieldsDroppedWarningMessage,
   formatMergedSaveFormatWarningMessage,
   formatMergedSaveSectionDroppedWarningMessage,
   unknownMergeWarningMessage
@@ -14,6 +16,8 @@ type MergeWarningMessageFormatters = {
 const messageFormattersByWarningCode: MergeWarningMessageFormatters = {
   'merged-save-format': formatMergedSaveFormatWarningMessage,
   'merged-save-section-dropped': formatMergedSaveSectionDroppedWarningMessage,
+  'merged-save-fields-dropped': formatMergedSaveFieldsDroppedWarningMessage,
+  'merged-save-fields-defaulted': formatMergedSaveFieldsDefaultedWarningMessage,
   'merged-save-content-newer-than-format': formatMergedSaveContentNewerThanFormatWarningMessage
 };
 

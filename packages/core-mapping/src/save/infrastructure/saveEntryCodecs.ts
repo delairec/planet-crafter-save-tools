@@ -37,7 +37,7 @@ interface FieldLocation {
 interface FieldCodec<Entry> {
   readonly name: keyof Entry & string;
   readonly decode?: (value: unknown, location: FieldLocation) => unknown;
-  readonly encode?: (value: unknown) => unknown;
+  readonly encode?: (value: unknown, entry: Entry) => unknown;
 }
 
 type FieldCodecs<Record, Entry> = {readonly [Field in keyof Required<Record>]: FieldCodec<Entry>};
@@ -87,10 +87,23 @@ const planetStoodOn = {
 };
 
 const PURIFICATION_NOT_HANDLED_LEVEL = -1;
+const FLOAT_MIN_VALUE = -3.4028234663852887e38;
+const UNIT_NOT_ON_PLANET_LEVELS: readonly unknown[] = [PURIFICATION_NOT_HANDLED_LEVEL, FLOAT_MIN_VALUE];
 
 const purificationLevel = {
-  decode: (value: unknown): number | undefined => value === PURIFICATION_NOT_HANDLED_LEVEL ? undefined : value as number,
-  encode: (value: unknown): number => value === undefined ? PURIFICATION_NOT_HANDLED_LEVEL : value as number
+  decode: (value: unknown): number | undefined => UNIT_NOT_ON_PLANET_LEVELS.includes(value) ? undefined : value as number,
+  encode: (value: unknown, entry: TerraformationLevelEntry): number => {
+    if (value !== undefined) {
+      return value as number;
+    }
+
+    return 'unitMagneticStabilizationLevel' in entry ? FLOAT_MIN_VALUE : PURIFICATION_NOT_HANDLED_LEVEL;
+  }
+};
+
+const magneticStabilizationLevel = {
+  decode: (value: unknown): number | undefined => value === FLOAT_MIN_VALUE ? undefined : value as number,
+  encode: (value: unknown): number => value === undefined ? FLOAT_MIN_VALUE : value as number
 };
 
 function keepNames<Name extends string>(...names: Name[]): {readonly [Field in Name]: {readonly name: Field}} {
@@ -110,15 +123,17 @@ export const GLOBAL_METADATA_CODEC = defineEntryCodec<GlobalMetadata, GlobalMeta
 
 export const TERRAFORMATION_LEVEL_CODEC = defineEntryCodec<TerraformationLevel, TerraformationLevelEntry>('terraformationLevels', {
   ...keepNames(
-    'planetId', 'unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel', 'unitInsectsLevel', 'unitAnimalsLevel'
+    'planetId', 'unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel', 'unitInsectsLevel', 'unitAnimalsLevel',
+    'specificUnlocks'
   ),
-  unitPurificationLevel: {name: 'unitPurificationLevel', ...purificationLevel}
+  unitPurificationLevel: {name: 'unitPurificationLevel', ...purificationLevel},
+  unitMagneticStabilizationLevel: {name: 'unitMagneticStabilizationLevel', ...magneticStabilizationLevel}
 });
 
 export const PLAYER_CODEC = defineEntryCodec<Player, PlayerEntry>('players', {
   ...keepNames(
     'id', 'name', 'inventoryId', 'equipmentId', 'playerPosition', 'playerRotation', 'playerGaugeOxygen', 'playerGaugeThirst',
-    'playerGaugeHealth', 'playerGaugeToxic', 'host', 'cameraView', 'totalCraftedObjects', 'totalTerraTokenEarned'
+    'playerGaugeHealth', 'playerGaugeToxic', 'playerGaugeDamages', 'host', 'cameraView', 'totalCraftedObjects', 'totalTerraTokenEarned'
   ),
   planetId: {name: 'planetId', ...planetStoodOn}
 });
@@ -192,6 +207,6 @@ export function encodeEntry<Record, Entry extends object>(entry: Entry, {section
       throw new UnexpectedSaveEntryFieldError(section, name);
     }
     const {field, codec} = recordField;
-    return [field, codec.encode === undefined ? value : codec.encode(value)];
+    return [field, codec.encode === undefined ? value : codec.encode(value, entry)];
   })) as Record;
 }

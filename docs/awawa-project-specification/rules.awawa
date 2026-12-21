@@ -150,6 +150,18 @@ RULE TerraformationLevelsTakeTheHigherValue
 			+ "byte for byte"
 		ATTESTED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
 			+ "take the purification level of the save that carries it"
+	SPEC "unitMagneticStabilizationLevel takes the higher of the two, a planet without the unit"
+		+ "apart"
+		ATTESTED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
+			+ "take the higher magnetic stabilization level"
+		ATTESTED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
+			+ "take the level of the save whose planet has the unit"
+	SPEC "specificUnlocks is true when either save carries true, an unlock granted to a planet"
+		+ "being kept"
+		ATTESTED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
+			+ "grant them when save A carries %p and save B %p"
+		ATTESTED_BY "packages/core-mapping/src/merge/domain/rules/mergeTerraformationLevels.spec.ts::should"
+			+ "not grant them"
 	APPLIES_TO_SECTION @SECTION.TerraformationLevels
 	SOURCE "Extracted from docs/game-rules.md on 2026-09-18 (GR-TERRA-1 to GR-TERRA-3)"
 
@@ -940,3 +952,72 @@ RULE APlanetIsAtTheLatestOfItsStagesStartedAtOrBelowItsTerraformationIndex
 		+ "data gives 2.5 TTi"
 		REF @URL.WikiTerraformationStages
 		PR 274
+
+RULE ATerraformationLevelCarriesMagneticStabilizationAndSpecificUnlocks
+	HOLDS_FOR @GAME_RELEASE.2.210
+	DOMAIN format
+	DOMAIN game
+	SPEC "a terraformation level entry carries unitMagneticStabilizationLevel, a double, after"
+		+ "unitPurificationLevel, then specificUnlocks, a boolean; one written before 2.210 has"
+		+ "neither key"
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/schemas/section1-terraformation-levels-2210.schema.json::\"specificUnlocks\""
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/parseSaveSections.spec.js::should"
+			+ "name 2.210 as the release whose format it carries"
+	SPEC "the terraformation index of a planet counts max(unitMagneticStabilizationLevel, 0)"
+		ATTESTED_BY "packages/core-mapping/src/display/domain/entities/TerraformationLevelEntity.spec.ts::should"
+			+ "count it in the terraformation index"
+		ATTESTED_BY "packages/core-mapping/src/display/domain/entities/TerraformationLevelEntity.spec.ts::should"
+			+ "count no magnetic stabilization in the terraformation index, as the game does"
+	SPEC "a unit the planet data of a planet does not list is loaded at float.MinValue, whatever"
+		+ "the save carries for it"
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/PlanetUnitsReaderService.spec.ts::should"
+			+ "name the terraformation level fields of the units a planet has, leaving out the"
+			+ "units no level carries"
+	APPLIES_TO_SECTION @SECTION.TerraformationLevels
+	VALUES_FROM @DATATABLE.PlanetUnits
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-21: JsonablePlanetState declares unitMagneticStabilizationLevel and"
+		+ "specificUnlocks after unitPurificationLevel;"
+		+ "WorldUnitTerraformation.GetTerraformationStartingValue adds"
+		+ "max(unitMagneticStabilizationLevel, 0) to the six levels; SavedDataHandler hands"
+		+ "specificUnlocks to PlanetUnlocker.SetPlanetSpecificUnlocks for each planet"
+		REF @GAME_RELEASE.2.210
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-21: WorldUnit.Init sets a unit to float.MinValue when PlanetData.units of the"
+		+ "planet does not contain it; the PlanetData of each planet read from the asset"
+		+ "resources.assets of the same build"
+		REF @GAME_RELEASE.2.210
+
+RULE AUnitAPlanetDoesNotHaveIsCarriedAsFloatMinValue
+	HOLDS_FOR @GAME_RELEASE.2.210
+	DOMAIN format
+	SPEC "the purification or magnetic stabilization level of a planet without that unit carries"
+		+ "float.MinValue, written -3.4028234663852887e38, in place of the -1 earlier releases"
+		+ "wrote for purification"
+		REF @RULE.APurificationLevelOfMinusOneMarksAPlanetThatNeedsNoPurification
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/schemas/section1-terraformation-levels-2210.schema.json::-3.4028234663852887e38"
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/validateSaveContent.spec.js::should"
+			+ "accept a unit the planet does not have, carried as float.MinValue"
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/stringifyEntry.spec.js::should"
+			+ "write it as the game writes float.MinValue"
+	APPLIES_TO_SECTION @SECTION.TerraformationLevels
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-21: WorldUnit.Init sets a unit absent from the units of the planet to"
+		+ "float.MinValue, whatever the save carries; a save of the owner written by 2.210 carries"
+		+ "-3.4028234663852887e38 for every such unit"
+		REF @GAME_RELEASE.2.210
+
+RULE APlayerEntryCarriesTheDamagesGaugeInPlaceOfTheToxicityGauge
+	HOLDS_FOR @GAME_RELEASE.2.210
+	DOMAIN format
+	SPEC "a player entry carries playerGaugeDamages, a float, after playerGaugeHealth, and no"
+		+ "playerGaugeToxic"
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/schemas/section2-players-2210.schema.json::\"playerGaugeDamages\""
+		ATTESTED_BY "packages/core-mapping/src/save/infrastructure/validateSaveContent.spec.js::should"
+			+ "reject a player entry of the format of 2.103"
+	APPLIES_TO_SECTION @SECTION.Players
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-21: JsonablePlayerState declares playerGaugeDamages, 0 by default, and no"
+		+ "playerGaugeToxic; PlayerGaugesHandler sets the damages gauge from the loss of health, a"
+		+ "gauge of its own and not the toxicity gauge renamed"
+		REF @GAME_RELEASE.2.210

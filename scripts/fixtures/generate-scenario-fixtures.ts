@@ -1,12 +1,13 @@
 import {writeFile} from 'node:fs/promises';
 import {runAsEntryPointWith} from '../common/runAsEntryPointWith.ts';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
 import {
   createEquipment,
   createGlobalMetadata,
   createInventory,
   createPlayer,
   createSaveConfiguration,
+  createTerraformationLevel,
   createWorldObject
 } from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createSaveRecords.js';
 
@@ -100,13 +101,23 @@ function generateEnergyConsumptionContent(): string {
   });
 }
 
+const MAGNETIC_STABILIZATION_GAME_RELEASE = '2.210';
+const LEVEL_OF_A_UNIT_THE_PLANET_LACKS = -3.4028234663852887e38;
+
+function generateMagneticStabilizationContent(): string {
+  return createFakeSaveContent({
+    terraformationLevels: [createTerraformationLevel({planetId: 'Magnetaris', unitPurificationLevel: LEVEL_OF_A_UNIT_THE_PLANET_LACKS}, MAGNETIC_STABILIZATION_GAME_RELEASE)]
+  }, MAGNETIC_STABILIZATION_GAME_RELEASE);
+}
+
 export const SCENARIO_FIXTURES: ScenarioFixture[] = [
   {fileName: 'baseline_valid.json', generateContent: () => createFakeSaveContent()},
   {fileName: 'other-player_valid.json', generateContent: generateOtherPlayerContent},
   {fileName: 'negative-gauge_invalid.json', generateContent: () => createFakeSaveContent({players: [createPlayer({playerGaugeToxic: -1})]})},
-  {fileName: 'legacy-format_valid.json', generateContent: () => createLegacyFakeSaveContent()},
+  {fileName: 'legacy-format_valid.json', generateContent: () => createFakeSaveContent({}, '1.618')},
   {fileName: 'skeo-update_valid.json', generateContent: generateSkeoUpdateContent},
-  {fileName: 'energy-consumption_valid.json', generateContent: generateEnergyConsumptionContent}
+  {fileName: 'energy-consumption_valid.json', generateContent: generateEnergyConsumptionContent},
+  {fileName: 'magnetic-stabilization_valid.json', generateContent: generateMagneticStabilizationContent}
 ];
 
 export function resolveScenarioFixturePath(fileName: string): string {

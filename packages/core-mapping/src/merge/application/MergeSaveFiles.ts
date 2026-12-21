@@ -3,6 +3,7 @@ import {SaveValidatorPort} from "../../save/application/ports/SaveValidatorPort"
 import {SaveSectionsParserPort} from "../../save/application/ports/SaveSectionsParserPort";
 import {SaveSectionsSerializerPort} from "./ports/SaveSectionsSerializerPort";
 import {GameReleasesReaderPort} from "../../save/application/ports/GameReleasesReaderPort";
+import {PlanetUnitsReaderPort} from "../../save/application/ports/PlanetUnitsReaderPort";
 import {FileNameSanitizerPort} from "./ports/FileNameSanitizerPort";
 import {MergeResultPresenterPort} from "./ports/MergeResultPresenterPort";
 import {MergeSaveFilesRequest} from "./requests/MergeSaveFilesRequest";
@@ -21,6 +22,7 @@ export class MergeSaveFiles implements UseCase<MergeSaveFilesRequest> {
     private readonly parser: SaveSectionsParserPort,
     private readonly serializer: SaveSectionsSerializerPort,
     private readonly gameReleasesReader: GameReleasesReaderPort,
+    private readonly planetUnitsReader: PlanetUnitsReaderPort,
     private readonly fileNameSanitizer: FileNameSanitizerPort,
     private readonly presenter: MergeResultPresenterPort
   ) {}
@@ -45,7 +47,7 @@ export class MergeSaveFiles implements UseCase<MergeSaveFilesRequest> {
     }
 
     const {fileName, stem} = this.fileNameSanitizer.sanitize({sourceFileNames: [fileNameA, fileNameB], suffix: MERGED_FILE_NAME_SUFFIX});
-    const sectionsMerge = mergeSaveSections(saveA.sections, saveB.sections, {saveDisplayName: saveDisplayName ?? stem, preferLegacyFormat});
+    const sectionsMerge = mergeSaveSections(saveA.sections, saveB.sections, {saveDisplayName: saveDisplayName ?? stem, preferLegacyFormat, gameReleases: this.gameReleasesReader.readGameReleases(), planetUnits: this.planetUnitsReader.readPlanetUnits()});
     const mergedSave = resolveIdConflicts(sectionsMerge.sections);
     const content = this.serializer.serialize(mergedSave);
 

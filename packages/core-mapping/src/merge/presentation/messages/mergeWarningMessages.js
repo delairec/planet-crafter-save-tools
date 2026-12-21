@@ -20,6 +20,22 @@ export function formatMergedSaveSectionDroppedWarningMessage({section}) {
 }
 
 /**
+ * @param {{section: SaveSectionNameResponse, fields: readonly string[]}} droppedFields
+ * @returns {string}
+ */
+export function formatMergedSaveFieldsDroppedWarningMessage({section, fields}) {
+  return `Writing that format dropped from the ${saveSectionLabels[section]} section the fields it does not carry: ${fields.join(', ')}.`;
+}
+
+/**
+ * @param {{section: SaveSectionNameResponse, fields: readonly string[]}} defaultedFields
+ * @returns {string}
+ */
+export function formatMergedSaveFieldsDefaultedWarningMessage({section, fields}) {
+  return `Writing that format set in the ${saveSectionLabels[section]} section the fields the other save lacks to the value the game starts them at: ${fields.join(', ')}.`;
+}
+
+/**
  * @param {{formatRelease: string, contentRelease: string}} newerContent
  * @returns {string}
  */

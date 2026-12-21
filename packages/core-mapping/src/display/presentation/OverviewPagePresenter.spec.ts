@@ -80,6 +80,23 @@ const TOXICITY_PLANET_WITHOUT_MACHINES: OverviewPlanetResponse = {
   }
 };
 
+const MAGNETIC_PLANET_WITHOUT_MACHINES: OverviewPlanetResponse = {
+  planetName: 'Toxicity',
+  terraformation: {
+    planetId: 'Toxicity',
+    unitOxygenLevel: 100,
+    unitHeatLevel: 200,
+    unitPressureLevel: 300,
+    unitPlantsLevel: 400,
+    unitInsectsLevel: 500,
+    unitAnimalsLevel: 600,
+    unitPurificationLevel: 700,
+    unitMagneticStabilizationLevel: 800,
+    terraformationIndex: 3_600,
+    biomass: 1_500
+  }
+};
+
 const UNNAMED_PLANET_WITHOUT_TERRAFORMATION: OverviewPlanetResponse = {
   energy: {numericPlanetId: 1, production: 1_000, consumption: 250, available: 750}
 };
@@ -294,6 +311,29 @@ describe('OverviewPagePresenter', () => {
           absentSide: 'No machine placed'
         }
       ]);
+    });
+  });
+
+  describe('When a planet carries a magnetic stabilization level', () => {
+    it('should show it after purification, in teslas', () => {
+      // Arrange
+      const presenter = new OverviewPagePresenter();
+
+      // Act
+      presenter.displayOverviewPage({...OVERVIEW_WITHOUT_PLANETS, planets: [MAGNETIC_PLANET_WITHOUT_MACHINES]});
+
+      // Assert
+      expect<OverviewPlanetCardViewModel['terraformation']>(presenter.viewModel.planets.cards[0]?.terraformation).toEqual({
+        terraformationIndex: {label: 'Terraformation Index', value: `3.6${nbsp}kTi`},
+        figures: [
+          {label: 'O²', value: `100${nbsp}ppq`},
+          {label: 'Heat', value: `200${nbsp}pK`},
+          {label: 'Pressure', value: `300${nbsp}nPa`},
+          {label: 'Purification', value: `700${nbsp}Pu`},
+          {label: 'Magnetic stabilization', value: `800${nbsp}nT`},
+          {label: 'Biomass', value: `1.5${nbsp}kg`}
+        ]
+      });
     });
   });
 

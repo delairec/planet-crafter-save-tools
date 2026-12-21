@@ -46,6 +46,7 @@ import {
 import {
   terraformationLevelsSectionBiomassLabel,
   terraformationLevelsSectionHeatLabel,
+  terraformationLevelsSectionMagneticStabilizationLabel,
   terraformationLevelsSectionOxygenLabel,
   terraformationLevelsSectionPressureLabel,
   terraformationLevelsSectionPurificationLabel,
@@ -156,17 +157,18 @@ function createTerraformation(level: TerraformationLevelSummaryResponse): Overvi
       {label: terraformationLevelsSectionOxygenLabel, value: figures.oxygen},
       {label: terraformationLevelsSectionHeatLabel, value: figures.heat},
       {label: terraformationLevelsSectionPressureLabel, value: figures.pressure},
-      ...createPurificationFigures(figures.purification),
+      ...createFiguresWhenRecorded(terraformationLevelsSectionPurificationLabel, figures.purification),
+      ...createFiguresWhenRecorded(terraformationLevelsSectionMagneticStabilizationLabel, figures.magneticStabilization),
       {label: terraformationLevelsSectionBiomassLabel, value: figures.biomass}
     ]
   };
 }
 
-function createPurificationFigures(purification: string | undefined): OverviewPlanetFigureViewModel[] {
-  if (purification === undefined) {
+function createFiguresWhenRecorded(label: string, value: string | undefined): OverviewPlanetFigureViewModel[] {
+  if (value === undefined) {
     return [];
   }
-  return [{label: terraformationLevelsSectionPurificationLabel, value: purification}];
+  return [{label, value}];
 }
 
 function createPower(energy: OverviewPlanetEnergyResponse, fullBarKilowatts: number): OverviewPlanetPowerViewModel {

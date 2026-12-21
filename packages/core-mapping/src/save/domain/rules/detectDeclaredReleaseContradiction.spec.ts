@@ -72,4 +72,23 @@ describe('detectDeclaredReleaseContradiction', () => {
       expect(contradiction).toBeNull();
     });
   });
+  describe('When the save declares 2.210 and carries the format of 2.004', () => {
+    it('should name the declared version, its release and the release whose format the save carries', () => {
+      // Act
+      const contradiction = detectDeclaredReleaseContradiction({declaredVersion: '2.210', carriedRelease: '2.004'}, GAME_RELEASES);
+
+      // Assert
+      expect<DeclaredReleaseContradiction | null>(contradiction).toEqual({declaredVersion: '2.210', declaredRelease: '2.210', carriedRelease: '2.004'});
+    });
+  });
+
+  describe('When the save declares 2.210 and carries the format of 2.210', () => {
+    it('should find no contradiction', () => {
+      // Act
+      const contradiction = detectDeclaredReleaseContradiction({declaredVersion: '2.210', carriedRelease: '2.210'}, GAME_RELEASES);
+
+      // Assert
+      expect(contradiction).toBeNull();
+    });
+  });
 });

@@ -30,7 +30,7 @@ describe('selectEnergyLevelsOfDeclaredVersion', () => {
       const energyLevels = selectEnergyLevelsOfDeclaredVersion(unreadableVersion, ENERGY_LEVEL_TABLES, GAME_RELEASES);
 
       // Assert
-      expect(energyLevels.release).toBe('2.102');
+      expect(energyLevels.release).toBe('2.210');
     });
   });
 
@@ -43,7 +43,7 @@ describe('selectEnergyLevelsOfDeclaredVersion', () => {
       const energyLevels = selectEnergyLevelsOfDeclaredVersion(noDeclaredVersion, ENERGY_LEVEL_TABLES, GAME_RELEASES);
 
       // Assert
-      expect(energyLevels.release).toBe('2.102');
+      expect(energyLevels.release).toBe('2.210');
     });
   });
 });

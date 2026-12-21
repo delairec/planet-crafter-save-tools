@@ -9,6 +9,7 @@ import {
 } from "../testing/FakeSaveSectionsMapperServiceWithPrimeTerraformedAndEquipped";
 import {SAVE_CONTENT, stubSaveSectionsReader} from "../testing/stubSaveSectionsReader";
 import {stubGameReleasesReader} from "../../save/testing/stubGameReleasesReader";
+import {stubPlanetUnitsReader} from "../../save/testing/stubPlanetUnitsReader";
 import {WORLD_OBJECTS_SECTION} from "../../save/testing/saveSectionLocations";
 import {stubEnergyLevelsReader} from "../testing/stubEnergyLevelsReader";
 import {stubOptimizerRangesReader} from "../testing/stubOptimizerRangesReader";
@@ -41,6 +42,42 @@ class FakeSaveSectionsMapperServiceWithPrimeTerraformedWithoutMachines extends F
 
   override getWorldObjects(): WorldObjectEntity[] {
     return [];
+  }
+}
+
+class FakeSaveSectionsMapperServiceWithMagneticStabilizationOnMagnetarisWithoutMachines extends FakeSaveSectionsMapperServiceWithPrimeTerraformedWithoutMachines {
+  override getTerraformationLevels(): TerraformationLevelEntity[] {
+    return [
+      new TerraformationLevelEntity({
+        planetId: 'Magnetaris',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: undefined,
+        unitMagneticStabilizationLevel: 800
+      })
+    ];
+  }
+}
+
+class FakeSaveSectionsMapperServiceWithPurificationAndMagneticStabilizationOnPrimeWithoutMachines extends FakeSaveSectionsMapperServiceWithPrimeTerraformedWithoutMachines {
+  override getTerraformationLevels(): TerraformationLevelEntity[] {
+    return [
+      new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: 700,
+        unitMagneticStabilizationLevel: 800
+      })
+    ];
   }
 }
 
@@ -78,7 +115,8 @@ function createUseCase(presenter: OverviewPagePresenterPort, saveSectionsReader:
     energyLevelsReader: stubEnergyLevelsReader(),
     optimizerRangesReader: stubOptimizerRangesReader(),
     planetNamesReader: stubPlanetNamesReader(),
-    terraformationStagesReader: stubTerraformationStagesReader()
+    terraformationStagesReader: stubTerraformationStagesReader(),
+    planetUnitsReader: stubPlanetUnitsReader()
   }, presenter);
 }
 
@@ -240,6 +278,68 @@ describe('LoadOverviewPage', () => {
             unitAnimalsLevel: 600,
             unitPurificationLevel: undefined,
             terraformationIndex: 7_500,
+            biomass: 1_500
+          },
+          terraformationStage: 'Barren'
+        }]
+      }));
+    });
+  });
+
+  describe('When a planet carries a magnetic stabilization level', () => {
+    it('should present it among the terraformation levels of the planet', async () => {
+      // Arrange
+      const presenter = createPresenter();
+
+      // Act
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new FakeSaveSectionsMapperServiceWithMagneticStabilizationOnMagnetarisWithoutMachines()})).execute({content: SAVE_CONTENT, fileName: 'Standard-1.json', fileSize: SAVE_FILE_SIZE});
+
+      // Assert
+      expect(presenter.displayOverviewPage).toHaveBeenCalledWith(expect.objectContaining({
+        planets: [{
+          planetName: 'Magnetaris',
+          terraformation: {
+            planetId: 'Magnetaris',
+            unitOxygenLevel: 100,
+            unitHeatLevel: 200,
+            unitPressureLevel: 300,
+            unitPlantsLevel: 400,
+            unitInsectsLevel: 500,
+            unitAnimalsLevel: 600,
+            unitPurificationLevel: undefined,
+            unitMagneticStabilizationLevel: 800,
+            terraformationIndex: 2_900,
+            biomass: 1_500
+          }
+        }]
+      }));
+    });
+  });
+
+  describe('When the save carries a level for a unit the planet does not have', () => {
+    it('should present the planet without that level, nor count it in its Terraformation Index', async () => {
+      // Arrange
+      const presenter = createPresenter();
+
+      // Act
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new FakeSaveSectionsMapperServiceWithPurificationAndMagneticStabilizationOnPrimeWithoutMachines()})).execute({content: SAVE_CONTENT, fileName: 'Standard-1.json', fileSize: SAVE_FILE_SIZE});
+
+      // Assert
+      expect(presenter.displayOverviewPage).toHaveBeenCalledWith(expect.objectContaining({
+        systemTerraformationIndex: {index: 2_100, planetCount: 1},
+        planets: [{
+          planetName: 'Prime',
+          terraformation: {
+            planetId: 'Prime',
+            unitOxygenLevel: 100,
+            unitHeatLevel: 200,
+            unitPressureLevel: 300,
+            unitPlantsLevel: 400,
+            unitInsectsLevel: 500,
+            unitAnimalsLevel: 600,
+            unitPurificationLevel: undefined,
+            unitMagneticStabilizationLevel: undefined,
+            terraformationIndex: 2_100,
             biomass: 1_500
           },
           terraformationStage: 'Barren'
