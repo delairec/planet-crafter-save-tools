@@ -117,5 +117,13 @@
   {"worldObjectName": "HologramGenerator", "role": "consumption", "kilowatts": 75, "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/fc773247f9efc6e67fabcffa4912bf0197f9976b/data_v1.json"},
   {"worldObjectName": "PlanetViewer1", "role": "consumption", "kilowatts": 75, "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/fc773247f9efc6e67fabcffa4912bf0197f9976b/data_v1.json"},
   {"worldObjectName": "Megadome1", "role": "consumption", "kilowatts": 250, "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/fc773247f9efc6e67fabcffa4912bf0197f9976b/data_v1.json"},
-  {"worldObjectName": "TreePlanter3", "role": "consumption", "kilowatts": 85, "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/fc773247f9efc6e67fabcffa4912bf0197f9976b/data_v1.json"}
+  {"worldObjectName": "TreePlanter3", "role": "consumption", "kilowatts": 85, "source": "https://raw.githubusercontent.com/rizeabovedataworks/planetcraftercompaniondata/fc773247f9efc6e67fabcffa4912bf0197f9976b/data_v1.json"},
+  {"worldObjectName": "LaunchPlatform2", "role": "consumption", "kilowatts": 255},
+  {"worldObjectName": "MagnetarWaterCollector1", "role": "consumption", "kilowatts": 29},
+  {"worldObjectName": "MagnetismCraftStation1", "role": "consumption", "kilowatts": 0.5},
+  {"worldObjectName": "PlasmaCollector1", "role": "consumption", "kilowatts": 0.15},
+  {"worldObjectName": "PlasmaCollector2", "role": "consumption", "kilowatts": 18},
+  {"worldObjectName": "PlasmaCollector3", "role": "consumption", "kilowatts": 284},
+  {"worldObjectName": "PlasmaCollector4", "role": "consumption", "kilowatts": 502},
+  {"worldObjectName": "ScreenMagnetism1", "role": "consumption", "kilowatts": 1.25}
 ]

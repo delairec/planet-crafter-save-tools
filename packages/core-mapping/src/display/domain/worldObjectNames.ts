@@ -1,6 +1,6 @@
 // `gId` inventory of the game's world objects, regenerated on 2026-09-09 from the pinned label file
 // https://github.com/akarnokd/ThePlanetCrafterMods/blob/3f10f457eb9dab78537a3b9dc9f1692679782391/UITranslationEnglishPlus/labels-engplus.txt
-// and from the reference saves. The attestation rule, what that file is exactly and what the three
+// from the reference saves, and from the English localization asset of game release 2.210. The attestation rule, what that file is exactly and what the three
 // groups below do and do not claim are in docs/energy-levels.md, "World object names and labels".
 
 const WORLD_OBJECT_NAMES_PRODUCING_ENERGY = [
@@ -126,6 +126,14 @@ const WORLD_OBJECT_NAMES_CONSUMING_ENERGY = [
   'PlanetViewer1',
   'Megadome1',
   'TreePlanter3',
+  'LaunchPlatform2',
+  'MagnetarWaterCollector1',
+  'MagnetismCraftStation1',
+  'PlasmaCollector1',
+  'PlasmaCollector2',
+  'PlasmaCollector3',
+  'PlasmaCollector4',
+  'ScreenMagnetism1',
 ] as const;
 
 const WORLD_OBJECT_NAMES_WITHOUT_KNOWN_ENERGY_LEVEL = [

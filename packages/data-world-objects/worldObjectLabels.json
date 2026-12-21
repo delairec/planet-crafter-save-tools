@@ -650,5 +650,13 @@
   {"worldObjectName": "Poster6", "label": "Poster F"},
   {"worldObjectName": "Poster7", "label": "Poster G"},
   {"worldObjectName": "Poster8", "label": "Poster H"},
-  {"worldObjectName": "Poster9", "label": "Poster I"}
+  {"worldObjectName": "Poster9", "label": "Poster I"},
+  {"worldObjectName": "LaunchPlatform2", "label": "Launch Platform T2"},
+  {"worldObjectName": "MagnetarWaterCollector1", "label": "Liquid magnetar collector"},
+  {"worldObjectName": "MagnetismCraftStation1", "label": "Craft Station – Magnetism"},
+  {"worldObjectName": "PlasmaCollector1", "label": "Plasma collector T1"},
+  {"worldObjectName": "PlasmaCollector2", "label": "Plasma collector T2"},
+  {"worldObjectName": "PlasmaCollector3", "label": "Plasma collector T3"},
+  {"worldObjectName": "PlasmaCollector4", "label": "Plasma collector T4"},
+  {"worldObjectName": "ScreenMagnetism1", "label": "Screen - Magnetic stabilization"}
 ]
