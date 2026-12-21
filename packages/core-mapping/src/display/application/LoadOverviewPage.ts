@@ -148,6 +148,7 @@ function describeTerraformationLevel(level: TerraformationLevelEntity): Terrafor
     unitInsectsLevel: level.unitInsectsLevel,
     unitAnimalsLevel: level.unitAnimalsLevel,
     unitPurificationLevel: level.unitPurificationLevel,
+    unitMagneticStabilizationLevel: level.unitMagneticStabilizationLevel,
     terraformationIndex: level.terraformationIndex,
     biomass: level.biomass
   };

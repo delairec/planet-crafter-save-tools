@@ -3154,9 +3154,9 @@ TASK FIX197
 	SOURCE "Owner report, 2026-12-21: a save written by 2.210 is reported invalid while the game"
 		+ "reads it; the owner asked for the task and for Ada to deliver it"
 		REF @GAME_RELEASE.2.210
-	SPEC "the Terraformation page lists the magnetic stabilization level of a planet that has the"
-		+ "unit after its purification, in teslas from nT to GT, and no such row for a planet"
-		+ "without the unit"
+	SPEC "the Terraformation page and the planet card of the Overview page list the magnetic"
+		+ "stabilization level of a planet that has the unit after its purification, in teslas from"
+		+ "nT to GT, and no such row for a planet without the unit"
 		IMPL "packages/core-mapping/src/display/presentation/mappers/createPlanetTerraformationZone.spec.ts::should"
 			+ "list it after purification, its bar against the largest environmental level"
 		IMPL "packages/core-mapping/src/display/presentation/mappers/formatters/formatNumber/tesla.strategy.spec.ts::should"
@@ -3165,4 +3165,10 @@ TASK FIX197
 			+ "present it among the levels of the planet"
 		IMPL "packages/ui-save-manager/e2e/display-terraformation.e2e.ts::should list it after"
 			+ "purification, in teslas"
+		IMPL "packages/core-mapping/src/display/application/LoadOverviewPage.spec.ts::should"
+			+ "present it among the terraformation levels of the planet"
+		IMPL "packages/core-mapping/src/display/presentation/OverviewPagePresenter.spec.ts::should"
+			+ "show it after purification, in teslas"
+		IMPL "packages/ui-save-manager/e2e/display-overview.e2e.ts::should list it on the card of"
+			+ "the planet after purification, in teslas"
 	DELIVERED_BY 294

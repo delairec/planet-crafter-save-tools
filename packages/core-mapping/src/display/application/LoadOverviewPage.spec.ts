@@ -44,6 +44,24 @@ class FakeSaveSectionsMapperServiceWithPrimeTerraformedWithoutMachines extends F
   }
 }
 
+class FakeSaveSectionsMapperServiceWithMagneticStabilizationOnPrimeWithoutMachines extends FakeSaveSectionsMapperServiceWithPrimeTerraformedWithoutMachines {
+  override getTerraformationLevels(): TerraformationLevelEntity[] {
+    return [
+      new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: 700,
+        unitMagneticStabilizationLevel: 800
+      })
+    ];
+  }
+}
+
 class FakeSaveSectionsMapperServiceWithAnUnnamedPlanetEquippedBeforePrime extends FakeSaveSectionsMapperService {
   override getTerraformationLevels(): TerraformationLevelEntity[] {
     return [PRIME_TERRAFORMATION_LEVEL];
@@ -240,6 +258,37 @@ describe('LoadOverviewPage', () => {
             unitAnimalsLevel: 600,
             unitPurificationLevel: undefined,
             terraformationIndex: 7_500,
+            biomass: 1_500
+          },
+          terraformationStage: 'Barren'
+        }]
+      }));
+    });
+  });
+
+  describe('When a planet carries a magnetic stabilization level', () => {
+    it('should present it among the terraformation levels of the planet', async () => {
+      // Arrange
+      const presenter = createPresenter();
+
+      // Act
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new FakeSaveSectionsMapperServiceWithMagneticStabilizationOnPrimeWithoutMachines()})).execute({content: SAVE_CONTENT, fileName: 'Standard-1.json', fileSize: SAVE_FILE_SIZE});
+
+      // Assert
+      expect(presenter.displayOverviewPage).toHaveBeenCalledWith(expect.objectContaining({
+        planets: [{
+          planetName: 'Prime',
+          terraformation: {
+            planetId: 'Prime',
+            unitOxygenLevel: 100,
+            unitHeatLevel: 200,
+            unitPressureLevel: 300,
+            unitPlantsLevel: 400,
+            unitInsectsLevel: 500,
+            unitAnimalsLevel: 600,
+            unitPurificationLevel: 700,
+            unitMagneticStabilizationLevel: 800,
+            terraformationIndex: 3_600,
             biomass: 1_500
           },
           terraformationStage: 'Barren'

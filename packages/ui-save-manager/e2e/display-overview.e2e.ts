@@ -5,6 +5,7 @@ const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 const legacySaveFixturePath = locateTheFixture('legacy-format_valid.json');
 const skeoUpdateSaveFixturePath = locateTheFixture('skeo-update_valid.json');
 const energyConsumptionSaveFixturePath = locateTheFixture('energy-consumption_valid.json');
+const magneticStabilizationSaveFixturePath = locateTheFixture('magnetic-stabilization_valid.json');
 const invalidSaveFixturePath = locateTheFixture('negative-gauge_invalid.json');
 
 test.describe('Overview page', () => {
@@ -196,6 +197,17 @@ test.describe('Overview page', () => {
       const productionBarWidth = (await page.getByTestId('overview-planet-0-production-bar').boundingBox())!.width;
       const consumptionBarWidth = (await page.getByTestId('overview-planet-0-consumption-bar').boundingBox())!.width;
       expect(consumptionBarWidth / productionBarWidth).toBeCloseTo(0.57, 2);
+    });
+  });
+
+  test.describe('When a save whose planet carries a magnetic stabilization level is visualized', () => {
+    test('should list it on the card of the planet after purification, in teslas', async ({page}) => {
+      // Act
+      await visualizeTheSave(page, magneticStabilizationSaveFixturePath);
+
+      // Assert
+      await expect(page.getByTestId(/^overview-planet-0-figure-\d+-label$/)).toHaveText(['O²', 'Heat', 'Pressure', 'Purification', 'Magnetic stabilization', 'Biomass']);
+      await expect(page.getByTestId(/^overview-planet-0-figure-\d+-value$/)).toHaveText(['100 ppq', '200 pK', '300 nPa', '700 Pu', '800 nT', '1.5 kg']);
     });
   });
 
