@@ -1,6 +1,6 @@
 {
   "name": "cli-validate",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Validate Planet Crafter save files against a JSON schema",
   "type": "module",
   "main": "cli/validate-cli.js",

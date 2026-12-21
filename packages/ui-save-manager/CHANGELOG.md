@@ -1,5 +1,10 @@
 # Changelog of ui-save-manager
 
+## 0.1.5 — 2026-12-21
+
+- fix(core-mapping): read, validate, merge and display the saves of game release 2.210 (#294)
+- fix(ci): pass the dependency audit, the fallow binary verification and the Node CLI specs (#295)
+
 ## 0.1.4 — 2026-10-05
 
 - feat(ui): redesign the web ui and add power levels charts (#266)
