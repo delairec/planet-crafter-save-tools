@@ -30,7 +30,6 @@
     "lint:types": "tsc --noEmit && bun run --filter './packages/*' lint:types",
     "build:ui": "bun run --filter ui-save-manager build",
     "audit:quality": "bun run guards && bun run fallow:quality && bun run fallow:health && bun run fallow:coverage-gaps",
-    "release:verify": "bun run lint:types && bun run audit:quality && bun test && bun run test:ui && bun run audit",
     "guards": "bun run --sequential --no-exit-on-error \"check:*\" validate:tables",
     "check:assertions": "bun scripts/guards/tests/check-test-assertions.ts",
     "check:contrast": "bun scripts/guards/ui/check-color-contrast.ts",

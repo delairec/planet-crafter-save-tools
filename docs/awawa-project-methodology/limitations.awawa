@@ -192,8 +192,8 @@ LIMITATION ARuntimeReachedModuleEscapesTheStaticCoverageGate
 		PR 181
 
 LIMITATION TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
-	SYMPTOM "bun run audit, the dependency gate of the Dependencies workflow and of release:verify,"
-		+ "ignores GHSA-vfj7-8cjw-p6xm by name: braces 3.0.3, reached through ui-save-manager >"
+	SYMPTOM "bun run audit, the dependency gate of the Dependencies workflow, ignores"
+		+ "GHSA-vfj7-8cjw-p6xm by name: braces 3.0.3, reached through ui-save-manager >"
 		+ "@solidjs/start > micromatch, stays installed with a high stack-exhaustion advisory and"
 		+ "the gate passes; any other advisory, on braces or elsewhere, still fails it"
 	WORKAROUND "Before a change of @solidjs/start or micromatch, check that braces is still reached"
