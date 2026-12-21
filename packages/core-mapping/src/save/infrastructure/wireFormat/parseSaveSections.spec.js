@@ -311,6 +311,19 @@ describe('parseSaveSections', () => {
     });
   });
 
+  describe('When the text holds a single part, no terraformation levels among them', () => {
+    it('should name no release whose format it carries', () => {
+      // Arrange
+      const textOfOnePart = '{"terraTokens":0}';
+
+      // Act
+      const parsedSave = parseSaveSections(textOfOnePart);
+
+      // Assert
+      expect(parsedSave.formatRelease).toBeUndefined();
+    });
+  });
+
   describe('When the save carries the twelve parts of the format of 1.618', () => {
     const terrainLayer = {layerId: 'PC-Toxicity-Layer2', planet: 110910045, colorBase: '0.5-0.5-0.5-1', colorCustom: '1-1-1-1', colorBaseLerp: 100, colorCustomLerp: 0};
 

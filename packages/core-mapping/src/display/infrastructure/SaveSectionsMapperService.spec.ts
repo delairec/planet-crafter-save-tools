@@ -405,7 +405,7 @@ describe('SaveSectionsMapperService', () => {
       const [level] = service.getTerraformationLevels();
 
       // Assert
-      expect(level?.terraformationIndex).toBe(3_600);
+      expect(level?.unitMagneticStabilizationLevel).toBe(800.0);
     });
   });
 });

@@ -1,12 +1,6 @@
 import {VALIDATION_ISSUE_CODES} from "../domain/validation/validationIssueCodes.ts";
 import type {ValidationIssue} from "../domain/validation/ValidationIssue.ts";
-
-const FLOAT_FIELDS = new Set([
-  'unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel',
-  'unitInsectsLevel', 'unitAnimalsLevel', 'unitPurificationLevel', 'unitMagneticStabilizationLevel',
-  'playerGaugeOxygen', 'playerGaugeThirst', 'playerGaugeHealth', 'playerGaugeToxic', 'playerGaugeDamages',
-  'hunger'
-]);
+import {FLOAT_FIELDS} from "./wireFormat/floatFields.js";
 
 export function validateFloatSerialization(mergedSave: string): ValidationIssue[] {
   const floatFieldsPattern = Array.from(FLOAT_FIELDS).join('|');

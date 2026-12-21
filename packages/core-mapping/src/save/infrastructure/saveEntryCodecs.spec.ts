@@ -257,7 +257,18 @@ describe('Save entry codecs', () => {
       const entry = decodeEntry(levelWithoutUnits, TERRAFORMATION_LEVEL_CODEC);
 
       // Assert
-      expect([entry.unitPurificationLevel, entry.unitMagneticStabilizationLevel]).toEqual([undefined, undefined]);
+      expect(entry).toStrictEqual({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: undefined,
+        unitMagneticStabilizationLevel: undefined,
+        specificUnlocks: false
+      });
     });
 
     it('should write it back with float.MinValue, byte for byte', () => {
