@@ -4,7 +4,25 @@ import {generateScenarioFixtures, resolveScenarioFixturePath, SCENARIO_FIXTURES}
 
 describe('generateScenarioFixtures', () => {
   describe('When the fixtures are generated', () => {
-    it('should write every fixture into the directory the scenarios read, then print their count', async () => {
+    const ignorePrintedLine = () => {};
+
+    it.each([
+      'baseline_valid.json',
+      'other-player_valid.json',
+      'negative-gauge_invalid.json',
+      'legacy-format_valid.json',
+      'skeo-update_valid.json',
+      'energy-consumption_valid.json',
+      'magnetic-stabilization_valid.json'
+    ])('should write %s into the directory the scenarios read', async (fileName) => {
+      // Act
+      await generateScenarioFixtures(ignorePrintedLine);
+
+      // Assert
+      expect<string | undefined>(await readFile(resolveScenarioFixturePath(fileName), 'utf8')).toBe(SCENARIO_FIXTURES.find((fixture) => fixture.fileName === fileName)?.generateContent());
+    });
+
+    it('should print the count of the fixtures written', async () => {
       // Arrange
       const printed: string[] = [];
 
@@ -12,8 +30,6 @@ describe('generateScenarioFixtures', () => {
       await generateScenarioFixtures(line => printed.push(line));
 
       // Assert
-      const writtenContents = await Promise.all(SCENARIO_FIXTURES.map(({fileName}) => readFile(resolveScenarioFixturePath(fileName), 'utf8')));
-      expect(writtenContents).toEqual(SCENARIO_FIXTURES.map(({generateContent}) => generateContent()));
       expect(printed).toEqual(['generate:scenario-fixtures: 7 fixture(s) written to packages/ui-save-manager/e2e/fixtures.']);
     });
   });
