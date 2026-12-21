@@ -3315,3 +3315,18 @@ TASK FIX197
 			+ "charge %s, a world object grouped as an energy consumer"
 		REF @DECISION.TheEnergyOfASaveTakesTheValuesOfItsRelease
 	DELIVERED_BY 294
+
+TASK CHORE201
+	TITLE "Let a version tag rely on the checks the push of its commit to master already ran"
+	STATUS todo
+	SPEC "the Release workflow runs no check of its own on a version tag: it passes once the"
+		+ "Quality, UI tests and Dependencies runs of the push of the tagged commit to master"
+		+ "succeed"
+		IMPL ".github/workflows/release.yml::quality.yml ui-tests.yml dependencies.yml"
+	SPEC "a version tag naming a commit that no push to master ran on fails the Release workflow"
+		IMPL ".github/workflows/release.yml::a version tag names a commit of master"
+	SPEC "the Netlify build hook of a ui-save-manager-v* tag is called only once that verification"
+		+ "has passed"
+		IMPL ".github/workflows/release.yml::needs: verify"
+	SPEC "release:verify is gone: no script runs it, and no document or entity names it"
+		IMPL "docs/wiki/releases.md::fails unless each succeeds"
