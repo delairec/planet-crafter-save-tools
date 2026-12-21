@@ -55,21 +55,30 @@ function createDefaultSaveOptions() {
   };
 }
 
-export function createFakeSaveContent(overrides = {}) {
-  return createFakeSaveString({...createDefaultSaveOptions(), ...overrides});
-}
+/** @typedef {'1.618' | '2.004' | '2.210'} SaveFormatRelease */
 
-const LEGACY_FORMAT_RELEASE = '1.618';
+/** @type {Readonly<Record<SaveFormatRelease, () => object>>} */
+const SAVE_OPTIONS_OF_FORMAT_RELEASE = {
+  '1.618': () => ({saveConfiguration: createSaveConfiguration({version: '1.618'}), terrainLayers: [createTerrainLayer()]}),
+  '2.004': () => ({}),
+  '2.210': () => ({
+    terraformationLevels: [createTerraformationLevel({}, '2.210')],
+    players: [createPlayer({}, '2.210')],
+    saveConfiguration: createSaveConfiguration({version: '2.210'})
+  })
+};
+
+const SAVE_STRING_OF_FORMAT_RELEASE = {
+  '1.618': createLegacyFakeSaveString,
+  '2.004': createFakeSaveString,
+  '2.210': createFakeSaveString
+};
 
 /**
- * Same content as `createFakeSaveContent`, in the legacy format: the Terrain Layers section a later
- * game update removed is still there, so loading it reports the legacy save format warning.
+ * @param {object} overrides
+ * @param {SaveFormatRelease} formatRelease
+ * @returns {string}
  */
-export function createLegacyFakeSaveContent(overrides = {}) {
-  return createLegacyFakeSaveString({
-    ...createDefaultSaveOptions(),
-    saveConfiguration: createSaveConfiguration({version: LEGACY_FORMAT_RELEASE}),
-    terrainLayers: [createTerrainLayer()],
-    ...overrides
-  });
+export function createFakeSaveContent(overrides = {}, formatRelease = '2.004') {
+  return SAVE_STRING_OF_FORMAT_RELEASE[formatRelease]({...createDefaultSaveOptions(), ...SAVE_OPTIONS_OF_FORMAT_RELEASE[formatRelease](), ...overrides});
 }

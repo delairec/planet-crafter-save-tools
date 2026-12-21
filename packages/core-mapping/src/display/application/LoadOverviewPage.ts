@@ -1,5 +1,6 @@
 import {UseCase} from "../../save/application/UseCase";
 import {GameReleasesReaderPort} from "../../save/application/ports/GameReleasesReaderPort";
+import {PlanetUnitsReaderPort} from "../../save/application/ports/PlanetUnitsReaderPort";
 import {GameReleaseValueObject} from "../../save/domain/valueObjects/GameReleaseValueObject";
 import {SaveSectionsReaderPort} from "./ports/SaveSectionsReaderPort";
 import {SaveSectionsMapperPort} from "./ports/SaveSectionsMapperPort";
@@ -26,6 +27,7 @@ import {isPowerConsumptionModified} from "../domain/rules/isPowerConsumptionModi
 import {measureEnergyOfEachPlanet} from "../domain/rules/measureEnergyOfEachPlanet";
 import {precedesCurrentGameRelease} from "../domain/rules/precedesCurrentGameRelease";
 import {findReachedTerraformationStage} from "../domain/rules/findReachedTerraformationStage";
+import {leaveOutLevelsOfUnitsThePlanetLacks} from "../domain/rules/leaveOutLevelsOfUnitsThePlanetLacks";
 import {PlanetEnergyLevelsValueObject} from "../domain/valueObjects/PlanetEnergyLevelsValueObject";
 import {TerraformationLevelEntity} from "../domain/entities/TerraformationLevelEntity";
 import {TerraformationStageValueObject} from "../domain/valueObjects/TerraformationStageValueObject";
@@ -37,6 +39,7 @@ export interface LoadOverviewPageReaders {
   readonly optimizerRangesReader: OptimizerRangesReaderPort;
   readonly planetNamesReader: PlanetNamesReaderPort;
   readonly terraformationStagesReader: TerraformationStagesReaderPort;
+  readonly planetUnitsReader: PlanetUnitsReaderPort;
 }
 
 export class LoadOverviewPage implements UseCase<LoadOverviewPageRequest> {
@@ -46,9 +49,10 @@ export class LoadOverviewPage implements UseCase<LoadOverviewPageRequest> {
   private readonly optimizerRangesReader: OptimizerRangesReaderPort;
   private readonly planetNamesReader: PlanetNamesReaderPort;
   private readonly terraformationStagesReader: TerraformationStagesReaderPort;
+  private readonly planetUnitsReader: PlanetUnitsReaderPort;
 
   constructor(
-    {saveSectionsReader, gameReleasesReader, energyLevelsReader, optimizerRangesReader, planetNamesReader, terraformationStagesReader}: LoadOverviewPageReaders,
+    {saveSectionsReader, gameReleasesReader, energyLevelsReader, optimizerRangesReader, planetNamesReader, terraformationStagesReader, planetUnitsReader}: LoadOverviewPageReaders,
     private readonly presenter: OverviewPagePresenterPort
   ) {
     this.saveSectionsReader = saveSectionsReader;
@@ -57,6 +61,7 @@ export class LoadOverviewPage implements UseCase<LoadOverviewPageRequest> {
     this.optimizerRangesReader = optimizerRangesReader;
     this.planetNamesReader = planetNamesReader;
     this.terraformationStagesReader = terraformationStagesReader;
+    this.planetUnitsReader = planetUnitsReader;
   }
 
   async execute({content, fileName, fileSize}: LoadOverviewPageRequest): Promise<void> {
@@ -70,7 +75,8 @@ export class LoadOverviewPage implements UseCase<LoadOverviewPageRequest> {
     const powerConsumptionModifier = resolvePowerConsumptionModifier(saveSections.getSaveConfiguration());
     const gameReleases = this.gameReleasesReader.readGameReleases();
     const energyLevels = selectEnergyLevelsOfDeclaredVersion(saveSections.getDeclaredVersion(), this.energyLevelsReader.readEnergyLevelTables(), gameReleases);
-    const terraformationLevels = saveSections.getTerraformationLevels();
+    const planetUnits = this.planetUnitsReader.readPlanetUnits();
+    const terraformationLevels = saveSections.getTerraformationLevels().map((level) => leaveOutLevelsOfUnitsThePlanetLacks(level, planetUnits));
     const allWorldObjects = saveSections.getWorldObjects();
     const inventories = saveSections.getInventories();
     const optimizerRanges = this.optimizerRangesReader.readOptimizerRanges();
@@ -148,6 +154,7 @@ function describeTerraformationLevel(level: TerraformationLevelEntity): Terrafor
     unitInsectsLevel: level.unitInsectsLevel,
     unitAnimalsLevel: level.unitAnimalsLevel,
     unitPurificationLevel: level.unitPurificationLevel,
+    unitMagneticStabilizationLevel: level.unitMagneticStabilizationLevel,
     terraformationIndex: level.terraformationIndex,
     biomass: level.biomass
   };

@@ -46,4 +46,20 @@ describe('validateFloatSerialization', () => {
       expect(issues).toEqual([]);
     });
   });
+  describe('When a float field added by 2.210 is serialized as an integer', () => {
+    it('should return a float-serialization issue', () => {
+      // Arrange
+      const save = '"playerGaugeDamages":0';
+
+      // Act
+      const issues = validateFloatSerialization(save);
+
+      // Assert
+      expect(issues).toEqual([{
+        code: VALIDATION_ISSUE_CODES.FLOAT_SERIALIZATION,
+        fieldName: 'playerGaugeDamages',
+        serializedValue: '0'
+      }]);
+    });
+  });
 });

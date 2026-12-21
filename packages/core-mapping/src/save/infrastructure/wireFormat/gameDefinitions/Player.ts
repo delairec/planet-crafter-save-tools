@@ -9,7 +9,8 @@ export interface Player {
   playerGaugeOxygen: number;
   playerGaugeThirst: number;
   playerGaugeHealth: number;
-  playerGaugeToxic: number;
+  playerGaugeToxic?: number;
+  playerGaugeDamages?: number;
   host: boolean;
   planetId: string;
   cameraView: number;

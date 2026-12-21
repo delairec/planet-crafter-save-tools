@@ -16,6 +16,7 @@ import {
   terraformationLevelsSectionBiomassLabel,
   terraformationLevelsSectionHeatLabel,
   terraformationLevelsSectionInsectsLabel,
+  terraformationLevelsSectionMagneticStabilizationLabel,
   terraformationLevelsSectionOxygenLabel,
   terraformationLevelsSectionPlantsLabel,
   terraformationLevelsSectionPressureLabel,
@@ -50,7 +51,8 @@ export function createPlanetTerraformationZone({levels, systemTerraformationInde
       {label: terraformationLevelsSectionOxygenLabel, level: levels.unitOxygenLevel, value: figures.oxygen},
       {label: terraformationLevelsSectionHeatLabel, level: levels.unitHeatLevel, value: figures.heat},
       {label: terraformationLevelsSectionPressureLabel, level: levels.unitPressureLevel, value: figures.pressure},
-      ...listPurificationLevel(levels.unitPurificationLevel, figures.purification)
+      ...listPurificationLevel(levels.unitPurificationLevel, figures.purification),
+      ...listMagneticStabilizationLevel(levels.unitMagneticStabilizationLevel, figures.magneticStabilization)
     ]),
     organicLevels: createLevelsTable(terraformationLevelsSectionBiomassLabel, figures.biomass, [
       {label: terraformationLevelsSectionPlantsLabel, level: levels.unitPlantsLevel, value: figures.plants},
@@ -87,6 +89,13 @@ function listPurificationLevel(unitPurificationLevel: number | undefined, purifi
     return [];
   }
   return [{label: terraformationLevelsSectionPurificationLabel, level: unitPurificationLevel, value: purification}];
+}
+
+function listMagneticStabilizationLevel(unitMagneticStabilizationLevel: number | undefined, magneticStabilization: string | undefined): TerraformationLevelFigure[] {
+  if (unitMagneticStabilizationLevel === undefined || magneticStabilization === undefined) {
+    return [];
+  }
+  return [{label: terraformationLevelsSectionMagneticStabilizationLabel, level: unitMagneticStabilizationLevel, value: magneticStabilization}];
 }
 
 function createLevelsTable(title: string, figure: string, levelFigures: readonly TerraformationLevelFigure[]): TerraformationLevelsTableViewModel {

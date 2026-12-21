@@ -15,10 +15,11 @@ import {SaveValidationResponse} from '../../save/application/responses/SaveValid
 import {UnreadableLine} from '../../save/domain/save/SaveSectionLocation';
 import {PlayerEntry} from '../../save/domain/save/PlayerEntry';
 import type {SaveWarning} from "../../save/domain/validation/SaveWarning";
-import {createPlayerEntry, createSaveConfigurationEntry, createTerrainLayerEntry} from '../../save/testing/createSaveEntries';
+import {createPlayerEntry, createSaveConfigurationEntry, createTerraformationLevelEntry, createTerrainLayerEntry} from '../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../save/testing/createSaveSections';
 import {INVENTORIES_SECTION, PLAYERS_SECTION} from '../../save/testing/saveSectionLocations';
 import {stubGameReleasesReader} from '../../save/testing/stubGameReleasesReader';
+import {stubPlanetUnitsReader} from '../../save/testing/stubPlanetUnitsReader';
 import {FileNameSanitizerPort} from './ports/FileNameSanitizerPort';
 
 describe('MergeSaveFiles', () => {
@@ -56,7 +57,7 @@ describe('MergeSaveFiles', () => {
       presentMergedSaveUnusable: mock()
     };
 
-    return {useCase: new MergeSaveFiles(validator, parser, serializer, stubGameReleasesReader(), fileNameSanitizer, presenter), validator, parser, serializer, fileNameSanitizer, presenter};
+    return {useCase: new MergeSaveFiles(validator, parser, serializer, stubGameReleasesReader(), stubPlanetUnitsReader(), fileNameSanitizer, presenter), validator, parser, serializer, fileNameSanitizer, presenter};
   }
 
   describe('When the release a save declares contradicts the format it carries', () => {
@@ -202,6 +203,26 @@ describe('MergeSaveFiles', () => {
       // Assert
       expect(serializer.serialize).toHaveBeenCalledWith(expect.objectContaining({
         saveConfigurations: [expect.objectContaining({saveDisplayName: 'Our merged world'})]
+      }));
+    });
+  });
+
+  describe('When a save of 2.103 is merged with a save of 2.210', () => {
+    it('should write no magnetic stabilization level for a planet of the save of 2.103 that does not have the unit', async () => {
+      // Arrange
+      const {useCase, serializer} = createUseCase({
+        parse: parserAnswering({
+          contentA: {sections: createSaveSections({formatRelease: '2.004', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Prime'})]}), errors: noParseErrors},
+          contentB: {sections: createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntry({planetId: 'Magnetaris'}, '2.210')]}), errors: noParseErrors}
+        })
+      });
+
+      // Act
+      await useCase.execute(TWO_VALID_SAVES);
+
+      // Assert
+      expect(serializer.serialize).toHaveBeenCalledWith(expect.objectContaining({
+        terraformationLevels: expect.arrayContaining([expect.objectContaining({planetId: 'Prime', unitMagneticStabilizationLevel: undefined})])
       }));
     });
   });

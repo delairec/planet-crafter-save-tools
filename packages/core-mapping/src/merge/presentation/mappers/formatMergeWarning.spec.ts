@@ -59,4 +59,29 @@ describe('formatMergeWarning', () => {
       });
     });
   });
+  describe('When the merge reports the fields writing its format dropped', () => {
+    it('should name the section and the fields', () => {
+      // Act
+      const warning = formatMergeWarning({code: 'merged-save-fields-dropped', section: 'players', fields: ['playerGaugeDamages']});
+
+      // Assert
+      expect<SaveValidationMessageViewModel>(warning).toEqual({
+        message: 'Writing that format dropped from the Players section the fields it does not carry: playerGaugeDamages.',
+        location: null
+      });
+    });
+  });
+
+  describe('When the merge reports the fields writing its format defaulted', () => {
+    it('should name the section and the fields', () => {
+      // Act
+      const warning = formatMergeWarning({code: 'merged-save-fields-defaulted', section: 'terraformationLevels', fields: ['unitMagneticStabilizationLevel', 'specificUnlocks']});
+
+      // Assert
+      expect<SaveValidationMessageViewModel>(warning).toEqual({
+        message: 'Writing that format set in the Terraformation levels section the fields the other save lacks to the value the game starts them at: unitMagneticStabilizationLevel, specificUnlocks.',
+        location: null
+      });
+    });
+  });
 });

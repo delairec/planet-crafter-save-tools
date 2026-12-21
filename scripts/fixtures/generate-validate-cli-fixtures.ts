@@ -1,14 +1,14 @@
 import {runAsEntryPointWith} from '../common/runAsEntryPointWith.ts';
 import {writeSaveFixtures, type SaveFixture} from './writeSaveFixtures.ts';
 import {appendUnreadablePlayerEntry} from './appendUnreadablePlayerEntry.ts';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
 
 const VALIDATE_CLI_FIXTURES_DIRECTORY = 'packages/cli-validate/testing/fixtures';
 
 export const VALIDATE_CLI_FIXTURES: SaveFixture[] = [
   {fileName: 'baseline_valid.json', generateContent: () => createFakeSaveContent()},
   {fileName: 'unreadable-player-entry_invalid.json', generateContent: () => appendUnreadablePlayerEntry(createFakeSaveContent())},
-  {fileName: 'legacy-format_valid.json', generateContent: () => createLegacyFakeSaveContent()}
+  {fileName: 'legacy-format_valid.json', generateContent: () => createFakeSaveContent({}, '1.618')}
 ];
 
 export function resolveValidateCliFixturePath(fileName: string): string {

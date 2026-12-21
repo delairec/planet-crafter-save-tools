@@ -7,4 +7,6 @@ export interface TerraformationLevel {
   unitInsectsLevel: number;
   unitAnimalsLevel: number;
   unitPurificationLevel: number;
+  unitMagneticStabilizationLevel?: number;
+  specificUnlocks?: boolean;
 }

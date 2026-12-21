@@ -12,6 +12,7 @@ export interface FormattedTerraformationFigures {
   heat: string;
   pressure: string;
   purification?: string;
+  magneticStabilization?: string;
   plants: string;
   insects: string;
   animals: string;
@@ -25,6 +26,7 @@ export function formatTerraformationFigures(level: TerraformationLevelSummaryRes
     heat: formatNumber(level.unitHeatLevel, FormatNumberStrategies.KELVIN),
     pressure: formatNumber(level.unitPressureLevel, FormatNumberStrategies.PASCAL),
     ...formatPurification(level.unitPurificationLevel),
+    ...formatMagneticStabilization(level.unitMagneticStabilizationLevel),
     plants: formatNumber(level.unitPlantsLevel, FormatNumberStrategies.WEIGHT),
     insects: formatNumber(level.unitInsectsLevel, FormatNumberStrategies.WEIGHT),
     animals: formatNumber(level.unitAnimalsLevel, FormatNumberStrategies.WEIGHT),
@@ -38,4 +40,12 @@ function formatPurification(unitPurificationLevel: number | undefined): Pick<For
   }
 
   return {purification: formatNumber(unitPurificationLevel, FormatNumberStrategies.SYMBOL) + terraformationLevelsSectionPurificationUnit};
+}
+
+function formatMagneticStabilization(unitMagneticStabilizationLevel: number | undefined): Pick<FormattedTerraformationFigures, 'magneticStabilization'> {
+  if (unitMagneticStabilizationLevel === undefined) {
+    return {};
+  }
+
+  return {magneticStabilization: formatNumber(unitMagneticStabilizationLevel, FormatNumberStrategies.TESLA)};
 }

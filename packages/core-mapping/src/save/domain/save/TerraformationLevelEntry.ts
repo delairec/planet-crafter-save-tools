@@ -7,4 +7,6 @@ export interface TerraformationLevelEntry {
   readonly unitInsectsLevel: number;
   readonly unitAnimalsLevel: number;
   readonly unitPurificationLevel: number | undefined;
+  readonly unitMagneticStabilizationLevel?: number | undefined;
+  readonly specificUnlocks?: boolean;
 }

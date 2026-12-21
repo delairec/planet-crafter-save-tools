@@ -2,9 +2,11 @@ import {describe, expect, it} from 'bun:test';
 import {mergeSaveSections} from './mergeSaveSections';
 import {createGlobalMetadataEntry, createSaveConfigurationEntry} from '../../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../../save/testing/createSaveSections';
+import {GAME_RELEASES} from '../../../save/testing/gameReleasesFixture';
+import {PLANET_UNITS} from '../../../save/testing/planetUnitsFixture';
 
 describe('Determine save order', () => {
-  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false};
+  const mergeOptions = {saveDisplayName: 'SAVE_NAME', preferLegacyFormat: false, gameReleases: GAME_RELEASES, planetUnits: PLANET_UNITS};
 
   const primeConfig = createSaveConfigurationEntry({planetId: 'Prime'});
   const toxicityConfig = createSaveConfigurationEntry({planetId: 'Toxicity'});

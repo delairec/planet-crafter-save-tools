@@ -12,12 +12,15 @@ export class UnknownFormatReleaseError extends Error {
 }
 
 /**
- * The release whose format a save carries: the first release of the table writing its part count.
  * @param {number} splitPartsCount
+ * @param {readonly string[]} terraformationLevelFields
  * @returns {string | undefined} undefined when no release writes that count
  */
-export function findCarriedRelease(splitPartsCount) {
-  return gameReleases.find((row) => row.splitPartsCount === splitPartsCount)?.release;
+export function findCarriedRelease(splitPartsCount, terraformationLevelFields) {
+  const rowsOfPartsCount = gameReleases.filter((row) => row.splitPartsCount === splitPartsCount);
+  const markedRow = rowsOfPartsCount.find(({terraformationLevelMarker}) => terraformationLevelMarker !== undefined && terraformationLevelFields.includes(terraformationLevelMarker));
+
+  return (markedRow ?? rowsOfPartsCount.find(({terraformationLevelMarker}) => terraformationLevelMarker === undefined))?.release;
 }
 
 /**

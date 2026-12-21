@@ -85,7 +85,8 @@ export class SaveSectionsMapperService implements SaveSectionsMapperPort {
       unitPlantsLevel: level.unitPlantsLevel,
       unitInsectsLevel: level.unitInsectsLevel,
       unitAnimalsLevel: level.unitAnimalsLevel,
-      unitPurificationLevel: level.unitPurificationLevel
+      unitPurificationLevel: level.unitPurificationLevel,
+      unitMagneticStabilizationLevel: level.unitMagneticStabilizationLevel
     }));
   }
 

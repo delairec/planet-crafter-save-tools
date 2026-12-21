@@ -15,7 +15,7 @@ const CURRENT_GAME_RELEASE = resolveCurrentGameRelease(GAME_RELEASES);
 describe('EnergyLevelsReaderService', () => {
 
   describe('When it reads the energy levels of the last release', () => {
-    const energyLevels = selectEnergyLevelsOfDeclaredVersion('2.103', GAME_ENERGY_TABLES, GAME_RELEASES);
+    const energyLevels = selectEnergyLevelsOfDeclaredVersion('2.210', GAME_ENERGY_TABLES, GAME_RELEASES);
     const {producing, consuming, withoutKnownEnergyLevel} = worldObjectNamesByEnergyRole;
 
     it.each([...producing])('should read a strictly positive production level for %s', (name) => {

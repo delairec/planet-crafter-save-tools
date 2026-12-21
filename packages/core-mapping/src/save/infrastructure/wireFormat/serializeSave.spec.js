@@ -21,7 +21,7 @@ import {
 } from './sectionIndexes.js';
 import {createPlayer, createSaveConfiguration, createStatistics, createTerraformationLevel} from './testing/createSaveRecords.js';
 import {createFakeSaveString} from './testing/createFakeSaveString.js';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from './testing/createFakeSaveContent.js';
+import {createFakeSaveContent} from './testing/createFakeSaveContent.js';
 import {parseSaveSections} from './parseSaveSections.js';
 
 /**
@@ -231,7 +231,7 @@ describe('serializeSave', () => {
 
     it('should return the exact bytes of a save of 1.618 parsed then serialized', () => {
       // Arrange
-      const save = createLegacyFakeSaveContent({terrainLayers: [terrainLayer, {...terrainLayer, layerId: 'PC-Humble-Layer1', colorBaseLerp: 101}]});
+      const save = createFakeSaveContent({terrainLayers: [terrainLayer, {...terrainLayer, layerId: 'PC-Humble-Layer1', colorBaseLerp: 101}]}, '1.618');
 
       // Act
       const result = serializeSave(readBackSave(save));

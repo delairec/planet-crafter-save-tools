@@ -288,7 +288,7 @@ recorded, and it was wrong in both directions: it carried 104 names nothing corr
 independent sources attest, among them `Incubator2` and `InsideLamp2`, two real consumers that could not be priced
 because the type refused them.
 
-**Attestation rule.** A name is kept only if at least one of these two sources carries it:
+**Attestation rule.** A name is kept only if at least one of these three sources carries it:
 
 - the 639 `GROUP_NAME_<gId>=<display name>` keys of the English label file of the community mod [(UI) English Plus Translation](https://github.com/akarnokd/ThePlanetCrafterMods/blob/3f10f457eb9dab78537a3b9dc9f1692679782391/UITranslationEnglishPlus/labels-engplus.txt).
   That mod overrides the game's vanilla English labels, so its *wording* is community-made, but its *keys* are the
@@ -296,6 +296,10 @@ because the type refused them.
   game version 2.102 (`LibCommon/GameVersionCheck.cs`, `TargetVersion = "2.102"`), and it is the source that
   distinguishes `OreBreaker*` (ore crusher) from `OreExtractor*`, `InterplanetaryExchangePlatform1` (exchange
   shuttle) and `LarvaeBase1..3` (larva items, not machines).
+- the `GROUP_NAME_<gId>` keys of `LocalizationSpaceCrafter`, the English localization asset of the game itself,
+  read in release 2.210 (Steam build 27444506) on 2026-12-21, for the eight energy consumers that release adds:
+  `LaunchPlatform2`, `MagnetarWaterCollector1`, `MagnetismCraftStation1`, `PlasmaCollector1`..`4` and
+  `ScreenMagnetism1`; their labels take its English wording.
 - the `gId`s read in the six private reference saves — 14 further names, all unlabelled scenery, blueprints and
   escape pods (`RockExplodable`, `Elevator`, `GenerationGroupVein`, `Blueprint*`, `EscapePod*`, …).
 

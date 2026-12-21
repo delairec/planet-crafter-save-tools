@@ -16,7 +16,9 @@ export function mergeTerraformationLevels(terraformationLevelsA: readonly Terraf
         unitPlantsLevel: Math.max(levelA.unitPlantsLevel, levelB.unitPlantsLevel),
         unitInsectsLevel: Math.max(levelA.unitInsectsLevel, levelB.unitInsectsLevel),
         unitAnimalsLevel: Math.max(levelA.unitAnimalsLevel, levelB.unitAnimalsLevel),
-        unitPurificationLevel: mergePurificationLevel(levelA.unitPurificationLevel, levelB.unitPurificationLevel),
+        unitPurificationLevel: mergeUnitLevelOnPlanet(levelA.unitPurificationLevel, levelB.unitPurificationLevel),
+        unitMagneticStabilizationLevel: mergeUnitLevelOnPlanet(levelA.unitMagneticStabilizationLevel, levelB.unitMagneticStabilizationLevel),
+        specificUnlocks: levelA.specificUnlocks === true || levelB.specificUnlocks === true
       };
     }
 
@@ -24,7 +26,7 @@ export function mergeTerraformationLevels(terraformationLevelsA: readonly Terraf
   });
 }
 
-function mergePurificationLevel(levelA: number | undefined, levelB: number | undefined): number | undefined {
+function mergeUnitLevelOnPlanet(levelA: number | undefined, levelB: number | undefined): number | undefined {
   if (levelA === undefined) {
     return levelB;
   }

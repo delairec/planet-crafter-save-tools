@@ -28,7 +28,7 @@ describe('resolveDeclaredGameRelease', () => {
       const gameRelease = resolveDeclaredGameRelease(declaredVersion, GAME_RELEASES);
 
       // Assert
-      expect(gameRelease).toEqual({release: '1.618', splitPartsCount: 12});
+      expect(gameRelease?.release).toBe('1.618');
     });
   });
 

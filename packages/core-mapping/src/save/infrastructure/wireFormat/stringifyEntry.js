@@ -1,13 +1,10 @@
 /** @import { TerraformationLevel, Player, WorldObject } from './gameDefinitions' */
 
 import {isRawIntegerField} from './int64Identifiers.js';
+import {FLOAT_FIELDS} from './floatFields.js';
 
-const FLOAT_FIELDS = Object.freeze(new Set([
-  'unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel',
-  'unitInsectsLevel', 'unitAnimalsLevel', 'unitPurificationLevel',
-  'playerGaugeOxygen', 'playerGaugeThirst', 'playerGaugeHealth', 'playerGaugeToxic',
-  'hunger',
-]));
+const FLOAT_MIN_VALUE = -3.4028234663852887e38;
+const FLOAT_MIN_VALUE_AS_THE_GAME_WRITES_IT = '-3.4028234663852887e38';
 
 /**
  * Like JSON.stringify but preserves the `.0` suffix of the known float fields (Unity
@@ -50,6 +47,10 @@ function stringifyField(key, value) {
 function stringifyValue(key, value) {
   if (typeof value === 'object' && value !== null) {
     throw new Error(`Unexpected save data: field "${key}" holds a nested value, while save entries are expected to be flat.`);
+  }
+
+  if (value === FLOAT_MIN_VALUE) {
+    return FLOAT_MIN_VALUE_AS_THE_GAME_WRITES_IT;
   }
 
   if (FLOAT_FIELDS.has(key) && typeof value === 'number' && Number.isInteger(value)) {

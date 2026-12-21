@@ -1,4 +1,5 @@
 import {UseCase} from "../../save/application/UseCase";
+import {PlanetUnitsReaderPort} from "../../save/application/ports/PlanetUnitsReaderPort";
 import {SaveSectionsReaderPort} from "./ports/SaveSectionsReaderPort";
 import {TerraformationPagePresenterPort} from "./ports/TerraformationPagePresenterPort";
 import {LoadSaveSectionsRequest} from "./requests/LoadSaveSectionsRequest";
@@ -7,10 +8,12 @@ import {TerraformationLevelSummaryResponse} from "./responses/TerraformationLeve
 import {computeSystemTerraformationIndex, SystemTerraformationIndex} from "../domain/rules/computeSystemTerraformationIndex";
 import {isFactorOfTheSystemTerraformationIndex} from "../domain/rules/isFactorOfTheSystemTerraformationIndex";
 import {TerraformationLevelEntity} from "../domain/entities/TerraformationLevelEntity";
+import {leaveOutLevelsOfUnitsThePlanetLacks} from "../domain/rules/leaveOutLevelsOfUnitsThePlanetLacks";
 
 export class LoadTerraformationPage implements UseCase<LoadSaveSectionsRequest> {
   constructor(
     private readonly saveSectionsReader: SaveSectionsReaderPort,
+    private readonly planetUnitsReader: PlanetUnitsReaderPort,
     private readonly presenter: TerraformationPagePresenterPort
   ) {}
 
@@ -22,7 +25,8 @@ export class LoadTerraformationPage implements UseCase<LoadSaveSectionsRequest> 
       return;
     }
 
-    const terraformationLevels = saveSections.getTerraformationLevels();
+    const planetUnits = this.planetUnitsReader.readPlanetUnits();
+    const terraformationLevels = saveSections.getTerraformationLevels().map((level) => leaveOutLevelsOfUnitsThePlanetLacks(level, planetUnits));
     const systemTerraformationIndex = computeSystemTerraformationIndex(terraformationLevels);
 
     this.presenter.displayTerraformationPage({
@@ -49,6 +53,7 @@ function describeTerraformationLevel(level: TerraformationLevelEntity): Terrafor
     unitInsectsLevel: level.unitInsectsLevel,
     unitAnimalsLevel: level.unitAnimalsLevel,
     unitPurificationLevel: level.unitPurificationLevel,
+    unitMagneticStabilizationLevel: level.unitMagneticStabilizationLevel,
     terraformationIndex: level.terraformationIndex,
     biomass: level.biomass
   };

@@ -2,6 +2,7 @@ export const terraformationLevelsSectionOxygenLabel = 'O²';
 export const terraformationLevelsSectionHeatLabel = 'Heat';
 export const terraformationLevelsSectionPressureLabel = 'Pressure';
 export const terraformationLevelsSectionPurificationLabel = 'Purification';
+export const terraformationLevelsSectionMagneticStabilizationLabel = 'Magnetic stabilization';
 export const terraformationLevelsSectionPlantsLabel = 'Plants';
 export const terraformationLevelsSectionInsectsLabel = 'Insects';
 export const terraformationLevelsSectionAnimalsLabel = 'Animals';

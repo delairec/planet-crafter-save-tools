@@ -65,4 +65,25 @@ describe('formatTerraformationFigures', () => {
       });
     });
   });
+  describe('When the planet carries a magnetic stabilization level', () => {
+    it('should format it in teslas', () => {
+      // Act
+      const figures = formatTerraformationFigures({
+        planetId: 'Prime',
+        unitOxygenLevel: 123_123,
+        unitHeatLevel: 456_456,
+        unitPressureLevel: 789_789,
+        unitPlantsLevel: 101_101,
+        unitInsectsLevel: 112_112,
+        unitAnimalsLevel: 131_131,
+        unitPurificationLevel: 415_415,
+        unitMagneticStabilizationLevel: 161_161,
+        terraformationIndex: 2_290_288,
+        biomass: 344_344
+      });
+
+      // Assert
+      expect(figures.magneticStabilization).toBe(`161.161${nbsp}μT`);
+    });
+  });
 });

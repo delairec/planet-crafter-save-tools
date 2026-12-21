@@ -241,4 +241,29 @@ describe('stringifyEntry', () => {
       expect(result).toBe('{"id":1,"playerGaugeOxygen":370.0,"playerGaugeThirst":99.9,"host":true}');
     });
   });
+  describe('When a level carries the value the game writes for a unit the planet does not have', () => {
+    it('should write it as the game writes float.MinValue', () => {
+      // Arrange
+      const entry = {unitPurificationLevel: -3.4028234663852887e38, unitMagneticStabilizationLevel: -3.4028234663852887e38};
+
+      // Act
+      const text = stringifyEntry(entry);
+
+      // Assert
+      expect(text).toBe('{"unitPurificationLevel":-3.4028234663852887e38,"unitMagneticStabilizationLevel":-3.4028234663852887e38}');
+    });
+  });
+
+  describe('When a field added by 2.210 has a whole number value', () => {
+    it('should preserve the decimal notation', () => {
+      // Arrange
+      const entry = {unitMagneticStabilizationLevel: 800, playerGaugeDamages: 0};
+
+      // Act
+      const text = stringifyEntry(entry);
+
+      // Assert
+      expect(text).toBe('{"unitMagneticStabilizationLevel":800.0,"playerGaugeDamages":0.0}');
+    });
+  });
 });

@@ -146,4 +146,22 @@ describe('createPlanetTerraformationZone', () => {
       });
     });
   });
+  describe('When the planet carries a magnetic stabilization level', () => {
+    it('should list it after purification, its bar against the largest environmental level', () => {
+      // Arrange
+      const planet: PlanetTerraformationResponse = {
+        ...PRIME_AMONG_THREE_FACTORS,
+        levels: {...PRIME_AMONG_THREE_FACTORS.levels, unitMagneticStabilizationLevel: 200_000}
+      };
+
+      // Act
+      const zone = createPlanetTerraformationZone(planet);
+
+      // Assert
+      expect(zone.environmentalLevels.rows.slice(-2)).toEqual([
+        {label: 'Purification', value: `300${nbsp}kPu`, barWidthPercentage: 75},
+        {label: 'Magnetic stabilization', value: `200${nbsp}μT`, barWidthPercentage: 50}
+      ]);
+    });
+  });
 });

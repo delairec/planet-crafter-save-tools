@@ -6,7 +6,7 @@
 
 import saveFileSchema from './wireFormat/schemas/save-file.schema.json' with {type: 'json'};
 import legacySaveFileSchema from './wireFormat/schemas/legacy-save-file.schema.json' with {type: 'json'};
-import {findSplitPartsCount} from './wireFormat/gameReleases.js';
+import saveFileOf2210Schema from './wireFormat/schemas/save-file-2210.schema.json' with {type: 'json'};
 import {resolveSectionIndexes} from './wireFormat/sectionIndexes.js';
 import {locateSaveSection} from './locateSaveSection.ts';
 import {mapSchemaErrorToValidationIssue} from './mapSchemaErrorToValidationIssue.ts';
@@ -23,11 +23,14 @@ import {SECTION_VALIDATORS_BY_SCHEMA_ID} from './wireFormat/sectionValidators.ge
 
 /**
  * @typedef {object} SaveFileSchema
- * @property {number} maxItems
  * @property {SaveFileSectionSchema[]} items
  */
 
-const SAVE_FILE_SCHEMAS = /** @type {SaveFileSchema[]} */ ([saveFileSchema, legacySaveFileSchema]);
+const SAVE_FILE_SCHEMAS_BY_FORMAT_RELEASE = /** @type {Record<string, SaveFileSchema | undefined>} */ ({
+  '1.618': legacySaveFileSchema,
+  '2.004': saveFileSchema,
+  '2.210': saveFileOf2210Schema
+});
 
 /**
  * @typedef {((entry: unknown) => boolean) & {errors?: SectionEntrySchemaError[] | null}} SectionEntryValidator
@@ -40,8 +43,7 @@ const SECTION_VALIDATORS = /** @type {Record<string, SectionEntryValidator | und
  * @returns {SaveFileSchema}
  */
 export function findSaveFileSchema(formatRelease) {
-  const splitPartsCount = formatRelease === undefined ? undefined : findSplitPartsCount(formatRelease);
-  const saveFileSchemaOfFormat = SAVE_FILE_SCHEMAS.find((schema) => schema.maxItems === splitPartsCount);
+  const saveFileSchemaOfFormat = formatRelease === undefined ? undefined : SAVE_FILE_SCHEMAS_BY_FORMAT_RELEASE[formatRelease];
 
   if (saveFileSchemaOfFormat === undefined) {
     throw new UnknownSaveFormatReleaseError(formatRelease);

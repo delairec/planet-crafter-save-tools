@@ -241,3 +241,14 @@ URL WikiTerraformationIndex
 URL WikiTerraformationStages
 	LOCATION "https://planet-crafter.fandom.com/api.php?action=parse&page=Terraformation_Stages&prop=wikitext&format=json"
 	DESC "fandom wiki page Terraformation Stages, revision 19224, read on 2026-10-04"
+
+GAME_RELEASE 2.210
+	DESC "release whose save adds unitMagneticStabilizationLevel and specificUnlocks to the"
+		+ "terraformation levels and replaces playerGaugeToxic by playerGaugeDamages in the player"
+		+ "entry"
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-21: JsonablePlanetState declares unitMagneticStabilizationLevel and"
+		+ "specificUnlocks, JsonablePlayerState declares playerGaugeDamages and no longer"
+		+ "playerGaugeToxic"
+	SOURCE "A save of the owner written by release 2.210, 2026-12-21: the game loads it, the"
+		+ "validator rejects its sections 1 and 2"

@@ -4,6 +4,7 @@
 import {
   LEGACY_SPLIT_PARTS_COUNT,
   PLAYERS_SECTION_INDEX,
+  TERRAFORMATION_LEVELS_SECTION_INDEX,
   WORLD_OBJECTS_SECTION_INDEX
 } from './sectionIndexes.js';
 import {findCarriedRelease} from './gameReleases.js';
@@ -31,7 +32,6 @@ import {keepInt64IdentifierText} from './int64Identifiers.js';
 export function parseSaveSections(save) {
   const rawSections = save.split('@');
 
-  const formatRelease = findCarriedRelease(rawSections.length);
   /** @type {UnreadableSaveLine[]} */
   const errors = [];
   const sections = rawSections.map((section, sectionIndex) => {
@@ -43,6 +43,7 @@ export function parseSaveSections(save) {
 
     return [...createSectionEntriesGenerator(sectionReading)];
   });
+  const formatRelease = findCarriedRelease(rawSections.length, listTerraformationLevelFields(sections));
 
   return /** @type {ParsedSave} */ ({
     formatRelease,
@@ -58,6 +59,16 @@ export function parseSaveSections(save) {
  */
 function verifyLegacyFormat(splitPartsCount) {
   return splitPartsCount === LEGACY_SPLIT_PARTS_COUNT ? [{code: SAVE_WARNING_CODES.LEGACY_SAVE_FORMAT}] : [];
+}
+
+/**
+ * @param {unknown[]} sections
+ * @returns {string[]}
+ */
+function listTerraformationLevelFields(sections) {
+  const [firstLevel] = /** @type {unknown[]} */ (sections[TERRAFORMATION_LEVELS_SECTION_INDEX] ?? []);
+
+  return Object.keys(/** @type {object} */ (firstLevel ?? {}));
 }
 
 function isWorldObjectsSection(sectionIndex) {

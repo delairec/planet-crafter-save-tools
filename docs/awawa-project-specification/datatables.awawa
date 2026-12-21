@@ -34,7 +34,8 @@ DATATABLE GameReleases
 	KEY release
 	JSON_SCHEMA "packages/data-save-format/gameReleases.schema.json"
 	DESC "the game releases HOLDS_FOR names, in release order, with the number of parts the saves"
-		+ "each writes split into"
+		+ "each writes split into and, where one tells its format apart from the earlier releases"
+		+ "of that count, the field its terraformation levels carry"
 
 DATATABLE EnergyLevelsOfRelease2004
 	TABLE "packages/data-energy/energyLevelsByRelease/2.004.json"
@@ -63,3 +64,9 @@ DATATABLE TerraformationStages
 	JSON_SCHEMA "packages/data-planets/terraformationStages.schema.json"
 	DESC "each terraformation stage of the game: the planets that list it, the Terraformation Index"
 		+ "it starts at and the English name the game gives it"
+
+DATATABLE PlanetUnits
+	TABLE "packages/data-planets/planetUnits.json"
+	KEY planetName
+	JSON_SCHEMA "packages/data-planets/planetUnits.schema.json"
+	DESC "the world units the planet data of each planet of the game lists"

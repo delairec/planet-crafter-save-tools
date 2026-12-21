@@ -1,6 +1,12 @@
 import {describe, expect, it} from 'bun:test';
 import {Inventory, WorldEvent, WorldObject} from './wireFormat/gameDefinitions';
-import {createGlobalMetadata, createInventory, createPlayer, createTerraformationLevel, createWorldObject} from './wireFormat/testing/createSaveRecords.js';
+import {
+  createGlobalMetadata,
+  createInventory,
+  createPlayer,
+  createTerraformationLevel,
+  createWorldObject
+} from './wireFormat/testing/createSaveRecords.js';
 import {
   decodeEntry,
   encodeEntry,
@@ -237,6 +243,55 @@ describe('Save entry codecs', () => {
 
       // Assert
       expect(decode).toThrow(UnreadableSaveEntryValueError);
+    });
+  });
+  describe('When a terraformation level of 2.210 carries float.MinValue for the units the planet does not have', () => {
+    const levelWithoutUnits = createTerraformationLevel({
+      planetId: 'Prime',
+      unitPurificationLevel: -3.4028234663852887e38,
+      unitMagneticStabilizationLevel: -3.4028234663852887e38
+    }, '2.210');
+
+    it('should hand over its terraformation level without a purification level nor a magnetic stabilization level', () => {
+      // Act
+      const entry = decodeEntry(levelWithoutUnits, TERRAFORMATION_LEVEL_CODEC);
+
+      // Assert
+      expect(entry).toStrictEqual({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: undefined,
+        unitMagneticStabilizationLevel: undefined,
+        specificUnlocks: false
+      });
+    });
+
+    it('should write it back with float.MinValue, byte for byte', () => {
+      // Act
+      const text = writeBack(levelWithoutUnits, TERRAFORMATION_LEVEL_CODEC);
+
+      // Assert
+      expect(text).toBe('{"planetId":"Prime","unitOxygenLevel":100,"unitHeatLevel":200,"unitPressureLevel":300,'
+        + '"unitPlantsLevel":400,"unitInsectsLevel":500,"unitAnimalsLevel":600,'
+        + '"unitPurificationLevel":-3.4028234663852886e+38,"unitMagneticStabilizationLevel":-3.4028234663852886e+38,"specificUnlocks":false}');
+    });
+  });
+
+  describe('When a player of 2.210 carries the damages gauge', () => {
+    it('should write it back byte for byte', () => {
+      // Act
+      const text = writeBack(createPlayer({}, '2.210'), PLAYER_CODEC);
+
+      // Assert
+      expect(text).toBe('{"id":"76561190000000001","name":"Nikowa","inventoryId":44,"equipmentId":45,'
+        + '"playerPosition":"1751.865,472.58,-1106.104","playerRotation":"0,0.5740051,0,-0.8188518",'
+        + '"playerGaugeOxygen":280,"playerGaugeThirst":96.3858642578125,"playerGaugeHealth":72.67363739013672,'
+        + '"playerGaugeDamages":0,"host":true,"planetId":"Toxicity","totalCraftedObjects":1820,"totalTerraTokenEarned":9000,"cameraView":0}');
     });
   });
 });

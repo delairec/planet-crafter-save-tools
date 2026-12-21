@@ -1,5 +1,14 @@
 # Changelog of cli-merge
 
+## 0.1.5 — 2026-12-21
+
+- Core engine updated
+- Energy values updated
+- Planet values updated
+- Save format tables updated
+- World object values updated
+- Runtime platform updated
+
 ## 0.1.4 — 2026-10-05
 
 - Core engine updated
