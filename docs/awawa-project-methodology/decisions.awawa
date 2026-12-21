@@ -2258,8 +2258,8 @@ DECISION ADependencyVersionIsHeldBackForSevenDays
 DECISION EveryActionIsPinnedOnACommitSha
 	SPEC "every uses: of .github/workflows names a full 40-character commit SHA followed by a"
 		+ "comment giving the release it resolves to; a local action is exempt"
-		IMPL ".github/workflows/quality.yml::fallow-rs/fallow@78d3fa200bb9c467ab301581a550045875a4a0ce"
-			+ "# v3.58.0"
+		IMPL ".github/workflows/quality.yml::fallow-rs/fallow@bd8fca5af5df4ccfd94c7a835d17bd93c31a7cef"
+			+ "# v3.28.0"
 		IMPL "scripts/guards/repository/check-action-pins.ts::findUnpinnedActions"
 		ENFORCED_BY "package.json::\"check:action-pins\""
 		ENFORCED_BY "scripts/guards/repository/check-action-pins.spec.ts::When a uses: names"
