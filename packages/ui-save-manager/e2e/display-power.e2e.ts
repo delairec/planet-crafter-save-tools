@@ -4,6 +4,7 @@ import {findTheBreadcrumbSteps, locateTheFixture, openThePageOfTheMenu, visualiz
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 const skeoUpdateSaveFixturePath = locateTheFixture('skeo-update_valid.json');
+const magneticStabilizationSaveFixturePath = locateTheFixture('magnetic-stabilization_valid.json');
 
 const submergedMachinesNotification = 'Submerged machines may distort the computed available energy.';
 const gameReleaseNotificationPrefix = 'Values of game release';
@@ -197,7 +198,7 @@ test.describe('Power page', () => {
   test.describe('When the Power page of a save of the current game release is opened', () => {
     test('should name no game release', async ({page}) => {
       // Arrange
-      await visualizeTheSave(page, skeoUpdateSaveFixturePath);
+      await visualizeTheSave(page, magneticStabilizationSaveFixturePath);
 
       // Act
       await openThePageOfTheMenu(page, 'Power');
