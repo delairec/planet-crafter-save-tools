@@ -384,4 +384,25 @@ describe('checkColorContrast', () => {
       });
     });
   });
+
+  describe('When a generated stylesheet names a literal color', () => {
+    it('should accept it, that stylesheet not being ours', async () => {
+      // Arrange
+      const {io, printed, exitCodes} = createFakeScriptIo({
+        files: {
+          [COLORS_FILE_PATH]: palette,
+          'packages/ui-save-manager/src/build/bundle.css': '#app {\n    color: #ffffff;\n}'
+        }
+      });
+
+      // Act
+      await checkColorContrast(io);
+
+      // Assert
+      expect({printed, exitCodes}).toEqual({
+        printed: ['check:contrast: every catalogued text/background pair meets WCAG 2.1 AA (4.5:1), and every catalogued graphic/background pair 3:1, in both themes.'],
+        exitCodes: [0]
+      });
+    });
+  });
 });

@@ -1,50 +1,11 @@
 import {describe, expect, it} from 'bun:test';
 import {createFakeScriptIo} from '../../common/testing/createFakeScriptIo.ts';
-import {checkScenarioLocators, findScenarioLocatorViolations, isScenarioFile} from './check-scenario-locators.ts';
+import {checkScenarioLocators, findScenarioLocatorViolations} from './check-scenario-locators.ts';
 
 const ACCESSIBILITY_LOCATOR_REASON = 'a scenario designates an element by its test id, never by its role, its label or its text';
 const CSS_SELECTOR_REASON = 'a scenario designates an element by its test id, never by a CSS selector';
 const REFERENCE_SCREENSHOT_REASON = 'a scenario asserts what the screen shows in words, never against a reference screenshot';
 const UNCHECKED_TEST_REASON = 'a scenario takes its test from scenarioTest, which fails a page repeating a test id';
-
-describe('isScenarioFile', () => {
-
-  describe('When the file is a scenario of a package', () => {
-    it('should recognise it wherever that scenario sits under the end-to-end directory', () => {
-      // Act
-      const isFlatScenario = isScenarioFile('packages/ui-save-manager/e2e/merge.e2e.ts');
-      const isNestedScenario = isScenarioFile('packages/ui-save-manager/e2e/flows/display.e2e.ts');
-
-      // Assert
-      expect(isFlatScenario).toBe(true);
-      expect(isNestedScenario).toBe(true);
-    });
-  });
-
-  describe('When the file is a unit spec or a fixture', () => {
-    it('should leave it alone, the scenario suffix being what tells a scenario apart', () => {
-      // Act
-      const isUnitSpec = isScenarioFile('packages/ui-save-manager/src/lib/useLoadSaveFile.spec.ts');
-      const isFixture = isScenarioFile('packages/ui-save-manager/e2e/fixtures/baseline_valid.json');
-
-      // Assert
-      expect(isUnitSpec).toBe(false);
-      expect(isFixture).toBe(false);
-    });
-  });
-
-  describe('When the file is generated', () => {
-    it('should leave it alone even with the scenario suffix', () => {
-      // Act
-      const isInstalledDependency = isScenarioFile('node_modules/some-lib/e2e/thing.e2e.ts');
-      const isBuildOutput = isScenarioFile('packages/ui-save-manager/.output/e2e/thing.e2e.ts');
-
-      // Assert
-      expect(isInstalledDependency).toBe(false);
-      expect(isBuildOutput).toBe(false);
-    });
-  });
-});
 
 describe('findScenarioLocatorViolations', () => {
 
@@ -302,6 +263,46 @@ describe('checkScenarioLocators', () => {
           'check:locators: 1 line(s) designating an element by something other than its test id.'
         ],
         exitCodes: [1]
+      });
+    });
+  });
+
+  describe('When a scenario of an installed dependency designates an element by its role', () => {
+    it('should accept it, that scenario not being ours', async () => {
+      // Arrange
+      const {io, printed, exitCodes} = createFakeScriptIo({
+        files: {
+          'node_modules/some-lib/e2e/thing.e2e.ts': "await page.getByRole('button').click();"
+        }
+      });
+
+      // Act
+      await checkScenarioLocators(io);
+
+      // Assert
+      expect({printed, exitCodes}).toEqual({
+        printed: ['check:locators: no scenario designates an element by something other than its test id.'],
+        exitCodes: [0]
+      });
+    });
+  });
+
+  describe('When a unit spec designates an element by its role', () => {
+    it('should accept it, the test id being imposed on scenarios alone', async () => {
+      // Arrange
+      const {io, printed, exitCodes} = createFakeScriptIo({
+        files: {
+          'packages/ui-save-manager/src/components/FieldsGroup.spec.ts': "await page.getByRole('button').click();"
+        }
+      });
+
+      // Act
+      await checkScenarioLocators(io);
+
+      // Assert
+      expect({printed, exitCodes}).toEqual({
+        printed: ['check:locators: no scenario designates an element by something other than its test id.'],
+        exitCodes: [0]
       });
     });
   });

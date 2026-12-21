@@ -235,4 +235,24 @@ describe('checkSaveLineReader', () => {
       });
     });
   });
+
+  describe('When a spec calls JSON.parse', () => {
+    it('should accept it, the parser being imposed on production modules alone', async () => {
+      // Arrange
+      const {io, printed, exitCodes} = createFakeScriptIo({
+        files: {
+          'packages/cli-validate/src/readPlayers.spec.js': 'const players = JSON.parse(line);'
+        }
+      });
+
+      // Act
+      await checkSaveLineReader(io);
+
+      // Assert
+      expect({printed, exitCodes}).toEqual({
+        printed: ['check:save-line-reader: no production module calls JSON.parse outside packages/core-mapping/src/save/infrastructure/wireFormat/parseSaveSections.js.'],
+        exitCodes: [0]
+      });
+    });
+  });
 });
