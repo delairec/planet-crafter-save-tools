@@ -16,7 +16,7 @@ describe('precedesCurrentGameRelease', () => {
   describe('When the release is the last of the releases table', () => {
     it('should tell that it does not precede the current game release', () => {
       // Act
-      const precedes = precedesCurrentGameRelease('2.102', GAME_RELEASES);
+      const precedes = precedesCurrentGameRelease('2.210', GAME_RELEASES);
 
       // Assert
       expect(precedes).toBe(false);

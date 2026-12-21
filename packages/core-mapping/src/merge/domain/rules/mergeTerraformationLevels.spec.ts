@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'bun:test';
 import {mergeTerraformationLevels} from './mergeTerraformationLevels';
-import {createTerraformationLevelEntry} from '../../../save/testing/createSaveEntries';
+import {createTerraformationLevelEntry, createTerraformationLevelEntryOf2210} from '../../../save/testing/createSaveEntries';
 import {TerraformationLevelEntry} from '../../../save/domain/save/TerraformationLevelEntry';
 
 describe('Merge terraformation levels', () => {
@@ -121,6 +121,76 @@ describe('Merge terraformation levels', () => {
 
       // Assert
       expect(result[0]?.unitPurificationLevel).toBe(500.0);
+    });
+  });
+  describe('When both saves carry the magnetic stabilization level of the same planet', () => {
+    it('should take the higher magnetic stabilization level', () => {
+      // Arrange
+      const levelA = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: 800.0});
+      const levelB = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: 900.0});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel?.unitMagneticStabilizationLevel).toBe(900.0);
+    });
+
+    it('should take the level of the save whose planet has the unit', () => {
+      // Arrange
+      const unitNotOnPlanet = undefined;
+      const levelA = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: unitNotOnPlanet});
+      const levelB = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: 900.0});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel?.unitMagneticStabilizationLevel).toBe(900.0);
+    });
+
+    it('should leave the planet without a magnetic stabilization level when neither save has the unit', () => {
+      // Arrange
+      const unitNotOnPlanet = undefined;
+      const levelA = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: unitNotOnPlanet});
+      const levelB = createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: unitNotOnPlanet});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel?.unitMagneticStabilizationLevel).toBeUndefined();
+    });
+  });
+
+  describe('When either save grants the planet its specific unlocks', () => {
+    it.each([
+      [true, false],
+      [false, true]
+    ])('should grant them when save A carries %p and save B %p', (specificUnlocksA, specificUnlocksB) => {
+      // Arrange
+      const levelA = createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: specificUnlocksA});
+      const levelB = createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: specificUnlocksB});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel?.specificUnlocks).toBe(true);
+    });
+  });
+
+  describe('When neither save grants the planet its specific unlocks', () => {
+    it('should not grant them', () => {
+      // Arrange
+      const levelA = createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: false});
+      const levelB = createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: false});
+
+      // Act
+      const [mergedLevel] = mergeTerraformationLevels([levelA], [levelB]);
+
+      // Assert
+      expect(mergedLevel?.specificUnlocks).toBe(false);
     });
   });
 });

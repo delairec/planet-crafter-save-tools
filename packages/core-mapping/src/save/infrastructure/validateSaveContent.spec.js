@@ -2,7 +2,7 @@ import {describe, expect, it} from 'bun:test';
 import {validateSaveContent} from './validateSaveContent.js';
 import {VALIDATION_ISSUE_CODES} from '../domain/validation/validationIssueCodes.ts';
 import {createFakeSaveString} from './wireFormat/testing/createFakeSaveString.js';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent, createFakeSaveContentOf2210, createLegacyFakeSaveContent} from './wireFormat/testing/createFakeSaveContent.js';
 import {stringifyEntry} from './wireFormat/stringifyEntry.js';
 import {replaceSaveSection} from './wireFormat/replaceSaveSection.js';
 import {
@@ -11,9 +11,11 @@ import {
   createInventory,
   createMailboxMessage,
   createPlayer,
+  createPlayerOf2210,
   createSaveConfiguration,
   createStatistics,
   createTerraformationLevel,
+  createTerraformationLevelOf2210,
   createTerrainLayer,
   createWorldObject
 } from './wireFormat/testing/createSaveRecords.js';
@@ -694,6 +696,72 @@ describe('validateSaveContent', () => {
       expect(result.errors).toEqual([
         {code: VALIDATION_ISSUE_CODES.UNEXPECTED_SECTION_COUNT, foundSectionCount: 2, expectedSectionCounts: [11, 12]}
       ]);
+    });
+  });
+  describe('When the save carries the format of 2.210', () => {
+    it('should report the save as valid, with no error and no warning', () => {
+      // Arrange
+      const save = createFakeSaveContentOf2210();
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result).toMatchObject({isValid: true, errors: [], warnings: []});
+    });
+
+    it('should accept a unit the planet does not have, carried as float.MinValue', () => {
+      // Arrange
+      const save = createFakeSaveContentOf2210({
+        terraformationLevels: [createTerraformationLevelOf2210({
+          planetId: 'Prime',
+          unitPurificationLevel: -3.4028234663852887e38,
+          unitMagneticStabilizationLevel: -3.4028234663852887e38
+        })]
+      });
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result).toMatchObject({isValid: true, errors: []});
+    });
+
+    it('should reject a player entry of the format of 2.103', () => {
+      // Arrange
+      const save = createFakeSaveContentOf2210({players: [createPlayer()]});
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
+    });
+
+    it('should reject a terraformation level of the format of 2.103 beside one of 2.210', () => {
+      // Arrange
+      const save = createFakeSaveContentOf2210({
+        terraformationLevels: [createTerraformationLevelOf2210(), createTerraformationLevel({planetId: 'Prime'})]
+      });
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
+    });
+  });
+
+  describe('When the save carries the format of 2.103 with a player entry of 2.210', () => {
+    it('should reject the save', () => {
+      // Arrange
+      const save = createFakeSaveContent({players: [createPlayerOf2210()]});
+
+      // Act
+      const result = validateSaveContent(save);
+
+      // Assert
+      expect(result.isValid).toBe(false);
     });
   });
 });

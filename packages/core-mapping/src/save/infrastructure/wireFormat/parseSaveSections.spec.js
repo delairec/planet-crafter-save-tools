@@ -1,7 +1,12 @@
 import {describe, it, expect} from 'bun:test';
 import {parseSaveSections} from './parseSaveSections.js';
 import {createFakeSaveString, createLegacyFakeSaveString} from './testing/createFakeSaveString.js';
-import {createSaveConfiguration} from './testing/createSaveRecords.js';
+import {
+  createPlayerOf2210,
+  createSaveConfiguration,
+  createTerraformationLevel,
+  createTerraformationLevelOf2210
+} from './testing/createSaveRecords.js';
 import {
   GLOBAL_METADATA_SECTION_INDEX,
   INVENTORIES_SECTION_INDEX,
@@ -403,6 +408,31 @@ describe('parseSaveSections', () => {
 
       // Assert
       expect(formatRelease).toBeUndefined();
+    });
+  });
+  describe('When the terraformation levels carry the magnetic stabilization level', () => {
+    it('should name 2.210 as the release whose format it carries', () => {
+      // Arrange
+      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevelOf2210()], players: [createPlayerOf2210()]});
+
+      // Act
+      const {formatRelease} = parseSaveSections(save);
+
+      // Assert
+      expect(formatRelease).toBe('2.210');
+    });
+  });
+
+  describe('When the terraformation levels carry no magnetic stabilization level', () => {
+    it('should name 2.004 as the release whose format it carries, whatever its players carry', () => {
+      // Arrange
+      const save = createFakeSaveString({terraformationLevels: [createTerraformationLevel()], players: [createPlayerOf2210()]});
+
+      // Act
+      const {formatRelease} = parseSaveSections(save);
+
+      // Assert
+      expect(formatRelease).toBe('2.004');
     });
   });
 });

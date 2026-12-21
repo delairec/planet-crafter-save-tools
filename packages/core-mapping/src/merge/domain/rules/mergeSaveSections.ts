@@ -12,11 +12,23 @@ import {determineSaveOrder} from './determineSaveOrder';
 import {collectEjectedPlayerInventoryIds} from './collectEjectedPlayerInventoryIds';
 import {selectWrittenFormatSave} from './selectWrittenFormatSave';
 import {mergeTerrainLayers} from './mergeTerrainLayers';
+import {ConformedEntries, conformEntriesToFormat} from './conformEntriesToFormat';
 import {MergedSaveSections} from './MergedSaveSections';
 import {MergeWarning} from './MergeWarning';
 import {SaveSectionsMerge} from './SaveSectionsMerge';
 import {compareGameReleases} from '../../../save/domain/rules/compareGameReleases';
 import {SaveSections} from '../../../save/domain/save/SaveSections';
+import {TerraformationLevelEntry} from '../../../save/domain/save/TerraformationLevelEntry';
+import {PlayerEntry} from '../../../save/domain/save/PlayerEntry';
+import type {SaveSectionName} from '../../../save/domain/save/SaveSectionLocation';
+
+const TERRAFORMATION_LEVEL_FORMAT_FIELDS_AT_GAME_START: Partial<TerraformationLevelEntry> = {unitMagneticStabilizationLevel: 0, specificUnlocks: false};
+const PLAYER_FORMAT_FIELDS_AT_GAME_START: Partial<PlayerEntry> = {playerGaugeToxic: 0, playerGaugeDamages: 0};
+
+interface ConformedSections {
+  readonly terraformationLevels: ConformedEntries<TerraformationLevelEntry>;
+  readonly players: ConformedEntries<PlayerEntry>;
+}
 
 export interface MergeOptions {
   saveDisplayName: string;
@@ -28,12 +40,24 @@ export function mergeSaveSections(sectionsA: SaveSections, sectionsB: SaveSectio
   const writtenFormatSave = selectWrittenFormatSave(mainSave, secondarySave, preferLegacyFormat);
 
   const ejectedPlayerIds = collectEjectedPlayerInventoryIds(mainSave.players, secondarySave.players, secondarySave.inventories);
+  const mergedPlayers = mergePlayers(mainSave.players, secondarySave.players);
+  const conformedSections: ConformedSections = {
+    terraformationLevels: conformEntriesToFormat(
+      mergeTerraformationLevels(mainSave.terraformationLevels, secondarySave.terraformationLevels),
+      writtenFormatSave.terraformationLevels[0],
+      TERRAFORMATION_LEVEL_FORMAT_FIELDS_AT_GAME_START
+    ),
+    players: conformEntriesToFormat([...mergedPlayers.fromSaveA, ...mergedPlayers.fromSaveB], writtenFormatSave.players[0], PLAYER_FORMAT_FIELDS_AT_GAME_START)
+  };
 
   const sections: MergedSaveSections = {
     formatRelease: writtenFormatSave.formatRelease,
     globalMetadata: mergeGlobalMetadata(mainSave.globalMetadata, secondarySave.globalMetadata),
-    terraformationLevels: mergeTerraformationLevels(mainSave.terraformationLevels, secondarySave.terraformationLevels),
-    players: mergePlayers(mainSave.players, secondarySave.players),
+    terraformationLevels: conformedSections.terraformationLevels.entries,
+    players: {
+      fromSaveA: conformedSections.players.entries.slice(0, mergedPlayers.fromSaveA.length),
+      fromSaveB: conformedSections.players.entries.slice(mergedPlayers.fromSaveA.length)
+    },
     worldObjects: mergeWorldObjects(mainSave.worldObjects, secondarySave.worldObjects, ejectedPlayerIds.orphanWorldObjectIds),
     inventories: mergeInventories(mainSave.inventories, secondarySave.inventories, ejectedPlayerIds.orphanInventoryIds),
     statistics: mergeStatistics(mainSave.statistics, secondarySave.statistics),
@@ -55,20 +79,30 @@ export function mergeSaveSections(sectionsA: SaveSections, sectionsB: SaveSectio
 
   return {
     sections,
-    warnings: reportWrittenFormat(sections, otherFormatSave.formatRelease),
+    warnings: reportWrittenFormat(sections, otherFormatSave, conformedSections),
     legacyFormatCouldBeKept: !preferLegacyFormat
   };
 }
 
-function reportWrittenFormat(sections: MergedSaveSections, otherRelease: string): MergeWarning[] {
+function reportWrittenFormat(sections: MergedSaveSections, otherFormatSave: SaveSections, conformedSections: ConformedSections): MergeWarning[] {
   const warnings: MergeWarning[] = [{code: 'merged-save-format', formatRelease: sections.formatRelease}];
 
-  if (sections.terrainLayers === undefined) {
+  if (sections.terrainLayers === undefined && otherFormatSave.terrainLayers !== undefined) {
     warnings.push({code: 'merged-save-section-dropped', section: 'terrainLayers'});
   }
-  if (compareGameReleases(sections.formatRelease, otherRelease) < 0) {
-    warnings.push({code: 'merged-save-content-newer-than-format', formatRelease: sections.formatRelease, contentRelease: otherRelease});
+  warnings.push(
+    ...reportFields('merged-save-fields-dropped', 'terraformationLevels', conformedSections.terraformationLevels.droppedFields),
+    ...reportFields('merged-save-fields-dropped', 'players', conformedSections.players.droppedFields),
+    ...reportFields('merged-save-fields-defaulted', 'terraformationLevels', conformedSections.terraformationLevels.defaultedFields),
+    ...reportFields('merged-save-fields-defaulted', 'players', conformedSections.players.defaultedFields)
+  );
+  if (compareGameReleases(sections.formatRelease, otherFormatSave.formatRelease) < 0) {
+    warnings.push({code: 'merged-save-content-newer-than-format', formatRelease: sections.formatRelease, contentRelease: otherFormatSave.formatRelease});
   }
 
   return warnings;
+}
+
+function reportFields(code: 'merged-save-fields-dropped' | 'merged-save-fields-defaulted', section: SaveSectionName, fields: readonly string[]): MergeWarning[] {
+  return fields.length === 0 ? [] : [{code, section, fields}];
 }

@@ -111,3 +111,39 @@ export function createTerrainLayerEntry(overrides: Partial<TerrainLayerEntry> = 
     ...overrides
   };
 }
+export function createTerraformationLevelEntryOf2210(overrides: Partial<TerraformationLevelEntry> = {}): TerraformationLevelEntry {
+  return {
+    planetId: 'Toxicity',
+    unitOxygenLevel: 100.0,
+    unitHeatLevel: 200.0,
+    unitPressureLevel: 300.0,
+    unitPlantsLevel: 400.0,
+    unitInsectsLevel: 500.0,
+    unitAnimalsLevel: 600.0,
+    unitPurificationLevel: 700.0,
+    unitMagneticStabilizationLevel: 800.0,
+    specificUnlocks: false,
+    ...overrides
+  };
+}
+
+export function createPlayerEntryOf2210(overrides: Partial<PlayerEntry> = {}): PlayerEntry {
+  return {
+    id: '76561190000000001',
+    name: 'Nikowa',
+    inventoryId: 44,
+    equipmentId: 45,
+    playerPosition: '1751.865,472.58,-1106.104',
+    playerRotation: '0,0.5740051,0,-0.8188518',
+    playerGaugeOxygen: 280.0,
+    playerGaugeThirst: 96.3858642578125,
+    playerGaugeHealth: 72.67363739013672,
+    playerGaugeDamages: 0.0,
+    host: true,
+    planetId: 'Toxicity',
+    totalCraftedObjects: 1820,
+    totalTerraTokenEarned: 9000,
+    cameraView: 0,
+    ...overrides
+  };
+}

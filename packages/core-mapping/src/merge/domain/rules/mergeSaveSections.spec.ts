@@ -1,6 +1,13 @@
 import {describe, expect, it} from 'bun:test';
 import {mergeSaveSections} from './mergeSaveSections';
-import {createPlayerEntry, createSaveConfigurationEntry, createTerrainLayerEntry} from '../../../save/testing/createSaveEntries';
+import {
+  createPlayerEntry,
+  createPlayerEntryOf2210,
+  createSaveConfigurationEntry,
+  createTerraformationLevelEntry,
+  createTerraformationLevelEntryOf2210,
+  createTerrainLayerEntry
+} from '../../../save/testing/createSaveEntries';
 import {createSaveSections} from '../../../save/testing/createSaveSections';
 import {InventoryEntry} from '../../../save/domain/save/InventoryEntry';
 import {WorldObjectEntry} from '../../../save/domain/save/WorldObjectEntry';
@@ -138,6 +145,94 @@ describe('Merge saves', () => {
 
       // Assert
       expect(result.legacyFormatCouldBeKept).toBe(false);
+    });
+  });
+  describe('When a save of 2.103 is merged with a save of 2.210', () => {
+    const levelOf2103 = createTerraformationLevelEntry({planetId: 'Prime'});
+    const playerOf2103 = createPlayerEntry({id: '76561190000000001', name: 'Nikowa', host: true});
+    const levelOf2210 = createTerraformationLevelEntryOf2210({planetId: 'Aqualis', specificUnlocks: true});
+    const playerOf2210 = createPlayerEntryOf2210({id: '76561190000000007', name: 'Sakia', host: false, inventoryId: 50, equipmentId: 51});
+    const saveOf2103 = createSaveSections({formatRelease: '2.004', terraformationLevels: [levelOf2103], players: [playerOf2103]});
+    const saveOf2210 = createSaveSections({formatRelease: '2.210', terraformationLevels: [levelOf2210], players: [playerOf2210]});
+
+    it('should write the levels of the save of 2.103 in the format of 2.210, the fields they lack at the values the game starts them at', () => {
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
+
+      // Assert
+      expect(result.sections.terraformationLevels).toEqual([
+        createTerraformationLevelEntryOf2210({planetId: 'Prime', unitMagneticStabilizationLevel: 0, specificUnlocks: false}),
+        levelOf2210
+      ]);
+    });
+
+    it('should write the players of the save of 2.103 with the damages gauge in place of the toxicity gauge', () => {
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
+
+      // Assert
+      expect(Object.keys(result.sections.players.fromSaveA[0] ?? {})).toEqual([
+        'id', 'name', 'inventoryId', 'equipmentId', 'playerPosition', 'playerRotation', 'playerGaugeOxygen', 'playerGaugeThirst',
+        'playerGaugeHealth', 'playerGaugeDamages', 'host', 'planetId', 'totalCraftedObjects', 'totalTerraTokenEarned', 'cameraView'
+      ]);
+    });
+
+    it('should report the fields writing the format of 2.210 defaulted', () => {
+      // Act
+      const result = mergeSaveSections(saveOf2103, saveOf2210, mergeOptions);
+
+      // Assert
+      expect(result.warnings).toEqual([
+        {code: 'merged-save-format', formatRelease: '2.210'},
+        {code: 'merged-save-fields-dropped', section: 'players', fields: ['playerGaugeToxic']},
+        {code: 'merged-save-fields-defaulted', section: 'terraformationLevels', fields: ['unitMagneticStabilizationLevel', 'specificUnlocks']},
+        {code: 'merged-save-fields-defaulted', section: 'players', fields: ['playerGaugeDamages']}
+      ]);
+    });
+
+    describe('When the merge asks for the legacy format', () => {
+      it('should write the levels and the players of the save of 2.210 in the format of 2.103', () => {
+        // Act
+        const result = mergeSaveSections(saveOf2103, saveOf2210, legacyMergeOptions);
+
+        // Assert
+        expect([result.sections.terraformationLevels[1], result.sections.players.fromSaveB[0]]).toEqual([
+          createTerraformationLevelEntry({planetId: 'Aqualis'}),
+          createPlayerEntry({id: '76561190000000007', name: 'Sakia', host: false, inventoryId: 50, equipmentId: 51, playerGaugeToxic: 0})
+        ]);
+      });
+
+      it('should report the fields writing the format of 2.103 dropped and defaulted', () => {
+        // Act
+        const result = mergeSaveSections(saveOf2103, saveOf2210, legacyMergeOptions);
+
+        // Assert
+        expect(result.warnings).toEqual([
+          {code: 'merged-save-format', formatRelease: '2.004'},
+          {code: 'merged-save-fields-dropped', section: 'terraformationLevels', fields: ['unitMagneticStabilizationLevel', 'specificUnlocks']},
+          {code: 'merged-save-fields-dropped', section: 'players', fields: ['playerGaugeDamages']},
+          {code: 'merged-save-fields-defaulted', section: 'players', fields: ['playerGaugeToxic']},
+          {code: 'merged-save-content-newer-than-format', formatRelease: '2.004', contentRelease: '2.210'}
+        ]);
+      });
+    });
+  });
+
+  describe('When two saves of 2.210 are merged', () => {
+    it('should keep the fields of 2.210 and report nothing', () => {
+      // Arrange
+      const saveA = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime'})], players: [createPlayerEntryOf2210()]});
+      const saveB = createSaveSections({formatRelease: '2.210', terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: true})], players: [createPlayerEntryOf2210()]});
+
+      // Act
+      const result = mergeSaveSections(saveA, saveB, mergeOptions);
+
+      // Assert
+      expect([result.sections.terraformationLevels, result.sections.players.fromSaveA, result.warnings]).toEqual([
+        [createTerraformationLevelEntryOf2210({planetId: 'Prime', specificUnlocks: true})],
+        [createPlayerEntryOf2210()],
+        []
+      ]);
     });
   });
 });

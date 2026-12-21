@@ -34,7 +34,8 @@ DATATABLE GameReleases
 	KEY release
 	JSON_SCHEMA "packages/data-save-format/gameReleases.schema.json"
 	DESC "the game releases HOLDS_FOR names, in release order, with the number of parts the saves"
-		+ "each writes split into"
+		+ "each writes split into and, where one tells its format apart from the earlier releases"
+		+ "of that count, the field its terraformation levels carry"
 
 DATATABLE EnergyLevelsOfRelease2004
 	TABLE "packages/data-energy/energyLevelsByRelease/2.004.json"

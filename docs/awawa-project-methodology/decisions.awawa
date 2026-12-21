@@ -1603,6 +1603,23 @@ DECISION APullRequestIsCitedByItsNumberNeverByAnEntity
 		REF @USAGE_REPORT.PR101_102_103
 
 DECISION ASaveIsNeverDiscriminatedByItsVersionAlone
+	SPEC "among the saves of one part count, the format is told apart by the field its first"
+		+ "terraformation level carries, the marker the table names for the first release writing"
+		+ "that format, and the format of a release is the first release of the table with its part"
+		+ "count and marker"
+		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/gameReleases.js::export"
+			+ "function findCarriedRelease"
+		IMPL "packages/data-save-format/gameReleases.json::terraformationLevelMarker"
+		ENFORCED_BY "packages/core-mapping/src/save/infrastructure/wireFormat/parseSaveSections.spec.js::should"
+			+ "name 2.004 as the release whose format it carries, whatever its players carry"
+		ENFORCED_BY "packages/core-mapping/src/save/infrastructure/GameReleasesReaderService.spec.ts::should"
+			+ "name for release %s the first release writing its format, %s"
+	SPEC "a declared release contradicts the save when its format is not the format the save"
+		+ "carries"
+		IMPL "packages/core-mapping/src/save/domain/rules/detectDeclaredReleaseContradiction.ts::export"
+			+ "function detectDeclaredReleaseContradiction"
+		ENFORCED_BY "packages/core-mapping/src/save/domain/rules/detectDeclaredReleaseContradiction.spec.ts::When"
+			+ "the save declares 2.210 and carries the format of 2.004"
 	SPEC "The code reads a save by what it carries, never by its declared version alone: the format"
 		+ "of 1.618 and earlier is recognised by its twelve parts"
 		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/parseSaveSections.js::splitPartsCount"
@@ -1895,11 +1912,12 @@ DECISION ADeprecatedGroupIdIsCarriedThroughUnchanged
 	SOURCE "Owner ruling, 2026-09-22, on the wave carried by integration/save-format-preserved"
 
 DECISION EachSaveFormatIsValidatedByAWholeFileSchemaOfItsOwn
-	SPEC "each save format has a whole-file schema pinned to its part count, and an entry is"
-		+ "validated against the section schema that whole-file schema names at the index of the"
-		+ "entry"
+	SPEC "each save format has a whole-file schema pinned to the release whose format it describes,"
+		+ "and an entry is validated against the section schema that whole-file schema names at the"
+		+ "index of the entry"
 		IMPL "packages/core-mapping/src/save/infrastructure/validateSchemas.js::findSaveFileSchema"
 		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/schemas/legacy-save-file.schema.json"
+		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/schemas/save-file-2210.schema.json"
 		ENFORCED_BY "packages/core-mapping/src/save/infrastructure/validateSchemas.spec.js"
 	SPEC "a validation issue or an unreadable line located in a section carries the name the format"
 		+ "of the save gives its index, resolved by the infrastructure"
@@ -4039,8 +4057,11 @@ DECISION AnInterfaceReachesTheSaveFormatThroughACoreOnly
 
 DECISION APlanetWithoutPurificationCarriesNoPurificationLevel
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	SPEC "The terraformation level codec decodes a purification level of -1 as an absent level and"
-		+ "writes an absent level back as -1; no other module of core-mapping names that value"
+	SPEC "The terraformation level codec decodes a purification level of -1 or float.MinValue, and"
+		+ "a magnetic stabilization level of float.MinValue, as an absent level, and writes an"
+		+ "absent level back as float.MinValue in an entry carrying the magnetic stabilization"
+		+ "level, as -1 otherwise; no other module of core-mapping names those values but"
+		+ "stringifyEntry, which writes float.MinValue as the game does"
 		IMPL "packages/core-mapping/src/save/infrastructure/saveEntryCodecs.ts::PURIFICATION_NOT_HANDLED_LEVEL"
 		ENFORCED_BY "packages/core-mapping/src/save/infrastructure/saveEntryCodecs.spec.ts::should"
 			+ "hand over its terraformation level without a purification level"
@@ -4892,3 +4913,48 @@ DECISION EveryControlTheKeyboardReachesDrawsOneSolidOutline
 	SOURCE "Ruled while delivering FEAT146: the box-shadow rings of the buttons and the form"
 		+ "controls and the default outline of the links gave way to one outline"
 		PR 285
+
+DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
+	SPEC "the merged terraformation levels and players carry the fields that tell the formats apart"
+		+ "as the first entry of their section in the save whose format is written carries them: a"
+		+ "field that format lacks is dropped, a field it carries and an entry lacks takes the"
+		+ "value the game starts it at, 0 and specificUnlocks false"
+		IMPL "packages/core-mapping/src/merge/domain/rules/conformEntriesToFormat.ts::export"
+			+ "function conformEntriesToFormat"
+		IMPL "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.ts::PLAYER_FORMAT_FIELDS_AT_GAME_START"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
+			+ "write the levels of the save of 2.103 in the format of 2.210, the fields they lack"
+			+ "at the values the game starts them at"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
+			+ "write the players of the save of 2.103 with the damages gauge in place of the"
+			+ "toxicity gauge"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
+			+ "write the levels and the players of the save of 2.210 in the format of 2.103"
+	SPEC "a merge whose two saves differ in format reports, section by section, the fields writing"
+		+ "its format dropped and those it set to their starting value"
+		IMPL "packages/core-mapping/src/merge/domain/rules/MergeWarning.ts::merged-save-fields-dropped"
+		IMPL "packages/core-mapping/src/merge/presentation/messages/mergeWarningMessages.js::export"
+			+ "function formatMergedSaveFieldsDroppedWarningMessage"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
+			+ "report the fields writing the format of 2.210 defaulted"
+		ENFORCED_BY "packages/core-mapping/src/merge/domain/rules/mergeSaveSections.spec.ts::should"
+			+ "report the fields writing the format of 2.103 dropped and defaulted"
+	REJECTED "Writing playerGaugeToxic into playerGaugeDamages and back: the damages gauge follows"
+		+ "the loss of health, a gauge of its own, and the toxicity gauge no longer exists in 2.210"
+	REJECTED "Keeping the fields of 2.210 in a save written in the format of 2.103, since the game"
+		+ "ignores a field it does not know: the merged save would fail the schema of the format it"
+		+ "declares and stop being an ordinary save"
+		REF @DECISION.AMergeProducesAnOrdinarySave
+	REJECTED "Writing float.MinValue for the magnetic stabilization level a save of 2.103 lacks:"
+		+ "for a planet that has the unit, the game would start it at float.MinValue instead of 0"
+	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
+	APPLIES_TO_TASK @TASK.FIX197
+	RESTS_ON @RULE.ATerraformationLevelCarriesMagneticStabilizationAndSpecificUnlocks
+	RESTS_ON @RULE.APlayerEntryCarriesTheDamagesGaugeInPlaceOfTheToxicityGauge
+	RATIONALE "The game reads a missing field at its default and ignores an unknown one, so either"
+		+ "choice loads; writing exactly the fields of the format keeps the merged save valid"
+		+ "against the schema of the format it declares, and the starting values are those the game"
+		+ "constructs a fresh entry with"
+		REF @DECISION.MissingPlayerFieldsAreWrittenAsZero
+	SOURCE "Ruled while delivering FIX197 on 2026-12-21, from the assembly of release 2.210"
+		REF @GAME_RELEASE.2.210

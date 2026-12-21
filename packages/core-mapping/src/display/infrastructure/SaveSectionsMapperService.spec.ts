@@ -2,7 +2,14 @@ import {describe, expect, it} from 'bun:test';
 import {GlobalMetadataEntry} from '../../save/domain/save/GlobalMetadataEntry';
 import {SaveConfigurationEntry} from '../../save/domain/save/SaveConfigurationEntry';
 import {StatisticsEntry} from '../../save/domain/save/StatisticsEntry';
-import {createGlobalMetadataEntry, createPlayerEntry, createSaveConfigurationEntry, createStatisticsEntry, createTerraformationLevelEntry} from '../../save/testing/createSaveEntries';
+import {
+  createGlobalMetadataEntry,
+  createPlayerEntry,
+  createSaveConfigurationEntry,
+  createStatisticsEntry,
+  createTerraformationLevelEntry,
+  createTerraformationLevelEntryOf2210
+} from '../../save/testing/createSaveEntries';
 import {SaveSectionsMapperService} from './SaveSectionsMapperService';
 import {createSaveSections} from '../../save/testing/createSaveSections';
 import {SaveSections} from '../../save/domain/save/SaveSections';
@@ -388,6 +395,18 @@ describe('SaveSectionsMapperService', () => {
         new InventoryEntity({id: 100, worldObjectIds: ['20', '21'], size: 3}),
         new InventoryEntity({id: 101, worldObjectIds: [], size: 1})
       ]);
+    });
+  });
+  describe('When the terraformation levels carry the magnetic stabilization level', () => {
+    it('should hand it to the terraformation level', () => {
+      // Arrange
+      const service = new SaveSectionsMapperService(createSaveSections({terraformationLevels: [createTerraformationLevelEntryOf2210({planetId: 'Prime'})]}));
+
+      // Act
+      const [level] = service.getTerraformationLevels();
+
+      // Assert
+      expect(level?.terraformationIndex).toBe(3_600);
     });
   });
 });

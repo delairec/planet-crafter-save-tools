@@ -6,9 +6,11 @@ import {
   createGlobalMetadata,
   createInventory,
   createPlayer,
+  createPlayerOf2210,
   createSaveConfiguration,
   createStatistics,
   createTerraformationLevel,
+  createTerraformationLevelOf2210,
   createTerrainLayer,
   createWorldObject
 } from './createSaveRecords.js';
@@ -70,6 +72,17 @@ export function createLegacyFakeSaveContent(overrides = {}) {
     ...createDefaultSaveOptions(),
     saveConfiguration: createSaveConfiguration({version: LEGACY_FORMAT_RELEASE}),
     terrainLayers: [createTerrainLayer()],
+    ...overrides
+  });
+}
+const MAGNETIC_STABILIZATION_FORMAT_RELEASE = '2.210';
+
+export function createFakeSaveContentOf2210(overrides = {}) {
+  return createFakeSaveString({
+    ...createDefaultSaveOptions(),
+    terraformationLevels: [createTerraformationLevelOf2210()],
+    players: [createPlayerOf2210()],
+    saveConfiguration: createSaveConfiguration({version: MAGNETIC_STABILIZATION_FORMAT_RELEASE}),
     ...overrides
   });
 }

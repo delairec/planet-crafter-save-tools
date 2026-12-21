@@ -1,4 +1,5 @@
 const NO_PURIFICATION_CONTRIBUTION = 0;
+const NO_MAGNETIC_STABILIZATION_CONTRIBUTION = 0;
 
 export interface TerraformationLevelEntityInput {
   readonly planetId: string;
@@ -9,6 +10,7 @@ export interface TerraformationLevelEntityInput {
   readonly unitInsectsLevel: number;
   readonly unitAnimalsLevel: number;
   readonly unitPurificationLevel: number | undefined;
+  readonly unitMagneticStabilizationLevel?: number | undefined;
 }
 
 export class TerraformationLevelEntity {
@@ -20,6 +22,7 @@ export class TerraformationLevelEntity {
   private readonly _unitInsectsLevel: number;
   private readonly _unitAnimalsLevel: number;
   private readonly _unitPurificationLevel: number | undefined;
+  private readonly _unitMagneticStabilizationLevel: number | undefined;
 
   constructor(input: TerraformationLevelEntityInput) {
     this._planetId = input.planetId;
@@ -30,6 +33,7 @@ export class TerraformationLevelEntity {
     this._unitInsectsLevel = input.unitInsectsLevel;
     this._unitAnimalsLevel = input.unitAnimalsLevel;
     this._unitPurificationLevel = input.unitPurificationLevel;
+    this._unitMagneticStabilizationLevel = input.unitMagneticStabilizationLevel;
   }
 
   get planetId(): string {
@@ -70,7 +74,8 @@ export class TerraformationLevelEntity {
 
   get terraformationIndex(): number {
     const purificationContribution = this._unitPurificationLevel ?? NO_PURIFICATION_CONTRIBUTION;
-    const environmental = this._unitOxygenLevel + this._unitHeatLevel + this._unitPressureLevel + purificationContribution;
+    const magneticStabilizationContribution = Math.max(this._unitMagneticStabilizationLevel ?? NO_MAGNETIC_STABILIZATION_CONTRIBUTION, NO_MAGNETIC_STABILIZATION_CONTRIBUTION);
+    const environmental = this._unitOxygenLevel + this._unitHeatLevel + this._unitPressureLevel + purificationContribution + magneticStabilizationContribution;
 
     return environmental + this.biomass;
   }

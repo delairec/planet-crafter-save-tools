@@ -8,6 +8,6 @@ describe('resolveCurrentGameRelease', () => {
     const currentGameRelease = resolveCurrentGameRelease(GAME_RELEASES);
 
     // Assert
-    expect(currentGameRelease).toBe('2.102');
+    expect(currentGameRelease).toBe('2.210');
   });
 });

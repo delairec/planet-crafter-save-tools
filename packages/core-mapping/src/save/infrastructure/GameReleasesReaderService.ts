@@ -9,6 +9,8 @@ export class GameReleasesReaderService implements GameReleasesReaderPort {
   }
 }
 
-function mapGameReleaseRow({release, splitPartsCount}: GameReleaseRow): GameReleaseValueObject {
-  return {release, splitPartsCount};
+function mapGameReleaseRow({release, splitPartsCount, terraformationLevelMarker}: GameReleaseRow, _index: number, gameReleaseRows: readonly GameReleaseRow[]): GameReleaseValueObject {
+  const firstRowOfFormat = gameReleaseRows.find((row) => row.splitPartsCount === splitPartsCount && row.terraformationLevelMarker === terraformationLevelMarker);
+
+  return {release, splitPartsCount, format: (firstRowOfFormat as GameReleaseRow).release};
 }

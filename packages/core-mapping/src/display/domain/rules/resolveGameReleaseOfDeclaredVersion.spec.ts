@@ -25,7 +25,7 @@ describe('resolveGameReleaseOfDeclaredVersion', () => {
       const release = resolveGameReleaseOfDeclaredVersion(noDeclaredVersion, GAME_RELEASES);
 
       // Assert
-      expect(release).toBe('2.102');
+      expect(release).toBe('2.210');
     });
   });
 
@@ -35,7 +35,7 @@ describe('resolveGameReleaseOfDeclaredVersion', () => {
       const release = resolveGameReleaseOfDeclaredVersion('beta', GAME_RELEASES);
 
       // Assert
-      expect(release).toBe('2.102');
+      expect(release).toBe('2.210');
     });
   });
 });

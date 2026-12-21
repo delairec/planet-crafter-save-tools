@@ -91,4 +91,72 @@ describe('TerraformationLevelEntity', () => {
       expect(terraformationIndex).toBe(1_713_712);
     });
   });
+  describe('When the planet carries a magnetic stabilization level', () => {
+    it('should count it in the terraformation index', () => {
+      // Arrange
+      const level = new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPurificationLevel: 400,
+        unitMagneticStabilizationLevel: 500,
+        unitPlantsLevel: 600,
+        unitInsectsLevel: 700,
+        unitAnimalsLevel: 800
+      });
+
+      // Act
+      const terraformationIndex = level.terraformationIndex;
+
+      // Assert
+      expect(terraformationIndex).toBe(3_600);
+    });
+  });
+
+  describe('When the planet does not have the magnetic stabilization unit', () => {
+    it('should leave magnetic stabilization out of the terraformation index', () => {
+      // Arrange
+      const unitNotOnPlanet = undefined;
+      const level = new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPurificationLevel: 400,
+        unitMagneticStabilizationLevel: unitNotOnPlanet,
+        unitPlantsLevel: 600,
+        unitInsectsLevel: 700,
+        unitAnimalsLevel: 800
+      });
+
+      // Act
+      const terraformationIndex = level.terraformationIndex;
+
+      // Assert
+      expect(terraformationIndex).toBe(3_100);
+    });
+  });
+  describe('When the magnetic stabilization level of the planet is negative', () => {
+    it('should count no magnetic stabilization in the terraformation index, as the game does', () => {
+      // Arrange
+      const level = new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPurificationLevel: 400,
+        unitMagneticStabilizationLevel: -500,
+        unitPlantsLevel: 600,
+        unitInsectsLevel: 700,
+        unitAnimalsLevel: 800
+      });
+
+      // Act
+      const terraformationIndex = level.terraformationIndex;
+
+      // Assert
+      expect(terraformationIndex).toBe(3_100);
+    });
+  });
 });
