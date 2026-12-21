@@ -3318,7 +3318,7 @@ TASK FIX197
 
 TASK CHORE201
 	TITLE "Let a version tag rely on the checks the push of its commit to master already ran"
-	STATUS todo
+	STATUS implemented
 	SPEC "the Release workflow runs no check of its own on a version tag: it passes once the"
 		+ "Quality, UI tests and Dependencies runs of the push of the tagged commit to master"
 		+ "succeed"
@@ -3330,3 +3330,4 @@ TASK CHORE201
 		IMPL ".github/workflows/release.yml::needs: verify"
 	SPEC "release:verify is gone: no script runs it, and no document or entity names it"
 		IMPL "docs/wiki/releases.md::fails unless each succeeds"
+	DELIVERED_BY 300

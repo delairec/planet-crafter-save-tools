@@ -2088,6 +2088,7 @@ DECISION AReleaseIsVerifiedOnATagHoldingAVersionNumber
 		PR 133
 	SOURCE "Amended with the user on 2026-12-21 after the release of 0.1.5 ran the same checks"
 		+ "three times on one commit"
+		PR 300
 
 DECISION ConsumerVersionsAreComputedByARepositoryScript
 	SPEC "Only the cli-* and ui-* packages carry a version a release raises"
