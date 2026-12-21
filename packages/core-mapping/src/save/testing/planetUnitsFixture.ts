@@ -8,5 +8,9 @@ export const PLANET_UNITS: readonly PlanetUnitsValueObject[] = [
   {
     planetId: 'Magnetaris',
     unitLevelFields: ['unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel', 'unitInsectsLevel', 'unitAnimalsLevel', 'unitMagneticStabilizationLevel']
+  },
+  {
+    planetId: 'Toxicity',
+    unitLevelFields: ['unitOxygenLevel', 'unitHeatLevel', 'unitPressureLevel', 'unitPlantsLevel', 'unitInsectsLevel', 'unitAnimalsLevel', 'unitPurificationLevel']
   }
 ];

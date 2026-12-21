@@ -6,6 +6,7 @@ import {PlanetNamesReaderService} from "../infrastructure/PlanetNamesReaderServi
 import {TerraformationStagesReaderService} from "../infrastructure/TerraformationStagesReaderService";
 import {WorldObjectLabelsReaderService} from "../infrastructure/WorldObjectLabelsReaderService";
 import {GameReleasesReaderService} from "../../save/infrastructure/GameReleasesReaderService";
+import {PlanetUnitsReaderService} from "../../save/infrastructure/PlanetUnitsReaderService";
 import {SaveSectionsReaderPort} from "../application/ports/SaveSectionsReaderPort";
 import {LoadConfigurationPage} from "../application/LoadConfigurationPage";
 import {LoadPowerPage} from "../application/LoadPowerPage";
@@ -88,7 +89,7 @@ export function createLoadTerraformationPage(): UseCaseWithPresenter<LoadSaveSec
 }
 
 function createLoadTerraformationPageUseCase(presenter: TerraformationPagePresenter): LoadTerraformationPage {
-  return new LoadTerraformationPage(createSaveSectionsReader(), presenter);
+  return new LoadTerraformationPage(createSaveSectionsReader(), new PlanetUnitsReaderService(), presenter);
 }
 
 export function createLoadOverviewPage(): UseCaseWithPresenter<LoadOverviewPageRequest, OverviewPageViewModel> {
@@ -103,7 +104,8 @@ function createLoadOverviewPageUseCase(presenter: OverviewPagePresenter): LoadOv
     energyLevelsReader: new EnergyLevelsReaderService(),
     optimizerRangesReader: new OptimizerRangesReaderService(),
     planetNamesReader: new PlanetNamesReaderService(),
-    terraformationStagesReader: new TerraformationStagesReaderService()
+    terraformationStagesReader: new TerraformationStagesReaderService(),
+    planetUnitsReader: new PlanetUnitsReaderService()
   }, presenter);
 }
 

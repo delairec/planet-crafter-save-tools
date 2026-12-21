@@ -4,6 +4,7 @@ import {WORLD_OBJECTS_SECTION} from "../../save/testing/saveSectionLocations";
 import {SAVE_CONTENT, stubSaveSectionsReader} from "../testing/stubSaveSectionsReader";
 import {FakeSaveSectionsMapperService} from "../testing/FakeSaveSectionsMapperService";
 import {TerraformationLevelEntity} from "../domain/entities/TerraformationLevelEntity";
+import {stubPlanetUnitsReader} from "../../save/testing/stubPlanetUnitsReader";
 import {SaveSectionsReaderPort} from "./ports/SaveSectionsReaderPort";
 import {TerraformationPagePresenterPort} from "./ports/TerraformationPagePresenterPort";
 import {LoadTerraformationPage} from './LoadTerraformationPage';
@@ -26,7 +27,25 @@ class SaveSectionsWithAqualisAtZero extends FakeSaveSectionsMapperService {
   }
 }
 
-class SaveSectionsWithMagneticStabilizationOnPrime extends FakeSaveSectionsMapperService {
+class SaveSectionsWithMagneticStabilizationOnMagnetaris extends FakeSaveSectionsMapperService {
+  override getTerraformationLevels(): TerraformationLevelEntity[] {
+    return [
+      new TerraformationLevelEntity({
+        planetId: 'Magnetaris',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: undefined,
+        unitMagneticStabilizationLevel: 800
+      })
+    ];
+  }
+}
+
+class SaveSectionsWithPurificationAndMagneticStabilizationOnPrime extends FakeSaveSectionsMapperService {
   override getTerraformationLevels(): TerraformationLevelEntity[] {
     return [
       new TerraformationLevelEntity({
@@ -49,7 +68,7 @@ function createPresenter(): TerraformationPagePresenterPort {
 }
 
 function createUseCase(presenter: TerraformationPagePresenterPort, saveSectionsReader: SaveSectionsReaderPort = stubSaveSectionsReader()): LoadTerraformationPage {
-  return new LoadTerraformationPage(saveSectionsReader, presenter);
+  return new LoadTerraformationPage(saveSectionsReader, stubPlanetUnitsReader(), presenter);
 }
 
 describe('LoadTerraformationPage', () => {
@@ -145,7 +164,37 @@ describe('LoadTerraformationPage', () => {
       const presenter = createPresenter();
 
       // Act
-      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new SaveSectionsWithMagneticStabilizationOnPrime()})).execute({content: SAVE_CONTENT});
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new SaveSectionsWithMagneticStabilizationOnMagnetaris()})).execute({content: SAVE_CONTENT});
+
+      // Assert
+      expect(presenter.displayTerraformationPage).toHaveBeenCalledWith({
+        planets: [{
+          levels: {
+            planetId: 'Magnetaris',
+            unitOxygenLevel: 100,
+            unitHeatLevel: 200,
+            unitPressureLevel: 300,
+            unitPlantsLevel: 400,
+            unitInsectsLevel: 500,
+            unitAnimalsLevel: 600,
+            unitPurificationLevel: undefined,
+            unitMagneticStabilizationLevel: 800,
+            terraformationIndex: 2_900,
+            biomass: 1_500
+          },
+          systemTerraformationIndex: {index: 2_900, planetCount: 1}
+        }]
+      });
+    });
+  });
+
+  describe('When the save carries a level for a unit the planet does not have', () => {
+    it('should present the planet without that level, nor count it in its Terraformation Index', async () => {
+      // Arrange
+      const presenter = createPresenter();
+
+      // Act
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new SaveSectionsWithPurificationAndMagneticStabilizationOnPrime()})).execute({content: SAVE_CONTENT});
 
       // Assert
       expect(presenter.displayTerraformationPage).toHaveBeenCalledWith({
@@ -158,12 +207,12 @@ describe('LoadTerraformationPage', () => {
             unitPlantsLevel: 400,
             unitInsectsLevel: 500,
             unitAnimalsLevel: 600,
-            unitPurificationLevel: 700,
-            unitMagneticStabilizationLevel: 800,
-            terraformationIndex: 3_600,
+            unitPurificationLevel: undefined,
+            unitMagneticStabilizationLevel: undefined,
+            terraformationIndex: 2_100,
             biomass: 1_500
           },
-          systemTerraformationIndex: {index: 3_600, planetCount: 1}
+          systemTerraformationIndex: {index: 2_100, planetCount: 1}
         }]
       });
     });
