@@ -64,6 +64,10 @@ export class TerraformationLevelEntity {
     return this._unitAnimalsLevel;
   }
 
+  get unitMagneticStabilizationLevel(): number | undefined {
+    return this._unitMagneticStabilizationLevel;
+  }
+
   get unitPurificationLevel(): number | undefined {
     return this._unitPurificationLevel;
   }

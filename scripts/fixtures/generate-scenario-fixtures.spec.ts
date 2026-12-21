@@ -14,7 +14,7 @@ describe('generateScenarioFixtures', () => {
       // Assert
       const writtenContents = await Promise.all(SCENARIO_FIXTURES.map(({fileName}) => readFile(resolveScenarioFixturePath(fileName), 'utf8')));
       expect(writtenContents).toEqual(SCENARIO_FIXTURES.map(({generateContent}) => generateContent()));
-      expect(printed).toEqual(['generate:scenario-fixtures: 6 fixture(s) written to packages/ui-save-manager/e2e/fixtures.']);
+      expect(printed).toEqual(['generate:scenario-fixtures: 7 fixture(s) written to packages/ui-save-manager/e2e/fixtures.']);
     });
   });
 });

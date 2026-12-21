@@ -2,6 +2,7 @@ import {expect, test} from './scenarioTest';
 import {findTheBreadcrumbSteps, locateTheFixture, openThePageOfTheMenu, visualizeTheSave} from './scenarioSteps';
 
 const energyConsumptionSaveFixturePath = locateTheFixture('energy-consumption_valid.json');
+const magneticStabilizationSaveFixturePath = locateTheFixture('magnetic-stabilization_valid.json');
 
 test.describe('Terraformation page', () => {
   test.describe('When the Terraformation page of a visualized save is opened', () => {
@@ -89,6 +90,19 @@ test.describe('Terraformation page', () => {
 
       // Assert
       expect(lastRowBar?.x).toBe(firstRowBar?.x);
+    });
+  });
+  test.describe('When a planet of the save carries a magnetic stabilization level', () => {
+    test('should list it after purification, in teslas', async ({page}) => {
+      // Arrange
+      await visualizeTheSave(page, magneticStabilizationSaveFixturePath);
+
+      // Act
+      await openThePageOfTheMenu(page, 'Terraformation');
+
+      // Assert
+      await expect(page.getByTestId(/^terraformation-environmental-levels-row-\d+-label$/)).toHaveText(['O²', 'Heat', 'Pressure', 'Purification', 'Magnetic stabilization']);
+      await expect(page.getByTestId(/^terraformation-environmental-levels-row-\d+-value$/)).toHaveText(['100 ppq', '200 pK', '300 nPa', '700 Pu', '800 nT']);
     });
   });
 });

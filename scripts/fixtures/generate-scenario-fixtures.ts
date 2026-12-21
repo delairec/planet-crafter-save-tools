@@ -1,6 +1,6 @@
 import {writeFile} from 'node:fs/promises';
 import {runAsEntryPointWith} from '../common/runAsEntryPointWith.ts';
-import {createFakeSaveContent, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
+import {createFakeSaveContent, createFakeSaveContentOf2210, createLegacyFakeSaveContent} from '../../packages/core-mapping/src/save/infrastructure/wireFormat/testing/createFakeSaveContent.js';
 import {
   createEquipment,
   createGlobalMetadata,
@@ -106,7 +106,8 @@ export const SCENARIO_FIXTURES: ScenarioFixture[] = [
   {fileName: 'negative-gauge_invalid.json', generateContent: () => createFakeSaveContent({players: [createPlayer({playerGaugeToxic: -1})]})},
   {fileName: 'legacy-format_valid.json', generateContent: () => createLegacyFakeSaveContent()},
   {fileName: 'skeo-update_valid.json', generateContent: generateSkeoUpdateContent},
-  {fileName: 'energy-consumption_valid.json', generateContent: generateEnergyConsumptionContent}
+  {fileName: 'energy-consumption_valid.json', generateContent: generateEnergyConsumptionContent},
+  {fileName: 'magnetic-stabilization_valid.json', generateContent: () => createFakeSaveContentOf2210()}
 ];
 
 export function resolveScenarioFixturePath(fileName: string): string {

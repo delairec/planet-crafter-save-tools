@@ -26,6 +26,24 @@ class SaveSectionsWithAqualisAtZero extends FakeSaveSectionsMapperService {
   }
 }
 
+class SaveSectionsWithMagneticStabilizationOnPrime extends FakeSaveSectionsMapperService {
+  override getTerraformationLevels(): TerraformationLevelEntity[] {
+    return [
+      new TerraformationLevelEntity({
+        planetId: 'Prime',
+        unitOxygenLevel: 100,
+        unitHeatLevel: 200,
+        unitPressureLevel: 300,
+        unitPlantsLevel: 400,
+        unitInsectsLevel: 500,
+        unitAnimalsLevel: 600,
+        unitPurificationLevel: 700,
+        unitMagneticStabilizationLevel: 800
+      })
+    ];
+  }
+}
+
 function createPresenter(): TerraformationPagePresenterPort {
   return {displayTerraformationPage: mock(), displaySaveWithUnreadableLines: mock()};
 }
@@ -119,6 +137,35 @@ describe('LoadTerraformationPage', () => {
       // Assert
       expect(presenter.displaySaveWithUnreadableLines).toHaveBeenCalledWith({unreadableLines: [{code: 'invalid-json', section: WORLD_OBJECTS_SECTION, entryIndex: 2, line: '{not valid json'}]});
       expect(presenter.displayTerraformationPage).not.toHaveBeenCalled();
+    });
+  });
+  describe('When a planet carries a magnetic stabilization level', () => {
+    it('should present it among the levels of the planet', async () => {
+      // Arrange
+      const presenter = createPresenter();
+
+      // Act
+      await createUseCase(presenter, stubSaveSectionsReader({saveSections: new SaveSectionsWithMagneticStabilizationOnPrime()})).execute({content: SAVE_CONTENT});
+
+      // Assert
+      expect(presenter.displayTerraformationPage).toHaveBeenCalledWith({
+        planets: [{
+          levels: {
+            planetId: 'Prime',
+            unitOxygenLevel: 100,
+            unitHeatLevel: 200,
+            unitPressureLevel: 300,
+            unitPlantsLevel: 400,
+            unitInsectsLevel: 500,
+            unitAnimalsLevel: 600,
+            unitPurificationLevel: 700,
+            unitMagneticStabilizationLevel: 800,
+            terraformationIndex: 3_600,
+            biomass: 1_500
+          },
+          systemTerraformationIndex: {index: 3_600, planetCount: 1}
+        }]
+      });
     });
   });
 });

@@ -3154,4 +3154,15 @@ TASK FIX197
 	SOURCE "Owner report, 2026-12-21: a save written by 2.210 is reported invalid while the game"
 		+ "reads it; the owner asked for the task and for Ada to deliver it"
 		REF @GAME_RELEASE.2.210
+	SPEC "the Terraformation page lists the magnetic stabilization level of a planet that has the"
+		+ "unit after its purification, in teslas from nT to GT, and no such row for a planet"
+		+ "without the unit"
+		IMPL "packages/core-mapping/src/display/presentation/mappers/createPlanetTerraformationZone.spec.ts::should"
+			+ "list it after purification, its bar against the largest environmental level"
+		IMPL "packages/core-mapping/src/display/presentation/mappers/formatters/formatNumber/tesla.strategy.spec.ts::should"
+			+ "format %p with the largest matching unit, %p"
+		IMPL "packages/core-mapping/src/display/application/LoadTerraformationPage.spec.ts::should"
+			+ "present it among the levels of the planet"
+		IMPL "packages/ui-save-manager/e2e/display-terraformation.e2e.ts::should list it after"
+			+ "purification, in teslas"
 	DELIVERED_BY 294
