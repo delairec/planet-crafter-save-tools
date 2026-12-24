@@ -13,12 +13,12 @@
     "check:site": "bun scripts/check-site.ts"
   },
   "dependencies": {
-    "@solidjs/router": "^1.0.1",
-    "@solidjs/start": "2.2.1",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/start": "2.2.5",
     "core-mapping": "*",
     "nitro": "3.0.260610-beta",
-    "solid-js": "^1.9.18",
-    "vite": "^8.3.6"
+    "solid-js": "^2.0.5",
+    "vite": "^8.4.4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
