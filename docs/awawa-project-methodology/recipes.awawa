@@ -1,0 +1,47 @@
+RECIPE setup
+	DESC "what every worktree needs before its first test"
+	SCHEMA_VERSION 1
+	MAX_WALL 10
+	STEP command
+		ARGV "bun"
+		ARGV "install"
+		ARGV "--frozen-lockfile"
+
+RECIPE acceptance
+	DESC "the acceptance list of agents/worktree.md, green at every commit"
+	SCHEMA_VERSION 1
+	MAX_WALL 30
+	STEP command
+		ARGV "bun"
+		ARGV "test"
+	STEP command
+		ARGV "bun"
+		ARGV "run"
+		ARGV "lint:types"
+	STEP command
+		ARGV "bun"
+		ARGV "run"
+		ARGV "guards"
+	STEP command
+		ARGV "awawa"
+		ARGV "fmt"
+		ARGV "--check"
+		ARGV "."
+	STEP command
+		ARGV "awawa"
+		ARGV "lint"
+		ARGV "--strict"
+		ARGV "."
+
+RECIPE heavy
+	DESC "the commands the acceptance list leaves to continuous integration, never run locally"
+	SCHEMA_VERSION 1
+	MAX_WALL 60
+	STEP command
+		ARGV "bun"
+		ARGV "run"
+		ARGV "audit:quality"
+	STEP command
+		ARGV "bun"
+		ARGV "run"
+		ARGV "test:ui"

@@ -1,28 +1,30 @@
-TASK DOCS1
+TASK T1
 	TITLE "Example task, the model entity of the TASK type cited by the agent instructions"
 	STATUS implemented
+	TYPE docs
 	DESC "example task, the model entity the agent instructions cite for the TASK type; no work to"
 		+ "do"
 	SPEC "agents/corpus-ecrire.md names this task as the model entity of the TASK type"
 		IMPL "agents/corpus-ecrire.md"
 	DELIVERED_BY 114
 	PURGE false
-	RATIONALE "The model entity of a type must outlive the cleanup pass: FIX45, a real task named"
-		+ "as the model, was deleted in commit 1a23069 and left the reference in"
+	RATIONALE "The model entity of a type must outlive the cleanup pass: T45, a real task named as"
+		+ "the model, was deleted in commit 1a23069 and left the reference in"
 		+ "agents/corpus-ecrire.md dangling. An example task numbered 1, placed first in its file,"
 		+ "is never delivered work and is never purged"
 		REF @DECISION.AgentsMdNamesOneModelEntityPerType
 
-TASK FEAT69
+TASK T69
 	TITLE "Open a validated save as an editable draft and write the draft to a new save"
 	STATUS draft
+	TYPE feat
 	SPEC "a draft opened from a save and exported without an edit produces the same bytes as the"
 		+ "file it was opened from, whichever format that save carries"
 	SPEC "an edit operation applied to a draft changes the field it names and nothing else, and the"
 		+ "file the draft was opened from is never written"
 	SPEC "a draft is validated before it is serialized, by the validator the display and the merge"
 		+ "already run, and an invalid draft produces no save"
-	WAVE @WAVE.6
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The display flow keeps the loaded save as its raw text and re-parses it once per"
 		+ "section, so nothing holds a save an edit could reach; the serializer is reachable from"
 		+ "the merge alone, and every domain entity is read-only. An editable draft is therefore a"
@@ -41,7 +43,7 @@ TASK FEAT69
 		REF @RULE.ASectionLineIsOneJsonEntry
 		REF @DECISION.ValidationIsTheSingleSourceOfWarnings
 		REF @DECISION.DissolvedPackagesAreNotRecreated
-		REF @TASK.FEAT71
+		REF @TASK.T71
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: the save manager gains an edit mode, every field it displays becomes editable, each"
 		+ "case designed on its own"
@@ -52,16 +54,17 @@ TASK FEAT69
 		+ "legacy-format_valid.json, whose terrain layers section the normalization drops"
 		REF @PROJECT.PCST
 
-TASK FEAT70
+TASK T70
 	TITLE "Offer a save built in the browser as a new file under a name distinct from the loaded"
 		+ "one"
 	STATUS draft
+	TYPE feat
 	SPEC "a save content built in the browser is offered for download as a new file whose name"
 		+ "derives from the loaded one and differs from it, the loaded file being left untouched"
 	SPEC "the merge result offers its merged save through that same path, under the name it carries"
 		+ "today"
 	SPEC "offering a second content releases the link of the first"
-	WAVE @WAVE.6
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The merge result is the one place a save built in the browser reaches the user, as a"
 		+ "blob behind a download link whose object URL is revoked on every new result, and the"
 		+ "display flow has no such path. The edit mode of wave 6 and the save repair of wave 7"
@@ -70,8 +73,8 @@ TASK FEAT70
 		+ "neither wave waits for the other: the repair view depends on this task and on nothing"
 		+ "else of wave 6"
 		REF @PACKAGE.ui_save_manager
-		REF @TASK.FEAT71
-		REF @TASK.FEAT80
+		REF @TASK.T71
+		REF @TASK.T80
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: the edit mode and the save repair each create a new save file and never overwrite"
 		+ "the loaded one"
@@ -81,18 +84,19 @@ TASK FEAT70
 		+ "and the merged file name is built from the sanitised stems of the two loaded files"
 		REF @PROJECT.PCST
 
-TASK FEAT71
+TASK T71
 	TITLE "Enter an edit mode in the save manager and export the edited save as a new file"
 	STATUS draft
+	TYPE feat
 	SPEC "a loaded save is displayed read-only until the edit mode is entered, and leaving the edit"
 		+ "mode with an edit pending either exports it or discards it, the choice being asked"
 	SPEC "exporting validates the edited save and offers it through the download path of the"
 		+ "package, under a name distinct from the loaded one"
 	SPEC "an export the validation refuses offers no download and shows the located messages the"
 		+ "presentation of core-mapping builds from the issues the validator reports"
-	AFTER @TASK.FEAT69
-	AFTER @TASK.FEAT70
-	WAVE @WAVE.6
+	AFTER @TASK.T69
+	AFTER @TASK.T70
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The display flow shows a loaded save read-only and holds no state for a pending"
 		+ "edit. The edit mode adds that state in the user interface, core-mapping holding the"
 		+ "draft, and exports through the download path extracted from the merge result rather than"
@@ -104,23 +108,24 @@ TASK FEAT71
 		REF @DECISION.UiSaveManagerHasOneUiErrorIdiom
 		REF @DECISION.ValidationIsTheSingleSourceOfWarnings
 		REF @DECISION.UserTextLivesInCoreMappingPresentation
-		REF @TASK.FEAT69
-		REF @TASK.FEAT70
+		REF @TASK.T69
+		REF @TASK.T70
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: a first minimal edit mode, its evolutions listed apart"
 		REF @PROJECT.PCST
 
-TASK FEAT72
+TASK T72
 	TITLE "Edit the save configuration and the global progression the save manager displays"
 	STATUS draft
+	TYPE feat
 	SPEC "the save title, the game mode, the five difficulty modifiers, the all time terra tokens"
 		+ "and the crafted object count are edited and carry their new value into the exported save"
 	SPEC "a modifier is edited as the percentage the section displays and written back as the float"
 		+ "the save carries"
 	SPEC "a value the section schema refuses is refused on the field that carries it, before the"
 		+ "export is offered"
-	AFTER @TASK.FEAT71
-	WAVE @WAVE.6
+	AFTER @TASK.T71
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The two sections display eight values, seven of them raw fields of the save"
 		+ "configuration and of the global metadata, the eighth being the crafted object count,"
 		+ "which the statistics section carries and this section only borrows. The game mode has no"
@@ -131,22 +136,23 @@ TASK FEAT72
 		REF @SECTION.SaveConfiguration
 		REF @SECTION.GlobalMetadata
 		REF @SECTION.Statistics
-		REF @TASK.FEAT71
+		REF @TASK.T71
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: every field the save manager displays becomes editable"
 		REF @PROJECT.PCST
 
-TASK FEAT73
+TASK T73
 	TITLE "Edit the terraformation unit levels and recompute the index and the biomass"
 	STATUS draft
+	TYPE feat
 	SPEC "the seven unit levels of a planet are edited and carry their new value into the exported"
 		+ "save"
 	SPEC "the terraformation index and the biomass are not edited, and follow the unit levels as"
 		+ "they are edited"
 	SPEC "the purification level accepts the minus one that means not unlocked, and refuses every"
 		+ "other negative value"
-	AFTER @TASK.FEAT71
-	WAVE @WAVE.6
+	AFTER @TASK.T71
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The section displays nine values for a planet: seven unit levels the save carries"
 		+ "and two sums it does not, the index over oxygen, heat, pressure, purification and"
 		+ "biomass, and the biomass over plants, insects and animals. A save has no field to write"
@@ -156,21 +162,22 @@ TASK FEAT73
 		+ "one level whose lower bound is not zero"
 		REF @SECTION.TerraformationLevels
 		REF @RULE.APurificationLevelOfMinusOneMarksAPlanetThatNeedsNoPurification
-		REF @TASK.FEAT71
+		REF @TASK.T71
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: every field the save manager displays becomes editable, the computed ones staying"
 		+ "read-only"
 		REF @PROJECT.PCST
 
-TASK FEAT74
+TASK T74
 	TITLE "Pick a world object by its label in a catalogue filtered on the name typed"
 	STATUS draft
+	TYPE feat
 	SPEC "the catalogue lists the 652 rows of the world object label table and keeps the rows whose"
 		+ "label or world object name carries the fragment typed"
 	SPEC "picking a row yields the world object name the save carries, the label never being"
 		+ "written to the save"
-	AFTER @TASK.FEAT71
-	WAVE @WAVE.6
+	AFTER @TASK.T71
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The label table is the only catalogue the repository holds: a label for each world"
 		+ "object name, with no category, no craft cost, no stack size and no statement of which"
 		+ "names are items an inventory may hold. The catalogue therefore offers the whole table,"
@@ -184,7 +191,7 @@ TASK FEAT74
 		REF @DATATABLE.WorldObjectLabels
 		REF @DATATABLE.EnergyLevels
 		REF @DECISION.AValueTableIsAJsonFileBesideTheModuleThatReadsIt
-		REF @TASK.FEAT75
+		REF @TASK.T75
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: editing an inventory needs a list of the available objects and a filter on the name"
 		REF @PROJECT.PCST
@@ -192,9 +199,10 @@ TASK FEAT74
 		+ "object name, no other column"
 		REF @PROJECT.PCST
 
-TASK FEAT75
+TASK T75
 	TITLE "Edit a player, their equipment and their inventory as grids of slots"
 	STATUS draft
+	TYPE feat
 	SPEC "the inventory and the equipment of a player are displayed as a grid of as many cells as"
 		+ "the size of that inventory declares, an item per cell, the empty cells shown"
 	SPEC "an item is added into an empty cell only, from the catalogue, and the save gains a world"
@@ -204,9 +212,9 @@ TASK FEAT75
 	SPEC "an item the loaded save carries with a quantity keeps that quantity through an edit of"
 		+ "the inventory it sits in"
 	SPEC "the player name is edited and carries its new value into the exported save"
-	AFTER @TASK.FEAT69
-	AFTER @TASK.FEAT74
-	WAVE @WAVE.6
+	AFTER @TASK.T69
+	AFTER @TASK.T74
+	MILESTONE @MILESTONE.M6
 	RATIONALE "An inventory names its items by identifier and declares a size nothing checks, so a"
 		+ "free list would let a save be written with more items than the inventory holds; a grid"
 		+ "of exactly size cells makes that save unrepresentable rather than refused after the"
@@ -221,25 +229,26 @@ TASK FEAT75
 		REF @SECTION.WorldObjects
 		REF @SECTION.Players
 		REF @RULE.IdentifiersAreSharedByInventoriesAndWorldObjects
-		REF @TASK.FEAT74
-		REF @TASK.FEAT69
+		REF @TASK.T74
+		REF @TASK.T69
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108: a view of its own for an inventory, a grid whose cell is a slot, so that nothing"
 		+ "can be added beyond the limit of the inventory"
 		REF @PROJECT.PCST
 
-TASK TEST76
+TASK T76
 	TITLE "Edit a save in the save manager and export it, from the file input to the download"
 	STATUS draft
+	TYPE test
 	SPEC "a generated scenario fixture is loaded, one field of each editable section and one"
 		+ "inventory slot are edited, and the exported save passes validation"
 	SPEC "the scenario asserts the edit mode, the pending edit and the export on what the screen"
 		+ "shows, by role and by label, and the exported name differs from the loaded one"
-	AFTER @TASK.FEAT71
-	AFTER @TASK.FEAT72
-	AFTER @TASK.FEAT73
-	AFTER @TASK.FEAT75
-	WAVE @WAVE.6
+	AFTER @TASK.T71
+	AFTER @TASK.T72
+	AFTER @TASK.T73
+	AFTER @TASK.T75
+	MILESTONE @MILESTONE.M6
 	RATIONALE "The package has no component layer, so the edit mode is covered by an end-to-end"
 		+ "scenario on the three engines, where a blob and a download diverge most. The fixture is"
 		+ "declared in the generator and replayed byte for byte by the guard, never copied from a"
@@ -253,14 +262,15 @@ TASK TEST76
 		REF @DECISION.AGuardRefusesLocatorsTheScreenDoesNotShow
 		REF @DECISION.NoRealPlayerNameInPublicContent
 		REF @DECISION.SteamIdentifiersAreAnonymisedLikeNames
-		REF @TASK.FEAT75
+		REF @TASK.T75
 	SOURCE "Wave 6 rewritten on the owner ruling of 2026-09-21 rejecting the tasks of pull request"
 		+ "108"
 		REF @PROJECT.PCST
 
-TASK FEAT77
+TASK T77
 	TITLE "Locate every validation issue in a way a repair can act on"
 	STATUS draft
+	TYPE feat
 	SPEC "every issue the validator reports names the section it concerns, and the ones bearing on"
 		+ "one entry name that entry in a single index space, whichever code they carry"
 	SPEC "a float serialization issue names the section and the entry it concerns, as the issues of"
@@ -270,7 +280,7 @@ TASK FEAT77
 		+ "only"
 	SPEC "the sentences the command line and the save manager display for an invalid save are"
 		+ "unchanged"
-	WAVE @WAVE.7
+	MILESTONE @MILESTONE.M7
 	RATIONALE "A fix the user ticks has to be applied to one entry of one section, and today an"
 		+ "issue cannot say which. The codes that carry an entryIndex do not count in the same"
 		+ "space: the unreadable line carries its rank among the lines of the section, each schema"
@@ -304,9 +314,10 @@ TASK FEAT77
 		REF @PROJECT.PCST
 		REF @PACKAGE.core_mapping
 
-TASK FEAT78
+TASK T78
 	TITLE "Propose the fixes that repair a save the validator rejects"
 	STATUS draft
+	TYPE feat
 	SPEC "a save the validator rejects yields a plan listing, for each proposed fix, the issues it"
 		+ "resolves, what the save carries before and what it will carry after, whether the fix"
 		+ "discards data, and whether it can be left out or comes with any rewritten file"
@@ -315,8 +326,8 @@ TASK FEAT78
 	SPEC "a save the validator accepts yields a plan proposing no fix"
 	SPEC "a save whose section count is unsupported yields a plan saying so and saying that no"
 		+ "other defect could be looked for"
-	AFTER @TASK.FEAT77
-	WAVE @WAVE.7
+	AFTER @TASK.T77
+	MILESTONE @MILESTONE.M7
 	RATIONALE "The table the user confirms is this plan, so the plan is built before any UI exists"
 		+ "and is tested without one. Building it needs the sections of a save the validator"
 		+ "rejects, which no use case exposes today: the use cases that load and merge a save"
@@ -336,7 +347,7 @@ TASK FEAT78
 		REF @RULE.ASaveHasElevenSectionsTheLastReservedAndEmpty
 		REF @RULE.FloatFieldsCarryADotZeroSuffixInFlatRecords
 		REF @RULE.ASaveDesignatesExactlyOneHostPlayer
-		REF @TASK.FEAT77
+		REF @TASK.T77
 		REF @PACKAGE.core_mapping
 		REF @PACKAGE.core_mapping
 	SOURCE "User ruling of 2026-09-21 on pull request #108: the defects of the save are detected by"
@@ -350,9 +361,10 @@ TASK FEAT78
 		REF @PROJECT.PCST
 		REF @PACKAGE.core_mapping
 
-TASK FEAT79
+TASK T79
 	TITLE "Write a new save file applying the fixes the caller selected"
 	STATUS draft
+	TYPE feat
 	SPEC "applying a selection of fixes produces new save content, leaves the content it was given"
 		+ "untouched, and reports the validation of the result"
 	SPEC "the fixes the rewrite itself carries are applied whatever the selection, and the result"
@@ -363,8 +375,8 @@ TASK FEAT79
 		+ "decimal text it went in with"
 	SPEC "a save carrying the legacy twelve part format comes out in the eleven section format, and"
 		+ "the result says that the terrain layers are not carried over"
-	AFTER @TASK.FEAT78
-	WAVE @WAVE.7
+	AFTER @TASK.T78
+	MILESTONE @MILESTONE.M7
 	RATIONALE "This is where the repair writes. The whole result is produced by parsing the"
 		+ "rejected save through SaveSectionsParserPort as the merge does, applying the selected"
 		+ "fixes to the sections decoded into the business types of the domain and serializing them"
@@ -387,7 +399,7 @@ TASK FEAT79
 		REF @RULE.APlayerEntryCarriesCameraViewAndItsLifetimeTotals
 		REF @SECTION.Players
 		REF @SECTION.Reserved
-		REF @TASK.FEAT78
+		REF @TASK.T78
 		REF @PACKAGE.core_mapping
 	SOURCE "User ruling of 2026-09-21 on pull request #108: on confirmation a new save file is"
 		+ "created carrying the corrections, the file loaded being never overwritten"
@@ -399,9 +411,10 @@ TASK FEAT79
 		REF @PROJECT.PCST
 		REF @PACKAGE.core_mapping
 
-TASK FEAT80
+TASK T80
 	TITLE "Repair a rejected save from the save manager"
 	STATUS draft
+	TYPE feat
 	SPEC "loading a save the validator rejects shows, besides its errors, the defects grouped by"
 		+ "kind with the fix proposed for each; a fix that can be left out carries a box to tick,"
 		+ "and a fix any rewritten file carries is shown as always applied, with what it discards"
@@ -411,9 +424,9 @@ TASK FEAT80
 		+ "the validator still reports about it"
 	SPEC "a save whose section count is unsupported shows the one defect it produces and no repair"
 		+ "to confirm"
-	AFTER @TASK.FEAT79
-	AFTER @TASK.FEAT70
-	WAVE @WAVE.7
+	AFTER @TASK.T79
+	AFTER @TASK.T70
+	MILESTONE @MILESTONE.M7
 	RATIONALE "Today a rejected save ends the page: the route shows the list of validation messages"
 		+ "and nothing else, and the visualization area stays empty. The repair view takes that"
 		+ "dead end and turns it into the table the user acts on, reusing the export path the wave"
@@ -429,7 +442,7 @@ TASK FEAT80
 		REF @DECISION.UiSaveManagerHasOneUiErrorIdiom
 		REF @DECISION.ValidationIsTheSingleSourceOfWarnings
 		REF @DECISION.AGuardRefusesLocatorsTheScreenDoesNotShow
-		REF @TASK.FEAT79
+		REF @TASK.T79
 		REF @PACKAGE.ui_save_manager
 		REF @PACKAGE.core_mapping
 	SOURCE "User ruling of 2026-09-21 on pull request #108: the defects are presented as a table of"
@@ -443,17 +456,18 @@ TASK FEAT80
 		REF @PROJECT.PCST
 		REF @PACKAGE.ui_save_manager
 
-TASK TEST81
+TASK T81
 	TITLE "Repair a corrupted scenario fixture in the save manager"
 	STATUS draft
+	TYPE test
 	SPEC "a scenario fixture is generated carrying a float gauge written without its decimal suffix"
 		+ "and an unreadable entry line, and the validator rejects it"
 	SPEC "the save manager shows that fixture as repairable, and confirming yields a file the"
 		+ "validator accepts"
 	SPEC "a scenario fixture is generated whose section count is unsupported, and the save manager"
 		+ "shows it as not repairable"
-	AFTER @TASK.FEAT80
-	WAVE @WAVE.7
+	AFTER @TASK.T80
+	MILESTONE @MILESTONE.M7
 	RATIONALE "The repair is a flow across three engines, files, blobs and downloads, where the"
 		+ "package has no layer below end to end; the scenario is what covers it. The fixtures are"
 		+ "declared in the generator and replayed byte for byte by the guard, never copied from a"
@@ -468,7 +482,7 @@ TASK TEST81
 		REF @DECISION.UiSaveManagerHasNoComponentTestLayer
 		REF @DECISION.NoRealPlayerNameInPublicContent
 		REF @PROCESS.ATestTaskChangesTheUiOnlyForItsOwnSake
-		REF @TASK.FEAT80
+		REF @TASK.T80
 		REF @PACKAGE.ui_save_manager
 	SOURCE "User ruling of 2026-09-21 on pull request #108: the wave delivers a repair the user"
 		+ "confirms, so the scenario covers the confirmation and the file it produces"
@@ -479,10 +493,11 @@ TASK TEST81
 		REF @PROJECT.PCST
 		REF @PACKAGE.ui_save_manager
 
-TASK FEAT82
+TASK T82
 	TITLE "Detect the links between the objects of a save that lead nowhere"
 	STATUS draft
-	WAVE @WAVE.7
+	TYPE feat
+	MILESTONE @MILESTONE.M7
 	DESC "drafted for memory, no research done: which links a save carries, which of them the game"
 		+ "tolerates broken and what fix each defect calls for are established when the task is"
 		+ "refined"
@@ -492,7 +507,7 @@ TASK FEAT82
 		+ "identifier of a player naming no inventory being the first case"
 	SPEC "each defect so reported enters the repair plan, with a fix or as not repairable"
 		+ "automatically"
-	AFTER @TASK.FEAT80
+	AFTER @TASK.T80
 	RATIONALE "The validator checks each entry against the schema of its section and never one"
 		+ "entry against another, so a save whose player names an equipment inventory that does not"
 		+ "exist is accepted today. The owner expects the repair to earn its keep on the coherence"
@@ -508,17 +523,18 @@ TASK FEAT82
 		REF @RULE.IdentifiersAreSharedByInventoriesAndWorldObjects
 		REF @SECTION.Players
 		REF @SECTION.Inventories
-		REF @TASK.FEAT78
+		REF @TASK.T78
 	SOURCE "Owner ruling of 2026-09-21 on the rewrite of the wave 7 tasks of pull request 108: the"
 		+ "validator validates against a schema, the least a save fixer adds is checking the links"
 		+ "between objects, an equipment identifier having to name an inventory; that part comes in"
 		+ "a second step and is drafted for memory only, without further research"
 		REF @PROJECT.PCST
 
-TASK TEST91
+TASK T91
 	TITLE "the axe audits of the accessibility tests replay the color rules in the dark color"
 		+ "scheme"
 	STATUS implemented
+	TYPE test
 	SPEC "every state an accessibility test audits in the light color scheme is audited again with"
 		+ "the page in the dark color scheme, against the color-contrast and link-in-text-block"
 		+ "rules of axe-core alone"
@@ -566,9 +582,10 @@ TASK TEST91
 		PR 213
 	DELIVERED_BY 237
 
-TASK FEAT131
+TASK T131
 	TITLE "Show the terraformation stage of each planet as a badge on its overview card"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 274
 	DESC "ratified on the reviewed plan on 2026-09-27 without research; the stages of the game,"
 		+ "their thresholds and the value they are read from are established when the task starts"
@@ -586,7 +603,7 @@ TASK FEAT131
 		IMPL "packages/core-mapping/src/display/application/ports/TerraformationStagesReaderPort.ts::TerraformationStagesReaderPort"
 		IMPL "packages/core-mapping/src/display/infrastructure/TerraformationStagesReaderService.ts::selectTerraformationStageRows()"
 		IMPL "packages/core-mapping/src/display/application/responses/OverviewPageResponse.ts::terraformationStage"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The save manager knows no stage: it prints the Terraformation Index of a planet as a"
 		+ "number, and the reader has to know the thresholds of the game to tell where a planet"
 		+ "stands. The redesign puts the terraformation data first on the planet cards of the"
@@ -604,9 +621,10 @@ TASK FEAT131
 		+ "Attendre la fusion de #266 », the task left out of any wave on master"
 		PR 274
 
-TASK FEAT132
+TASK T132
 	TITLE "Display the SysTi, the Terraformation Index accumulated over every planet of the save"
 	STATUS implemented
+	TYPE feat
 	DESC "ratified on the reviewed plan on 2026-09-27 without research; whether the SysTi is the"
 		+ "plain sum of the planets' Ti or weighs them is established when the task starts"
 	SPEC "the Overview page shows the SysTi of the save in a tile of its own, computed from the"
@@ -620,8 +638,8 @@ TASK FEAT132
 		IMPL "packages/core-mapping/src/display/domain/rules/computeSystemTerraformationIndex.ts"
 		IMPL "packages/core-mapping/src/display/application/LoadOverviewPage.ts"
 		IMPL "packages/core-mapping/src/display/presentation/OverviewPagePresenter.ts"
-	AFTER @TASK.FEAT142
-	WAVE @WAVE.15
+	AFTER @TASK.T142
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The game multiplies the Terraformation Index of the planets of a save into one"
 		+ "system-wide index, the SysTi, that the save manager does not compute: it prints one"
 		+ "Terraformation Index per planet and nothing for the save as a whole. Page F shows it in"
@@ -630,7 +648,7 @@ TASK FEAT132
 		+ "Terraformation page"
 		REF @SECTION.TerraformationLevels
 		REF @DECISION.AViewModelServesOneView
-		REF @TASK.FEAT141
+		REF @TASK.T141
 	SOURCE "Owner request of 2026-09-26, while choosing the redesign of the save manager on the"
 		+ "mockup of three proposals, to draft for memory; owner ruling of 2026-09-27 to deliver it"
 		+ "in wave 11"
@@ -641,9 +659,10 @@ TASK FEAT132
 		REF @URL.SaveManagerRedesignMockup
 	DELIVERED_BY 268
 
-TASK FEAT139
+TASK T139
 	TITLE "Give the Power page its view model: figures with a status, optimizers first, tables"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27; the threshold"
 		+ "between a tight and a surplus balance is settled with the owner when the task starts"
 	SPEC "the Power page shows planet tabs and, for the planet of the selected tab, a title naming"
@@ -703,12 +722,12 @@ TASK FEAT139
 	SPEC "the tables are the only form the page offers: it shows no Display as selector and no"
 		+ "chart, which come with the chart tasks"
 		IMPL "packages/ui-save-manager/src/routes/power.tsx::<PowerPlanetZone"
-		REF @TASK.FEAT140
+		REF @TASK.T140
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
-	AFTER @TASK.FEAT183
-	WAVE @WAVE.15
+	AFTER @TASK.T183
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The Power section is the largest of the page on a real save, one card per machine"
 		+ "type and fifty types on Prime; tables make it scannable and the optimizers, always fewer"
 		+ "than the machines, come first as the owner ruled. The balance of a planet is a fact"
@@ -741,10 +760,11 @@ TASK FEAT139
 		REF @URL.SaveManagerRedesignMockup
 	DELIVERED_BY 269
 
-TASK FEAT140
+TASK T140
 	TITLE "Chart the production and the consumption of a planet as bars by machine, with a selector"
 		+ "of the form"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27"
 	SPEC "above the breakdown tables, a Display as selector offers Bars by machine and Table; Bars"
 		+ "by machine is the default on every page, and the chosen form stays chosen across planets"
@@ -776,9 +796,9 @@ TASK FEAT140
 		+ "planet cards of the Overview page brought, catalogued by the contrast guard"
 		IMPL "packages/ui-save-manager/src/styles/colors.css::--series-optimizer-boost"
 		IMPL "scripts/guards/ui/check-color-contrast.ts::.power-chart-fill-optimizerBoost"
-		REF @TASK.FEAT183
-	AFTER @TASK.FEAT139
-	WAVE @WAVE.15
+		REF @TASK.T183
+	AFTER @TASK.T139
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 273
 	RATIONALE "A histogram of the power was the owner's first wish for the redesign, with a select"
 		+ "to switch between forms. The balance form of the proposals was dropped: hard to fit on a"
@@ -793,7 +813,7 @@ TASK FEAT140
 		REF @URL.SaveManagerRedesignMockup
 		REF @DECISION.AViewModelServesOneView
 		REF @DECISION.ColorTokenPairsMeetWcagAaByCatalog
-		REF @TASK.FEAT184
+		REF @TASK.T184
 		REF @PACKAGE.core_mapping
 		REF @PACKAGE.ui_save_manager
 	SOURCE "Owner request of 2026-09-26 for the redesign: productions and consumptions as a"
@@ -805,9 +825,10 @@ TASK FEAT140
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT141
+TASK T141
 	TITLE "Give the Terraformation page its view model: hero figures and bar-aligned tables"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27"
 	SPEC "the Terraformation page shows planet tabs and, for the planet of the selected tab, two"
 		+ "hero figures, the Terraformation Index, naming the SysTi of the save and how many"
@@ -852,9 +873,9 @@ TASK FEAT141
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
-	AFTER @TASK.FEAT132
-	AFTER @TASK.FEAT139
-	WAVE @WAVE.15
+	AFTER @TASK.T132
+	AFTER @TASK.T139
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The section shows today six cards of key and value pairs; the mockup keeps the two"
 		+ "groups of values and adds a bar per row so the reader sees which value carries the"
 		+ "index. The planet zone of this view model is what the planet page shows in its"
@@ -864,8 +885,8 @@ TASK FEAT141
 		REF @URL.SaveManagerRedesignMockup
 		REF @DECISION.AViewModelServesOneView
 		REF @DECISION.TheTerraformationIndexHeroNamesTheSysTiItIsAFactorOf
-		REF @TASK.FEAT132
-		REF @TASK.FEAT139
+		REF @TASK.T132
+		REF @TASK.T139
 		REF @SECTION.TerraformationLevels
 		REF @RULE.APurificationLevelOfMinusOneMarksAPlanetThatNeedsNoPurification
 		REF @PACKAGE.core_mapping
@@ -884,9 +905,10 @@ TASK FEAT141
 		PR 275
 	DELIVERED_BY 275
 
-TASK FEAT142
+TASK T142
 	TITLE "Give the Overview page its view model: identity and progression tiles"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27 and narrowed on"
 		+ "2026-10-02 to the identity and the tiles, the planet cards being a task of their own;"
 		+ "how the file size reaches the view model is settled when the task starts"
@@ -922,7 +944,7 @@ TASK FEAT142
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The overview is the page the save opens on and the one the owner shaped most on the"
 		+ "mockup, so the redesign delivers it first. The route shows today a title and three links"
 		+ "and reads no view model. The identity and the tiles need the configuration and the"
@@ -930,8 +952,8 @@ TASK FEAT142
 		+ "terraformation and energy; the SysTi tile follows in this wave"
 		REF @URL.SaveManagerRedesignMockup
 		REF @DECISION.AViewModelServesOneView
-		REF @TASK.FEAT183
-		REF @TASK.FEAT132
+		REF @TASK.T183
+		REF @TASK.T132
 		REF @PACKAGE.core_mapping
 		REF @PACKAGE.ui_save_manager
 	SOURCE "Owner ruling of 2026-09-26 on the mockup: page F is the final version, its details"
@@ -943,10 +965,11 @@ TASK FEAT142
 		REF @URL.SaveManagerRedesignMockup
 	DELIVERED_BY 262
 
-TASK FEAT143
+TASK T143
 	TITLE "Show a disabled Details button on each planet card, the planet page announced for a"
 		+ "later version"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27, narrowed by the"
 		+ "owner on 2026-10-04"
 	SPEC "each planet card of the Overview page shows a Details button, disabled, that opens no"
@@ -963,16 +986,16 @@ TASK FEAT143
 			+ "Details button of a planet card by its tooltip"
 		IMPL "packages/ui-save-manager/e2e/accessibility/overview.e2e.ts::should show the tooltip"
 			+ "of the Details button while the button holds the keyboard focus"
-	AFTER @TASK.FEAT183
-	AFTER @TASK.FEAT184
-	AFTER @TASK.FEAT141
-	WAVE @WAVE.15
+	AFTER @TASK.T183
+	AFTER @TASK.T184
+	AFTER @TASK.T141
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 280
 	RATIONALE "The planet page first specified here, a Power tab and a Terraformation tab composed"
 		+ "of the zones the Power and Terraformation pages show for that planet, repeated those"
 		+ "pages; the owner withdrew it and kept the button, which marks on the card where the"
 		+ "planet page will open once its own content is designed"
-		REF @TASK.FEAT196
+		REF @TASK.T196
 		REF @URL.SaveManagerRedesignMockup
 		REF @PACKAGE.ui_save_manager
 	SOURCE "Owner ruling of 2026-09-26 on the mockup: the side panel of C becomes a full page"
@@ -993,9 +1016,10 @@ TASK FEAT143
 		+ "version ultérieure. »"
 		PR 280
 
-TASK FEAT144
+TASK T144
 	TITLE "Give the Players page its view model: player cards with the host badge and vital gauges"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 263
 	DESC "from page F of the mockup, ratified on the reviewed plan on 2026-09-27 and narrowed on"
 		+ "2026-10-02 to the cards and the gauges, the equipment slots and the grouped inventory"
@@ -1013,7 +1037,7 @@ TASK FEAT144
 		IMPL "packages/core-mapping/src/display/presentation/PlayersPagePresenter.ts"
 	SPEC "inside a card the equipment and the inventory stay listed item by item, as the page lists"
 		+ "them today, until the task of the slots lands"
-		REF @TASK.FEAT185
+		REF @TASK.T185
 		IMPL "packages/core-mapping/src/display/presentation/viewModels/PlayersPageViewModel.ts::PlayerCardViewModel"
 	SPEC "a gauge maximum that depends on the equipment worn is read from a value table of a data-"
 		+ "package, by an infrastructure adapter behind an application port; the use case computes"
@@ -1033,7 +1057,7 @@ TASK FEAT144
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge"
 		IMPL "packages/cli-validate"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The Players section lists today the equipment and the inventory item by item, in"
 		+ "save order, without quantities, and shows no gauge. The owner asked for more graphics on"
 		+ "the vitals, for a visible host, for empty equipment slots, and for the inventory to stay"
@@ -1056,9 +1080,10 @@ TASK FEAT144
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT145
+TASK T145
 	TITLE "Close the transition: no section controller exported, the export boundary guarded"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 279
 	DESC "ratified on the reviewed plan on 2026-09-27 without refinement; the guard reads the"
 		+ "controllers of core-mapping or the wired controllers its composition root exports,"
@@ -1085,12 +1110,12 @@ TASK FEAT145
 		IMPL "packages/cli-validate/cli/validate-cli.js::core-mapping/validation/composition/compositionRoot"
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js"
-	AFTER @TASK.FEAT139
-	AFTER @TASK.FEAT141
-	AFTER @TASK.FEAT142
-	AFTER @TASK.FEAT144
-	AFTER @TASK.FEAT185
-	WAVE @WAVE.15
+	AFTER @TASK.T139
+	AFTER @TASK.T141
+	AFTER @TASK.T142
+	AFTER @TASK.T144
+	AFTER @TASK.T185
+	MILESTONE @MILESTONE.M15
 	RATIONALE "Each page task retires the section it replaces and deletes what it orphans, the"
 		+ "quality gate refusing a file without an importer. What remains at the end is to prove"
 		+ "the boundary once: no section controller left, no generic table piece left, and a guard"
@@ -1105,9 +1130,10 @@ TASK FEAT145
 		+ "core-mapping the CLIs use must not move"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT146
+TASK T146
 	TITLE "Make the redesigned save manager usable at phone width and by keyboard"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 285
 	DESC "ratified on the reviewed plan on 2026-09-27 without research; the phone width to hold and"
 		+ "the viewport the scenarios run at are settled with the owner when the task starts"
@@ -1169,10 +1195,10 @@ TASK FEAT146
 			+ "reduce)"
 		IMPL "packages/ui-save-manager/e2e/accessibility/overview.e2e.ts::should hold the busy"
 			+ "indicator still"
-	AFTER @TASK.FEAT143
-	AFTER @TASK.FEAT145
-	AFTER @TASK.FEAT189
-	WAVE @WAVE.15
+	AFTER @TASK.T143
+	AFTER @TASK.T145
+	AFTER @TASK.T189
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The owner named accessibility and the phone display as the reasons the details of"
 		+ "the mockup may move during the implementation; this task is the pass that checks both"
 		+ "once every page is redesigned, so that each page task does not carry its own partial"
@@ -1187,9 +1213,10 @@ TASK FEAT146
 		+ "implementation for accessibility and the phone display"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT151
+TASK T151
 	TITLE "Offer on the Load save page to load again a save loaded before"
 	STATUS todo
+	TYPE feat
 	SPEC "while saves are not kept, the Load save page offers a Remember saves button; it opens a"
 		+ "modal warning that the saves kept, player names included, stay in this browser for"
 		+ "anyone using this computer, with a Confirm and a Cancel button, Cancel closing it and"
@@ -1202,18 +1229,18 @@ TASK FEAT151
 		+ "loads it again and a button that removes it from the browser"
 	SPEC "a save loaded again goes through the validation of a picked file, its warnings and errors"
 		+ "shown the same way, and opens the Overview page once it validates"
-	WAVE @WAVE.13
+	MILESTONE @MILESTONE.M13
 	RATIONALE "The save manager holds the loaded save in memory only, so a reader coming back to a"
 		+ "save picks its file again. A save weighs about 2 MB, beyond what the browser's key-value"
 		+ "storage holds for five saves, hence a browser database; nothing reaches the server. The"
 		+ "saves carry the real names of the players, so nothing is kept until the reader asks for"
 		+ "it by a button, never by a modal opening on its own, and a refusal leaves nothing to"
 		+ "record. Loading a kept save again takes the path of a picked file, so no second load"
-		+ "path exists. The storage this task builds is the one FIX152 needs to survive a reload,"
-		+ "and the one FEAT153 clears and FEAT154 bounds in time"
-		REF @TASK.FIX152
-		REF @TASK.FEAT153
-		REF @TASK.FEAT154
+		+ "path exists. The storage this task builds is the one T152 needs to survive a reload, and"
+		+ "the one T153 clears and T154 bounds in time"
+		REF @TASK.T152
+		REF @TASK.T153
+		REF @TASK.T154
 		REF @DECISION.SectionControllersReceiveTheValidatedText
 		REF @DECISION.OneLoadSavePageLoadsTheFirstAndEveryNextSave
 	SOURCE "Owner review of pull request 211, then the owner's ruling of 2026-09-28 when the task"
@@ -1221,27 +1248,29 @@ TASK FEAT151
 		+ "button and a modal with a shared-computer warning, each save removable"
 		PR 211
 
-TASK FIX152
+TASK T152
 	TITLE "Keep the loaded save and the merge result when an address is entered by hand"
 	STATUS draft
+	TYPE fix
 	DESC "asked by the owner in the review of pull request 211 on 2026-09-28: entering an address"
 		+ "in the address bar reloads the application and drops what is held in memory"
 	SPEC "entering the address of a page by hand while a save is loaded opens that page on the same"
 		+ "save, and a merge result not yet downloaded is still offered"
-	AFTER @TASK.FEAT151
-	WAVE @WAVE.13
+	AFTER @TASK.T151
+	MILESTONE @MILESTONE.M13
 	RATIONALE "The loaded save and the merge result live in memory only; surviving a reload needs"
 		+ "them kept in the browser storage, which the reload of a save loaded before also needs,"
 		+ "so the two tasks share that storage"
-		REF @TASK.FEAT151
+		REF @TASK.T151
 	SOURCE "Owner review of pull request 211: fixed in this pull request if small, a task of wave"
 		+ "10 otherwise; keeping the save across a reload needs a browser storage the pull request"
 		+ "does not have"
 		PR 211
 
-TASK FEAT153
+TASK T153
 	TITLE "Let the reader clear the saves kept in the browser from every page"
 	STATUS draft
+	TYPE feat
 	DESC "to be refined with the owner: the place of the button when no save is loaded"
 	SPEC "once saves are kept, the left menu shows a Clear history button under the save identity"
 		+ "on every page; it is absent while saves are not kept"
@@ -1250,31 +1279,34 @@ TASK FEAT153
 		+ "changes nothing"
 	SPEC "confirmed with the box checked, the saves loaded next are no longer kept, the Clear"
 		+ "history button disappears and the Load save page offers Remember saves again"
-	AFTER @TASK.FEAT151
-	WAVE @WAVE.13
-	SOURCE "Owner ruling of 2026-09-28 when FEAT151 was refined: a Clear history button in the left"
+	AFTER @TASK.T151
+	MILESTONE @MILESTONE.M13
+	SOURCE "Owner ruling of 2026-09-28 when T151 was refined: a Clear history button in the left"
 		+ "menu under the save identity, shown once the reader confirmed, its modal carrying a"
 		+ "checkbox to stop storing saves"
 		PR 211
 
-TASK FEAT154
+TASK T154
 	TITLE "Let the reader choose how long the saves kept in the browser stay there"
 	STATUS draft
+	TYPE feat
 	DESC "to be refined with the owner: the delays offered, the default, and whether the delay"
 		+ "counts from the load of a save or from its last load"
 	DESC "check whether Safari erases the storage of a site after seven days of use without a"
 		+ "visit, which would bound any delay offered"
 	SPEC "the Remember saves modal lets the reader choose a retention delay, and a kept save older"
 		+ "than that delay is removed from the browser"
-	AFTER @TASK.FEAT151
-	WAVE @WAVE.13
-	SOURCE "Owner ruling of 2026-09-28 when FEAT151 was refined: a retention delay set by the"
-		+ "reader when confirming the modal, a task of the same wave"
+	AFTER @TASK.T151
+	MILESTONE @MILESTONE.M13
+	SOURCE "Owner ruling of 2026-09-28 when T151 was refined: a retention delay set by the reader"
+		+ "when confirming the modal, a task of the same wave"
 		PR 211
 
-TASK DOCS156
+TASK T156
 	TITLE "Plan the wave fixing the Clean Architecture violations"
-	STATUS implemented
+	STATUS archived
+	ARCHIVED_ON 2026-12-26
+	TYPE docs
 	SPEC "wave 14 carries the milestone fix-clean-architecture-violations and the branch"
 		+ "integration/fix-clean-architecture-violations, and names the audit it fixes"
 		IMPL "docs/awawa-project-methodology/waves.awawa::WAVE 14"
@@ -1290,15 +1322,18 @@ TASK DOCS156
 	DELIVERED_BY 222
 	PRIORITY critical
 	DESC "plan pull request of wave 14, stacked on the schema pull request adding PRIORITY and"
-		+ "DEROGATES"
+		+ "DEROGATES; archived because T198 replaces the waves by milestones, in the corpus and in"
+		+ "AGENTS.md"
+		REF @TASK.T198
 	SOURCE "Owner rulings of 2026-09-28 on the Clean Architecture audit, on the purge of the"
 		+ "delivered waves and on the Branches section of AGENTS.md"
 		PR 222
 
-TASK CHORE157
+TASK T157
 	TITLE "chore(guards): refuse domain entities and infrastructure at the output boundary, and any"
 		+ "domain type in a presenter port"
 	STATUS implemented
+	TYPE chore
 	SPEC "bun run check:presentation fails on a file of a presentation directory or of"
 		+ "application/responses of a core- package that imports a module under domain/entities or"
 		+ "infrastructure/, import type included"
@@ -1320,7 +1355,7 @@ TASK CHORE157
 		IMPL "docs/wiki/development.md::bun run check:presentation"
 	SPEC "bun run guards passes on the code as it stands"
 		IMPL "package.json::check:presentation"
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 226
 	PRIORITY critical
 	DESC "guard of violation 1 of the audit"
@@ -1332,15 +1367,16 @@ TASK CHORE157
 		+ "presentation file may import a value object while a presenter port imports nothing from"
 		+ "the domain. On the base, only the five presenter ports taking a value object as a"
 		+ "parameter break it"
-		REF @TASK.REFACTOR159
+		REF @TASK.T159
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 	SOURCE "Owner ruling during the refinement of the task: a Response may hold a value object,"
 		+ "never an entity"
 
-TASK CHORE158
+TASK T158
 	TITLE "chore(guards): refuse the save format records and their abbreviations under domain"
 	STATUS implemented
+	TYPE chore
 	SPEC "bun run check:wire-format fails on a file under domain/ of a core- package that uses gId,"
 		+ "liId, woIds, siIds or linkedWo as an identifier, a property name or a property key,"
 		+ "string literal keys included; a comment is not reported"
@@ -1366,8 +1402,8 @@ TASK CHORE158
 		IMPL "docs/wiki/development.md::bun run check:wire-format"
 	SPEC "bun run guards passes on the code as it stands"
 		IMPL "package.json::check:wire-format"
-	AFTER @TASK.CHORE157
-	WAVE @WAVE.14
+	AFTER @TASK.T157
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 228
 	PRIORITY high
 	DESC "guard of violation 5 of the audit"
@@ -1378,17 +1414,18 @@ TASK CHORE158
 		+ "the import. The guard follows the presentation guard to reuse its shrinking allow-list"
 		+ "instead of writing a second one. WireAbbreviationsStayInSharedSaveProcessing already"
 		+ "requires the translation at the domain boundary; the guard makes it checked"
-		REF @TASK.CHORE157
-		REF @TASK.REFACTOR162
+		REF @TASK.T157
+		REF @TASK.T162
 		REF @DECISION.WireAbbreviationsStayInTheWireFormatRecords
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 	SOURCE "Owner ruling during the refinement of the task: refuse the import of the save format"
 		+ "records as well as the abbreviations, spec files included, after the presentation guard"
 
-TASK REFACTOR159
+TASK T159
 	TITLE "refactor(core-mapping): hand the presenters one application response per outcome"
 	STATUS implemented
+	TYPE refactor
 	SPEC "no presenter port of core-mapping imports a module under domain/: each use case hands its"
 		+ "presenter an application response, one per outcome, or primitives"
 		IMPL "scripts/guards/architecture/check-presentation-entities.ts::PRESENTER_PORT_REFUSAL"
@@ -1419,9 +1456,9 @@ TASK REFACTOR159
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js"
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts"
-	AFTER @TASK.CHORE157
+	AFTER @TASK.T157
 	DELIVERED_BY 230
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	PRIORITY critical
 	DESC "fixes violations 1, 2 and 9 of the audit"
 	RATIONALE "The three violations are one boundary: the value objects of violation 2 are the"
@@ -1435,17 +1472,18 @@ TASK REFACTOR159
 		+ "EnergyLevelsRawData belongs to the reader port task and the assertions of the value"
 		+ "object factories to the decoding task. The instructions rule objects_crossing_a_boundary"
 		+ "carries the boundary since .ai pull request 56, and no project decision restates it"
-		REF @TASK.CHORE157
-		REF @TASK.REFACTOR161
-		REF @TASK.REFACTOR162
+		REF @TASK.T157
+		REF @TASK.T161
+		REF @TASK.T162
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 	SOURCE "Owner ruling during the refinement of the task: the projections built for one presenter"
 		+ "become responses, the decision is archived"
 
-TASK REFACTOR160
+TASK T160
 	TITLE "refactor(core-mapping): call the domain rules from the use cases, not from the adapters"
 	STATUS implemented
+	TYPE refactor
 	SPEC "no module under infrastructure/ of core-mapping imports domain/rules; validateUniqueHost"
 		+ "and resolvePlanetName are called by the use cases"
 		IMPL "packages/core-mapping/src/save/infrastructure/validateSaveContent.js"
@@ -1490,9 +1528,9 @@ TASK REFACTOR160
 		IMPL "docs/awawa-project-methodology/decisions.awawa::DECISION"
 			+ "ADomainRuleIgnoresValidationVocabulary"
 		REF @DECISION.ADomainRuleIgnoresValidationVocabulary
-	AFTER @TASK.REFACTOR161
+	AFTER @TASK.T161
 	DELIVERED_BY 233
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	PRIORITY critical
 	DESC "fixes violation 3 of the audit"
 	RATIONALE "Three use cases call the validator and take the host decision after it:"
@@ -1505,7 +1543,7 @@ TASK REFACTOR160
 		+ "infrastructure translate the violation is archived rather than rewritten: what it would"
 		+ "keep, a rule returning a failure type without code or sentence, the instructions rule"
 		+ "domain_error_business_meaning already imposes"
-		REF @TASK.REFACTOR161
+		REF @TASK.T161
 		REF @RULE.PlayersAreDeduplicatedByName
 		REF @DECISION.AnErrorsOriginDecidesItsPath
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
@@ -1514,10 +1552,11 @@ TASK REFACTOR160
 		+ "records the unique host rule in the specification area and archives the decision on the"
 		+ "translation of a domain violation"
 
-TASK REFACTOR161
+TASK T161
 	TITLE "refactor(core-mapping): read the save sections through a port, the composition root only"
 		+ "instantiating"
 	STATUS implemented
+	TYPE refactor
 	SPEC "the composition root of core-mapping instantiates and wires, and parses no save content"
 		IMPL "packages/core-mapping/src/display/composition/useCaseFactories.ts::createSaveSectionsReader"
 	SPEC "the sections of a save reach a use case through a reader port the use case calls with the"
@@ -1551,9 +1590,9 @@ TASK REFACTOR161
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js"
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts"
-	AFTER @TASK.REFACTOR159
+	AFTER @TASK.T159
 	DELIVERED_BY 232
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	PRIORITY critical
 	DESC "fixes violations 4 and 8 of the audit"
 	RATIONALE "The reader port of violation 4 is where the per-concept methods of violation 8 are"
@@ -1574,16 +1613,17 @@ TASK REFACTOR161
 		+ "concerns an aggregate, so the rewritten decision departs from none. The decision on"
 		+ "parse errors is written at delivery, its anchors naming code that does not exist yet"
 		REF @DECISION.APlanetEnergyGridIsAnAggregate
-		REF @TASK.REFACTOR160
+		REF @TASK.T160
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 	SOURCE "Owner ruling during the refinement of the task: a use case reading a save defends"
 		+ "itself against an unreadable one through an outcome, whether or not validation ran"
 		+ "first; the aggregate decision is rewritten in place"
 
-TASK REFACTOR162
+TASK T162
 	TITLE "refactor(core-mapping): decode the save format before it reaches the domain"
 	STATUS implemented
+	TYPE refactor
 	SPEC "the domain model of core-mapping names its data in business terms, with a business type"
 		+ "of its own for every save section it handles, decoded by the infrastructure: no module"
 		+ "under domain/ imports shared-save-processing/gameDefinitions nor names a wire"
@@ -1640,10 +1680,10 @@ TASK REFACTOR162
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js"
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts"
-	AFTER @TASK.CHORE158
-	AFTER @TASK.REFACTOR161
-	AFTER @TASK.REFACTOR160
-	WAVE @WAVE.14
+	AFTER @TASK.T158
+	AFTER @TASK.T161
+	AFTER @TASK.T160
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 236
 	PRIORITY high
 	DESC "fixes violations 5, 10 and 13 of the audit"
@@ -1665,20 +1705,21 @@ TASK REFACTOR162
 		+ "adapter, so the two would otherwise conflict. No committed save is public and the"
 		+ "scenario fixtures are generated at each run, so the text written is compared between the"
 		+ "branch and its base on those, the reviewer replaying the command"
-		REF @TASK.REFACTOR160
+		REF @TASK.T160
 		REF @DECISION.TheWireFormatModulesOwnSectionParsingAndSerialization
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
-	SOURCE "Owner ruling during the refinement of CHORE158: the domain defines a business type per"
-		+ "save section instead of importing the save format records"
+	SOURCE "Owner ruling during the refinement of T158: the domain defines a business type per save"
+		+ "section instead of importing the save format records"
 	SOURCE "Owner ruling during the refinement of the task: the serializer of"
 		+ "shared-save-processing replaces every @ of an entry, the task follows the domain rules"
 		+ "task, and the written text is compared on the scenario fixtures"
 
-TASK REFACTOR163
+TASK T163
 	TITLE "refactor(core-mapping): move the game release rules into the domain, shared runtime code"
 		+ "confined to the infrastructure"
 	STATUS implemented
+	TYPE refactor
 	SPEC "the resolution of a declared version, the comparison of game releases and the current"
 		+ "game release are domain knowledge of core-mapping: the game releases reach the domain"
 		+ "through an application port an infrastructure adapter implements with the selectors of"
@@ -1743,9 +1784,9 @@ TASK REFACTOR163
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
 		IMPL "packages/ui-save-manager/e2e/warnings.e2e.ts::test.describe('Save warnings'"
-	AFTER @TASK.REFACTOR162
-	AFTER @TASK.REFACTOR168
-	WAVE @WAVE.14
+	AFTER @TASK.T162
+	AFTER @TASK.T168
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 241
 	PRIORITY high
 	DESC "fixes violation 6 of the audit and carries the guard on runtime imports of other"
@@ -1766,14 +1807,14 @@ TASK REFACTOR163
 		+ "keeps the legacy format warning, a fact of the parts count. The merged file name carries"
 		+ "an extension and filesystem-safe characters, two facts of the infrastructure, so the"
 		+ "application asks a port for it. The release comparison the merge use case makes moves"
-		+ "into the domain with the merge warnings task, which follows this one. REFACTOR170 widens"
-		+ "the guard to type-only imports and to every layer but the infrastructure, once the last"
+		+ "into the domain with the merge warnings task, which follows this one. T170 widens the"
+		+ "guard to type-only imports and to every layer but the infrastructure, once the last"
 		+ "import is gone"
-		REF @TASK.REFACTOR168
-		REF @TASK.REFACTOR162
-		REF @TASK.REFACTOR160
-		REF @TASK.REFACTOR165
-		REF @TASK.REFACTOR170
+		REF @TASK.T168
+		REF @TASK.T162
+		REF @TASK.T160
+		REF @TASK.T165
+		REF @TASK.T170
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 	SOURCE "Owner ruling during the refinement of the task: the tables are databases read behind"
@@ -1781,10 +1822,11 @@ TASK REFACTOR163
 		+ "a domain rule the use cases call, the merged file is named behind a port, the guard"
 		+ "covers spec files and every workspace package"
 
-TASK REFACTOR164
+TASK T164
 	TITLE "refactor(core-mapping): carry validation issues as codes, their sentences built in"
 		+ "presentation"
 	STATUS implemented
+	TYPE refactor
 	SPEC "a ValidationIssue of core-mapping and a SaveParseError of shared-save-processing carry a"
 		+ "code and its data and no sentence; every sentence shown about a validation issue or an"
 		+ "unreadable line is built under presentation/messages of core-mapping and reads as it"
@@ -1825,8 +1867,8 @@ TASK REFACTOR164
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js"
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts"
-	AFTER @TASK.REFACTOR160
-	WAVE @WAVE.14
+	AFTER @TASK.T160
+	MILESTONE @MILESTONE.M14
 	PRIORITY high
 	DESC "fixes violations 7 and 12 of the audit"
 	RATIONALE "Both violations are the same issue type: its sentence and its location reach the"
@@ -1847,7 +1889,7 @@ TASK REFACTOR164
 		+ "section count is checked before any located issue exists, so every located issue belongs"
 		+ "to a known format and its name resolves. The task follows the domain rules task, which"
 		+ "changes the issues the validator port reports"
-		REF @TASK.REFACTOR160
+		REF @TASK.T160
 		REF @DECISION.EachBrokenSchemaConstraintIsAValidationIssueOfItsOwn
 		REF @DECISION.ALocationIsABusinessLabelFollowedByTheIndex
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
@@ -1860,9 +1902,10 @@ TASK REFACTOR164
 		PR 234
 	DELIVERED_BY 234
 
-TASK REFACTOR165
+TASK T165
 	TITLE "refactor(core-mapping): let the merge rule return the warnings of the merged save"
 	STATUS implemented
+	TYPE refactor
 	SPEC "the merge rule of the domain returns, with the merged sections, the report on their"
 		+ "format: the warnings about the format written and whether the legacy format could have"
 		+ "been kept; MergeSaveFiles hands them to its presenter and computes none of them,"
@@ -1887,9 +1930,9 @@ TASK REFACTOR165
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js"
 		IMPL "packages/ui-save-manager/e2e/merge.e2e.ts"
 	DELIVERED_BY 246
-	AFTER @TASK.REFACTOR163
-	AFTER @TASK.REFACTOR170
-	WAVE @WAVE.14
+	AFTER @TASK.T163
+	AFTER @TASK.T170
+	MILESTONE @MILESTONE.M14
 	PRIORITY medium
 	DESC "fixes violation 11 of the audit"
 	RATIONALE "The use case derives four facts from the result of the merge rule: the format"
@@ -1904,7 +1947,7 @@ TASK REFACTOR165
 		+ "same producer. The task follows the release rules task, which moves the comparison of"
 		+ "releases into the domain and rewrites the decision on the format report once; this task"
 		+ "re-anchors it on the rule"
-		REF @TASK.REFACTOR163
+		REF @TASK.T163
 		REF @DECISION.AMergeReportsItsFormatOnlyWhenTheTwoSavesDiffer
 		REF @DECISION.NoMergeWarningChannelWithoutAProducer
 		REF @DECISION.AProjectionForOnePresenterIsAResponseBuiltByItsUseCase
@@ -1913,9 +1956,10 @@ TASK REFACTOR165
 	SOURCE "Owner ruling during the refinement of the task: the rule reports whether the legacy"
 		+ "format could have been kept, and the warning is a domain type the response carries as is"
 
-TASK REFACTOR166
+TASK T166
 	TITLE "refactor(core-mapping): inject the use cases into the controllers"
 	STATUS implemented
+	TYPE refactor
 	SPEC "a controller of core-mapping is a class whose constructor takes the factory that builds"
 		+ "its use case around the presenter the controller provides; it imports no infrastructure"
 		+ "module and instantiates no adapter"
@@ -1969,10 +2013,10 @@ TASK REFACTOR166
 		IMPL "packages/cli-validate/cli/initValidateCli.js::argv = [], release, validateSaveFile)"
 		IMPL "packages/cli-validate/cli/validate-cli.js::validateSaveFileController.validateSaveFile(filePath,"
 			+ "save)"
-	AFTER @TASK.REFACTOR161
-	AFTER @TASK.REFACTOR168
+	AFTER @TASK.T161
+	AFTER @TASK.T168
 	DELIVERED_BY 244
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	PRIORITY low
 	DESC "fixes violations 14 and 15 of the audit"
 	RATIONALE "Violation 15 is one stale comment, too small for a pull request of its own, and the"
@@ -1997,8 +2041,8 @@ TASK REFACTOR166
 		+ "wired controller itself, takes it the same way, so the two CLIs wire their controller in"
 		+ "the same place, and the spec of each CLI changes by the one function that hands its"
 		+ "initialiser the wired controller"
-		REF @TASK.REFACTOR161
-		REF @TASK.REFACTOR168
+		REF @TASK.T161
+		REF @TASK.T168
 		REF @DECISION.TheModulesTheClisImportKeepTheirContract
 		REF @DECISION.AControllerSpecCoversWiringNotBranches
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
@@ -2015,30 +2059,31 @@ TASK REFACTOR166
 		+ "longer being exported"
 		PR 244
 
-TASK DOCS167
+TASK T167
 	TITLE "docs(tasks): rewrite the tasks of the other waves to the boundaries wave 14 sets"
 	STATUS implemented
+	TYPE docs
 	SPEC "every draft or todo task of a wave other than 14 is reread against core-mapping as wave"
 		+ "14 leaves it, and rewritten where its TITLE, SPEC, RATIONALE or DESC names a module, a"
 		+ "type, a port, a presenter outcome or a decision that wave 14 removed, renamed or"
 		+ "archived"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT77"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT78"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT82"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT145"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T77"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T78"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T82"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T145"
 	SPEC "a rewritten task hands its presenters application responses, primitives by default, and"
 		+ "names no value object that wave 14 turned into a response"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT139"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT144"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT131"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T139"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T144"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T131"
 	SPEC "no draft or todo task references a decision archived by wave 14"
 		IMPL "docs/awawa-project-methodology/tasks.awawa"
 	SPEC "awawa lint --strict . passes"
 		IMPL "docs/awawa-project-methodology/tasks.awawa"
-	AFTER @TASK.REFACTOR164
-	AFTER @TASK.REFACTOR165
-	AFTER @TASK.REFACTOR166
-	WAVE @WAVE.14
+	AFTER @TASK.T164
+	AFTER @TASK.T165
+	AFTER @TASK.T166
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 250
 	PRIORITY high
 	RATIONALE "The tasks of the other waves were written against the boundaries wave 14 corrects:"
@@ -2047,14 +2092,15 @@ TASK DOCS167
 		+ "before wave 14 lands, they would describe code that does not exist yet; left as they"
 		+ "are, they hand the delivering agent an obsolete design. The three tasks it follows are"
 		+ "the last of wave 14, every other task of the wave coming before one of them"
-		REF @WAVE.14
-		REF @TASK.REFACTOR159
+		REF @MILESTONE.M14
+		REF @TASK.T159
 	SOURCE "Owner request during the refinement of wave 14 on 2026-09-29"
 
-TASK REFACTOR168
+TASK T168
 	TITLE "refactor: move the value tables into data- packages the infrastructure reads through"
 		+ "application ports"
 	STATUS implemented
+	TYPE refactor
 	SPEC "every JSON value table of the repository lives in the data- package of the domain it"
 		+ "serves, one of four: data-energy holds the energy levels and those of release 2.004,"
 		+ "data-world-objects the world object labels and the optimizer configuration, data-planets"
@@ -2115,9 +2161,9 @@ TASK REFACTOR168
 		IMPL "package.json::\"validate:tables\": \"bun"
 			+ "scripts/guards/validate-tables/validate-tables.ts\""
 		IMPL "scripts/guards/validate-tables/validate-tables.ts::findTableViolations"
-	AFTER @TASK.REFACTOR161
-	AFTER @TASK.REFACTOR162
-	WAVE @WAVE.14
+	AFTER @TASK.T161
+	AFTER @TASK.T162
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 238
 	PRIORITY high
 	DESC "outside the numbered violations of the audit"
@@ -2150,12 +2196,12 @@ TASK REFACTOR168
 		+ "so that the adapters are wired there once, and the decoding task, which rewrites the"
 		+ "inputs of the entities this task hands the table values to, so that the two changes do"
 		+ "not meet in a rebase"
-		REF @TASK.REFACTOR163
-		REF @TASK.REFACTOR161
-		REF @TASK.REFACTOR162
-		REF @TASK.CHORE169
+		REF @TASK.T163
+		REF @TASK.T161
+		REF @TASK.T162
+		REF @TASK.T169
 		REF @DECISION.AValueTableIsAJsonFileBesideTheModuleThatReadsIt
-	SOURCE "Owner ruling during the refinement of REFACTOR163, 2026-09-29: a JSON value table is a"
+	SOURCE "Owner ruling during the refinement of T163, 2026-09-29: a JSON value table is a"
 		+ "database, external to the packages that read it and read behind a port; the data-"
 		+ "package provides the read contract, row types and selectors"
 	SOURCE "Owner ruling during the refinement of the task, 2026-09-29: four data- packages cut by"
@@ -2163,9 +2209,10 @@ TASK REFACTOR168
 		+ "types; the guard discovers the tables of the data- packages in a task of its own; the"
 		+ "task follows the decoding task"
 
-TASK CHORE169
+TASK T169
 	TITLE "chore(guards): validate:tables discovers the tables of every data- package"
 	STATUS implemented
+	TYPE chore
 	SPEC "every JSON value table of a data- package has its JSON Schema beside it, under the"
 		+ "table's own name, and bun run validate:tables finds every table of every data- package"
 		+ "by that schema: a table is any .json file of a data- package outside node_modules that"
@@ -2199,8 +2246,8 @@ TASK CHORE169
 		IMPL "docs/awawa-project-specification/datatables.awawa::packages/data-energy/energyLevelsByRelease/2.004.schema.json"
 		IMPL "package.json::check:anchors"
 		REF @DECISION.AValueTableIsAJsonFileBesideTheModuleThatReadsIt
-	AFTER @TASK.REFACTOR168
-	WAVE @WAVE.14
+	AFTER @TASK.T168
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 240
 	PRIORITY medium
 	DESC "outside the numbered violations of the audit"
@@ -2218,18 +2265,19 @@ TASK CHORE169
 		+ "task carries a medium priority: it fixes no numbered violation, but it closes the move"
 		+ "of the tables, which leaves each package naming its own tables until the guard discovers"
 		+ "them"
-		REF @TASK.REFACTOR168
-	SOURCE "Owner ruling during the refinement of REFACTOR168, 2026-09-29: the validation script"
-		+ "scans the data- packages, finds the schemas and validates the tables, so that a new"
-		+ "data- package needs no change of the script"
+		REF @TASK.T168
+	SOURCE "Owner ruling during the refinement of T168, 2026-09-29: the validation script scans the"
+		+ "data- packages, finds the schemas and validates the tables, so that a new data- package"
+		+ "needs no change of the script"
 	SOURCE "Owner ruling during the refinement of the task, 2026-09-29: a release table keeps a"
 		+ "schema of its own name reaching the shared definition; a schema names another table"
 		+ "relative to itself; priority medium"
 
-TASK REFACTOR170
+TASK T170
 	TITLE "refactor(core-mapping): import no other workspace package outside the infrastructure,"
 		+ "the presenters receiving application responses"
 	STATUS implemented
+	TYPE refactor
 	SPEC "no presenter port and no application response of core-mapping names a type of another"
 		+ "workspace package: an unreadable line, a save warning and a section name reach a"
 		+ "presenter as an application response its use case builds, holding primitives"
@@ -2271,9 +2319,9 @@ TASK REFACTOR170
 			+ "readonly ValidationIssueResponse[]"
 		IMPL "packages/core-mapping/src/validation/presentation/LoadSaveFilePresenter.spec.ts::should"
 			+ "update the view model with the invalid status and the unreadable lines located"
-	SPEC "the guard REFACTOR163 adds refuses any import of another workspace package, a type"
-		+ "included, from a file of a core- package outside infrastructure/, spec files and"
-		+ "testing/ included, and carries no allow-list; no other guard states the refusal"
+	SPEC "the guard T163 adds refuses any import of another workspace package, a type included,"
+		+ "from a file of a core- package outside infrastructure/, spec files and testing/"
+		+ "included, and carries no allow-list; no other guard states the refusal"
 		IMPL "scripts/guards/architecture/check-workspace-imports.ts::export function"
 			+ "findWorkspacePackageImports"
 		IMPL "package.json::check:workspace-imports"
@@ -2286,72 +2334,71 @@ TASK REFACTOR170
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts::test.describe('Load save page'"
-	AFTER @TASK.REFACTOR161
-	AFTER @TASK.REFACTOR163
-	AFTER @TASK.REFACTOR164
-	AFTER @TASK.REFACTOR166
-	WAVE @WAVE.14
+	AFTER @TASK.T161
+	AFTER @TASK.T163
+	AFTER @TASK.T164
+	AFTER @TASK.T166
+	MILESTONE @MILESTONE.M14
 	DELIVERED_BY 245
 	PRIORITY high
 	DESC "outside the numbered violations of the audit"
 	RATIONALE "The instructions rule objects_crossing_a_boundary lets a presenter receive an"
 		+ "application Response or primitives only; a record of shared-save-processing is neither."
-		+ "The guard of CHORE157 refuses only what comes from domain/, so SaveParseError and"
+		+ "The guard of T157 refuses only what comes from domain/, so SaveParseError and"
 		+ "SaveWarning cross today in SaveFileValidationPresenterPort,  SaveFilesInvalidResponse"
-		+ "and MergeSucceededResponse, SaveSectionName in MergeWarningResponse, and since"
-		+ "REFACTOR161 SaveParseError in the six section presenter ports. The audit of 2026-09-28"
-		+ "did not list it: its violation 7 concerns the sentences, not the type that crosses. The"
-		+ "owner ruled wider than the presenters: only the infrastructure imports another workspace"
-		+ "package, a type included, which departs from the instructions rule"
+		+ "and MergeSucceededResponse, SaveSectionName in MergeWarningResponse, and since T161"
+		+ "SaveParseError in the six section presenter ports. The audit of 2026-09-28 did not list"
+		+ "it: its violation 7 concerns the sentences, not the type that crosses. The owner ruled"
+		+ "wider than the presenters: only the infrastructure imports another workspace package, a"
+		+ "type included, which departs from the instructions rule"
 		+ "third_party_isolated_in_infrastructure as it stands, allowing type-only imports of a"
 		+ "shared- package in domain and application; the rule is amended in the instructions, not"
-		+ "derogated here. The guard is the one REFACTOR163 adds against runtime imports, widened"
-		+ "to types and to every layer but the infrastructure, so that one guard states the"
-		+ "refusal; this task carries it because it is the last to remove an import. It follows"
-		+ "REFACTOR163 and REFACTOR162 before it, which take the runtime imports and the save"
-		+ "format records out of the domain, REFACTOR164, which reduces SaveParseError and the"
-		+ "validation issues to a code and its data so that the responses are built once from that"
-		+ "shape, and REFACTOR166, after which a controller spec runs against a test double of its"
-		+ "use case factory and needs no save content from shared-save-processing/testing. It"
-		+ "precedes REFACTOR165, which then carries the merge warning of the domain in"
-		+ "MergeSucceededResponse, and through it DOCS167. It carries high rather than critical"
-		+ "because no domain type crosses. The review of PR 234 ruled that the domain says what is"
-		+ "invalid in a save and the infrastructure how it is detected, so the validation issues"
-		+ "belong in domain/; they cross presenter ports, which import nothing from domain/, so"
-		+ "they move with the responses this task introduces, REFACTOR164 leaving them in"
+		+ "derogated here. The guard is the one T163 adds against runtime imports, widened to types"
+		+ "and to every layer but the infrastructure, so that one guard states the refusal; this"
+		+ "task carries it because it is the last to remove an import. It follows T163 and T162"
+		+ "before it, which take the runtime imports and the save format records out of the domain,"
+		+ "T164, which reduces SaveParseError and the validation issues to a code and its data so"
+		+ "that the responses are built once from that shape, and T166, after which a controller"
+		+ "spec runs against a test double of its use case factory and needs no save content from"
+		+ "shared-save-processing/testing. It precedes T165, which then carries the merge warning"
+		+ "of the domain in MergeSucceededResponse, and through it T167. It carries high rather"
+		+ "than critical because no domain type crosses. The review of PR 234 ruled that the domain"
+		+ "says what is invalid in a save and the infrastructure how it is detected, so the"
+		+ "validation issues belong in domain/; they cross presenter ports, which import nothing"
+		+ "from domain/, so they move with the responses this task introduces, T164 leaving them in"
 		+ "application/ports meanwhile"
 		REF @DECISION.EachValidationIssueIsANamedInterfaceInItsOwnFile
-		REF @TASK.CHORE157
-		REF @TASK.REFACTOR161
-		REF @TASK.REFACTOR162
-		REF @TASK.REFACTOR163
-		REF @TASK.REFACTOR164
-		REF @TASK.REFACTOR165
-		REF @TASK.REFACTOR166
-		REF @TASK.DOCS167
-	SOURCE "Owner ruling during the launch of REFACTOR161, 2026-09-29: the shared-save-processing"
-		+ "records the presenter ports receive are a violation, fixed by a task of wave 14 of its"
-		+ "own rather than in the pull request of REFACTOR161"
+		REF @TASK.T157
+		REF @TASK.T161
+		REF @TASK.T162
+		REF @TASK.T163
+		REF @TASK.T164
+		REF @TASK.T165
+		REF @TASK.T166
+		REF @TASK.T167
+	SOURCE "Owner ruling during the launch of T161, 2026-09-29: the shared-save-processing records"
+		+ "the presenter ports receive are a violation, fixed by a task of wave 14 of its own"
+		+ "rather than in the pull request of T161"
 		PR 232
 	SOURCE "Owner ruling during the refinement of the task: no import of another workspace package"
 		+ "reaches core-mapping by any door but the infrastructure, spec files and testing/"
-		+ "included, one guard enforcing it, the task following REFACTOR166 and preceding"
-		+ "REFACTOR165"
-	SOURCE "Owner ruling in the review of REFACTOR164: the validation issues and the section"
-		+ "location move into domain/ in this task, with the responses the presenter ports take,"
-		+ "rather than in the pull request of REFACTOR164"
+		+ "included, one guard enforcing it, the task following T166 and preceding T165"
+	SOURCE "Owner ruling in the review of T164: the validation issues and the section location move"
+		+ "into domain/ in this task, with the responses the presenter ports take, rather than in"
+		+ "the pull request of T164"
 		PR 234
-	SOURCE "Owner ruling in the review of REFACTOR163: a section index is read from the constant"
-		+ "that declares the order of the sections, never restated in the test support"
+	SOURCE "Owner ruling in the review of T163: a section index is read from the constant that"
+		+ "declares the order of the sections, never restated in the test support"
 		PR 241
-	SOURCE "Owner rulings during the launch of REFACTOR170, 2026-09-30: nothing outside the"
-		+ "infrastructure knows the section indexes; the composition root carries no unit test; the"
-		+ "section validators are generated in shared-save-processing"
+	SOURCE "Owner rulings during the launch of T170, 2026-09-30: nothing outside the infrastructure"
+		+ "knows the section indexes; the composition root carries no unit test; the section"
+		+ "validators are generated in shared-save-processing"
 		PR 245
 
-TASK FIX171
+TASK T171
 	TITLE "Tone the difficulty modifiers of the Configuration page the right way round"
 	STATUS implemented
+	TYPE fix
 	SPEC "Terraformation Pace is in the positive tone above 100 % and in the danger tone below 100"
 		+ "%"
 		IMPL "packages/core-mapping/src/display/domain/rules/assessDifficultyModifiers.spec.ts::should"
@@ -2386,7 +2433,7 @@ TASK FIX171
 	SPEC "the rule on the direction of each difficulty modifier states these directions"
 		IMPL "packages/core-mapping/src/display/domain/rules/assessDifficultyModifiers.ts::penalisingSideByModifier"
 		REF @RULE.EachDifficultyModifierPenalisesThePlayerInOneDirectionFromOne
-	WAVE @WAVE.14
+	MILESTONE @MILESTONE.M14
 	RATIONALE "The rule ruled on 2026-09-26 makes the terraformation pace penalise above 1 and the"
 		+ "gauge drain and the multiplayer factor below 1: those three are reversed, the power"
 		+ "consumption and the meteo occurrence keep their direction, which the consumption rule"
@@ -2395,16 +2442,17 @@ TASK FIX171
 		+ "already reshaped the presenter of the Configuration page"
 		REF @RULE.EachDifficultyModifierPenalisesThePlayerInOneDirectionFromOne
 		REF @RULE.EveryDifficultyModifierOfTheSaveMultipliesTheQuantityItNames
-		REF @WAVE.14
+		REF @MILESTONE.M14
 	SOURCE "Owner's rulings of 2026-10-01: only the terraformation pace helps the player above 100"
 		+ "%, the power consumption and the meteo occurrence penalise above 100 %, every"
 		+ "coefficient helps below 1 and penalises above 1, 100 % and ×1 being the base state; the"
 		+ "task goes in wave 14"
 	DELIVERED_BY 249
 
-TASK FEAT183
+TASK T183
 	TITLE "Show one card per planet on the Overview page: terraformation first, power in the foot"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, split and ratified on 2026-10-02 from the Overview task"
 		+ "ratified on 2026-09-27"
 	SPEC "under a Planets title counting them, one card per planet shows, in this order, the planet"
@@ -2426,15 +2474,15 @@ TASK FEAT183
 		+ "identifier; the card carries no surplus, tight or deficit badge, the place of the"
 		+ "terraformation stage badge stays free for it, and the Details button comes with the"
 		+ "planet page"
-		REF @TASK.FEAT131
-		REF @TASK.FEAT143
+		REF @TASK.T131
+		REF @TASK.T143
 		IMPL "packages/core-mapping/src/display/application/LoadOverviewPage.ts::planet.planetName"
 			+ "=== level.planetId"
 		IMPL "packages/core-mapping/src/display/application/LoadOverviewPage.spec.ts"
 		IMPL "packages/ui-save-manager/src/components/overview/OverviewPlanetCard.tsx::overview-planet-name"
 	SPEC "the notifications of the save, those that qualify the power figures, show under the"
 		+ "identity of the save, built by a presentation helper the Power page reuses"
-		REF @TASK.FEAT139
+		REF @TASK.T139
 		IMPL "packages/core-mapping/src/display/presentation/mappers/createPowerNotifications.ts"
 		IMPL "packages/core-mapping/src/display/presentation/PowerPagePresenter.ts::createPowerNotifications(energyLevels)"
 		IMPL "packages/ui-save-manager/src/routes/overview.tsx::overview-notification-"
@@ -2456,8 +2504,8 @@ TASK FEAT183
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/initMergeCli.spec.js::describe('Merge CLI'"
 		IMPL "packages/cli-validate/cli/initValidateCli.spec.js::describe('Validate CLI'"
-	AFTER @TASK.FEAT142
-	WAVE @WAVE.15
+	AFTER @TASK.T142
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The owner shaped the cards on the mockup: the terraformation of a planet comes"
 		+ "first, the power stays in the foot. The overview use case is the first to join"
 		+ "terraformation and energy for one view, which the section view models of today cannot do"
@@ -2484,9 +2532,10 @@ TASK FEAT183
 		REF @URL.SaveManagerRedesignMockup
 	DELIVERED_BY 264
 
-TASK FEAT184
+TASK T184
 	TITLE "Chart the share of each machine type in the production and the consumption of a planet"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, split and ratified on 2026-10-02 from the chart task ratified"
 		+ "on 2026-09-27"
 	SPEC "the Display as selector offers a third form, Share of each machine type, between Bars by"
@@ -2518,8 +2567,8 @@ TASK FEAT184
 		IMPL "packages/ui-save-manager/src/styles/colors.css::--series-production-shade-1"
 		IMPL "packages/ui-save-manager/src/styles/colors.css::--series-consumption-shade-1"
 		IMPL "scripts/guards/ui/check-color-contrast.ts::SHARE_FILLS"
-	AFTER @TASK.FEAT140
-	WAVE @WAVE.15
+	AFTER @TASK.T140
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 277
 	RATIONALE "The share form answers what the bars do not: which machine type weighs how much in"
 		+ "the whole. It reuses the selector and the chart zone of the bars task and adds the"
@@ -2538,9 +2587,10 @@ TASK FEAT184
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT185
+TASK T185
 	TITLE "Show the equipment of a player as slots and their inventory grouped by kind"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 270
 	DESC "from page F of the mockup, split and ratified on 2026-10-02 from the Players task"
 		+ "ratified on 2026-09-27; whether the inventory size the save carries includes the"
@@ -2568,8 +2618,8 @@ TASK FEAT185
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/merge-cli.node.spec.js"
 		IMPL "packages/cli-validate/cli/validate-cli.node.spec.js"
-	AFTER @TASK.FEAT144
-	WAVE @WAVE.15
+	AFTER @TASK.T144
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The owner asked for empty equipment slots to show and for the inventory to stay"
 		+ "grouped, since the game does not stack items. The inventory size is in the save; the"
 		+ "slot kinds depend on a table the package does not hold, a research the gauges of the"
@@ -2587,10 +2637,11 @@ TASK FEAT185
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT186
+TASK T186
 	TITLE "Give the Merge two saves page the look of page F: title over the form, drop zones in a"
 		+ "card"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on 2026-10-02 without refinement"
 	SPEC "the title of the Merge two saves page leaves the drop zone: it is the section title over"
 		+ "the form, beside the hint that a merge produces a new file and never modifies the"
@@ -2618,7 +2669,7 @@ TASK FEAT186
 			+ "title={earlierMergedSavesTitle}"
 		IMPL "packages/ui-save-manager/e2e/merge.e2e.ts::should present the merged save under its"
 			+ "own title"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 261
 	RATIONALE "The merge form is today one drop zone holding the page title, the notice and two"
 		+ "native file inputs whose drop areas are an outline; page F gives the page the structure"
@@ -2633,9 +2684,10 @@ TASK FEAT186
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT187
+TASK T187
 	TITLE "Show the application title at the top of the menu"
 	STATUS implemented
+	TYPE feat
 	DESC "from page F of the mockup, ratified on 2026-10-02 without refinement; the home page is"
 		+ "kept as it is for now"
 	SPEC "on every page that shows the menu, the application title sits at the top of the menu, as"
@@ -2654,7 +2706,7 @@ TASK FEAT187
 		IMPL "packages/ui-save-manager/e2e/shell.e2e.ts::When the home page is opened"
 		IMPL "packages/ui-save-manager/e2e/shell.e2e.ts::should show the disclaimers above the page"
 			+ "and above the version footer"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 260
 	RATIONALE "The title is today a centred heading above the shell, on every page, and takes the"
 		+ "height page F gives to the content. The menu validated in the navigation wave has no"
@@ -2666,15 +2718,16 @@ TASK FEAT187
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT188
+TASK T188
 	TITLE "Harmonise the Load save page with the Merge two saves page"
 	STATUS implemented
+	TYPE feat
 	DESC "ratified on 2026-10-02 without refinement: the mockup has no Load save page, the Merge"
 		+ "two saves page is its model; the tasks of the saves kept in the browser change the same"
 		+ "page, whichever lands second builds on the first"
-		REF @TASK.FEAT151
-		REF @TASK.FEAT153
-		REF @TASK.FIX152
+		REF @TASK.T151
+		REF @TASK.T153
+		REF @TASK.T152
 	SPEC "the Load save page has the structure of the Merge two saves page: its title is the"
 		+ "section title over the form, a hint beside it, and the form sits in a card with one"
 		+ "visible drop zone and the button that loads the save in the primary pink"
@@ -2695,8 +2748,8 @@ TASK FEAT188
 		IMPL "packages/ui-save-manager/src/components/LoadSaveResultSection.tsx::data-testid=\"display-file-name\""
 		IMPL "packages/ui-save-manager/e2e/load-save.e2e.ts::should name the save file once, under"
 			+ "the Visualize button"
-	AFTER @TASK.FEAT186
-	WAVE @WAVE.15
+	AFTER @TASK.T186
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 267
 	RATIONALE "The two tools pages load files the same way and differ today in where the button,"
 		+ "the busy indicator and the messages sit. The merge page is redesigned from the mockup"
@@ -2709,14 +2762,15 @@ TASK FEAT188
 		+ "Players, and the Merge two saves page with the last adjustments"
 		REF @URL.SaveManagerRedesignMockup
 
-TASK FEAT189
+TASK T189
 	TITLE "Leave no page and no style of the earlier look in the save manager"
 	STATUS implemented
+	TYPE feat
 	DESC "ratified on 2026-10-02 without refinement; carried out in an interactive session with the"
 		+ "owner, never by a background agent: the last adjustments are listed with the owner on"
 		+ "the running application when the task starts; the home page is kept as it is for now;"
 		+ "the icons of the gauges of the player card are revisited with the owner"
-		REF @TASK.FEAT144
+		REF @TASK.T144
 	SPEC "every page that shows the menu wears the titles, the cards and the buttons of page F;"
 		+ "none shows a centred section title or a field group of the earlier look"
 		IMPL "packages/ui-save-manager/src/components/structure/SectionState.tsx::<SectionTitle"
@@ -2743,11 +2797,11 @@ TASK FEAT189
 		IMPL "packages/ui-save-manager/src/styles/buttons.css::.button-compact {"
 		IMPL "packages/ui-save-manager/src/styles/players.css::--slot-min-width: 9rem;"
 		IMPL "packages/ui-save-manager/src/styles/players.css::hyphens: auto;"
-	AFTER @TASK.FEAT145
-	AFTER @TASK.FEAT186
-	AFTER @TASK.FEAT187
-	AFTER @TASK.FEAT188
-	WAVE @WAVE.15
+	AFTER @TASK.T145
+	AFTER @TASK.T186
+	AFTER @TASK.T187
+	AFTER @TASK.T188
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 284
 	RATIONALE "Each page task restyles its page and leaves the global styles of the earlier look in"
 		+ "place for the pages not yet redesigned: the centred headings, the field groups, a"
@@ -2763,9 +2817,10 @@ TASK FEAT189
 		+ "card are to be revisited"
 		PR 263
 
-TASK CHORE191
+TASK T191
 	TITLE "Stop ignoring GHSA-vfj7-8cjw-p6xm in the audit script"
 	STATUS implemented
+	TYPE chore
 	DELIVERED_BY 309
 	SPEC "the audit script of the root package.json ignores no advisory and bun run audit exits 0"
 		IMPL "package.json::\"audit\": \"bun audit --audit-level=moderate\""
@@ -2781,13 +2836,14 @@ TASK CHORE191
 		+ "task is delivered, not without object"
 		PR 309
 
-TASK FEAT190
+TASK T190
 	TITLE "Show the toxicity gauge on the player card"
 	STATUS draft
-	DESC "stays draft until DOCS193 reports the toxic time of every toxic area: one time shared by"
+	TYPE feat
+	DESC "stays draft until T193 reports the toxic time of every toxic area: one time shared by"
 		+ "every area is the maximum of the gauge; differing times reopen the refinement, the save"
 		+ "not carrying the area a player stands in"
-		REF @TASK.DOCS193
+		REF @TASK.T193
 	SPEC "a player card whose playerGaugeToxic is above 0 shows a fourth flat gauge for toxicity,"
 		+ "filled by percentage of its maximum like the three vital gauges, the percentage next to"
 		+ "the label and the value over its maximum under the gauge; a card at 0 shows none, as the"
@@ -2795,17 +2851,17 @@ TASK FEAT190
 	SPEC "the toxicity gauge shows the protection left, its maximum less playerGaugeToxic, as the"
 		+ "meter of the game does: full at no exposure, empty once playerGaugeToxic reaches the"
 		+ "maximum, where the game damages the player"
-	SPEC "the toxicity maximum is the toxic time DOCS193 reads, from a value table of a data-"
-		+ "package, by an infrastructure adapter behind an application port, no equipment changing"
-		+ "it; the use case hands value, maximum and percentage to the presenter as primitives of"
-		+ "its application response"
-		REF @TASK.DOCS193
+	SPEC "the toxicity maximum is the toxic time T193 reads, from a value table of a data- package,"
+		+ "by an infrastructure adapter behind an application port, no equipment changing it; the"
+		+ "use case hands value, maximum and percentage to the presenter as primitives of its"
+		+ "application response"
+		REF @TASK.T193
 	SPEC "a RULE states that playerGaugeToxic is the exposure a player has accumulated in a toxic"
 		+ "area, 0 for none, capped at the toxic time of that area, attested by the tests of the"
 		+ "gauge"
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
-	AFTER @TASK.FEAT144
-	AFTER @TASK.DOCS193
+	AFTER @TASK.T144
+	AFTER @TASK.T193
 	RATIONALE "The save carries the toxicity of each player as playerGaugeToxic, without its"
 		+ "maximum. The game accumulates it while the player stands in a toxic area that is not"
 		+ "fully cleaned, at a rate a Toxins Filter in the equipment slows, caps it at the toxic"
@@ -2817,9 +2873,9 @@ TASK FEAT190
 		+ "meter"
 		REF @SECTION.Players
 		REF @DECISION.APlayerGaugeIsMeasuredAgainstTheMaximumItsEquipmentGives
-		REF @TASK.DOCS193
+		REF @TASK.T193
 		REF @PROJECT.DNC
-	SOURCE "Split from FEAT144 in the review of pull request 263"
+	SOURCE "Split from T144 in the review of pull request 263"
 		PR 263
 	SOURCE "Owner's check in game of 2026-10-03, stated in the review of pull request 263: the"
 		+ "toxicity meter starts at its maximum and runs down to 0"
@@ -2833,11 +2889,12 @@ TASK FEAT190
 		+ "reaches 1"
 		REF @GAME_RELEASE.2.103
 	SOURCE "Owner ruling of 2026-10-04, refining the task: the toxicity is drawn as a gauge, after"
-		+ "DOCS193 has read the toxic time of the areas"
+		+ "T193 has read the toxic time of the areas"
 
-TASK DOCS192
+TASK T192
 	TITLE "Verify the rules and hypotheses of the specification against the files of the game"
 	STATUS implemented
+	TYPE docs
 	DESC "the owner installs dotnet and ilspycmd before the task starts; either missing, stop and"
 		+ "say so rather than read the game by strings alone"
 	SPEC "every active RULE and HYPOTHESIS of the specification area that describes the game or its"
@@ -2868,7 +2925,7 @@ TASK DOCS192
 			+ "TheGameFilesAreReadByDecompilingTheirAssemblyInAScratchDirectory"
 		IMPL "agents/jeu-lire.md::ilspycmd -p -o"
 		IMPL "AGENTS.md::agents/jeu-lire.md"
-	WAVE @WAVE.15
+	MILESTONE @MILESTONE.M15
 	DELIVERED_BY 276
 	PRIORITY high
 	RATIONALE "The rules and hypotheses of the specification come from reference saves and from the"
@@ -2881,7 +2938,7 @@ TASK DOCS192
 		+ "are drawn; the rules of the merge are rulings of the project, which no file of the game"
 		+ "can contradict"
 		REF @GAME_RELEASE.2.103
-		REF @WAVE.15
+		REF @MILESTONE.M15
 	SOURCE "Owner request of 2026-10-03, after the review of PR 268 confirmed the SysTi units in"
 		+ "the game assembly: verify the other rules and hypotheses the same way, as a priority of"
 		+ "wave 15, so that the next pages build on verified rules"
@@ -2890,10 +2947,11 @@ TASK DOCS192
 		+ "scope; the owner installs the decompiler; the reading is recorded in a PROCESS and in"
 		+ "agents/jeu-lire.md; a contradicted rule has its code corrected in the same pull request"
 
-TASK DOCS193
+TASK T193
 	TITLE "Verify the rules and value tables the game assembly leaves to the assets against the"
 		+ "asset files of the game"
 	STATUS draft
+	TYPE docs
 	DESC "the owner installs UnityPy before the task starts; missing, stop and say so rather than"
 		+ "read the assets by strings alone"
 	SPEC "every active RULE and HYPOTHESIS whose SOURCE of release 2.103 leaves it to the data of"
@@ -2918,32 +2976,32 @@ TASK DOCS193
 		REF @DATATABLE.OxygenTankCapacities
 	SPEC "the toxic time of every toxic area, ToxicArea.GetToxicTime, is read with the planet that"
 		+ "carries it and recorded in a value table of a data- package, with its DATATABLE"
-		REF @TASK.FEAT190
+		REF @TASK.T190
 	SPEC "no extracted asset and no file of the game reaches the public repository: only the value"
 		+ "read and where it was read"
 	SPEC "the PROCESS that states how the files of the game are read, and agents/jeu-lire.md, name"
 		+ "the tool and the command that read the assets, so that a check can be repeated"
 		REF @PROCESS.TheGameFilesAreReadByDecompilingTheirAssemblyInAScratchDirectory
-	AFTER @TASK.DOCS192
+	AFTER @TASK.T192
 	PRIORITY high
-	RATIONALE "The reading of the game assembly by DOCS192 settles the mechanics but not the"
-		+ "figures: the energy level of a machine, the value of an equipment tier, the kind of an"
-		+ "equipment, the bounds of a difficulty slider and the group ids are fields of the group"
-		+ "data that Unity serialises in the asset files under Planet Crafter_Data, which a"
-		+ "decompiler does not open. The Power and Players pages draw these figures, and the"
-		+ "toxicity gauge of FEAT190 waits on the toxic time of the areas, a value of each area set"
-		+ "in the scene"
-		REF @TASK.DOCS192
-		REF @TASK.FEAT190
+	RATIONALE "The reading of the game assembly by T192 settles the mechanics but not the figures:"
+		+ "the energy level of a machine, the value of an equipment tier, the kind of an equipment,"
+		+ "the bounds of a difficulty slider and the group ids are fields of the group data that"
+		+ "Unity serialises in the asset files under Planet Crafter_Data, which a decompiler does"
+		+ "not open. The Power and Players pages draw these figures, and the toxicity gauge of T190"
+		+ "waits on the toxic time of the areas, a value of each area set in the scene"
+		REF @TASK.T192
+		REF @TASK.T190
 		REF @GAME_RELEASE.2.103
 	SOURCE "Owner request of 2026-10-04, after the reading of PR 276: verify the values the game"
 		+ "assembly leaves to the assets by reading the asset files of the game"
 		PR 276
 
-TASK REFACTOR194
+TASK T194
 	TITLE "Keep the presenters alone at the root of every presentation folder of core-mapping,"
 		+ "their mappers in a folder"
 	STATUS implemented
+	TYPE refactor
 	SPEC "the root of each presentation/ folder of packages/core-mapping/src holds the presenters"
 		+ "alone, with their specs, beside the folders of view models, of messages and of mappers"
 		IMPL "scripts/guards/architecture/isMisplacedAtPresentationRoot.ts::PRESENTER_FILE_NAME"
@@ -2967,10 +3025,10 @@ TASK REFACTOR194
 		IMPL "scripts/guards/architecture/isMisplacedAtPresentationRoot.spec.ts::When a module"
 			+ "other than a presenter"
 	DELIVERED_BY 283
-	AFTER @TASK.FEAT140
-	AFTER @TASK.FEAT141
-	AFTER @TASK.FEAT184
-	WAVE @WAVE.15
+	AFTER @TASK.T140
+	AFTER @TASK.T141
+	AFTER @TASK.T184
+	MILESTONE @MILESTONE.M15
 	PRIORITY low
 	RATIONALE "Three presentation folders of core-mapping mix presenters and mappers: display sets"
 		+ "its presenters beside the factories, formatters and sums they build their view models"
@@ -2992,10 +3050,11 @@ TASK REFACTOR194
 		+ "on the refinement of the task"
 		PR 275
 
-TASK FEAT195
+TASK T195
 	TITLE "Draw an original icon for each equipment kind and show it in the equipment slots of the"
 		+ "player card"
 	STATUS implemented
+	TYPE feat
 	DELIVERED_BY 282
 	SPEC "each kind of the EquipmentKinds table names its icon in a column of the table, the tiers"
 		+ "of a kind sharing it; the icon reaches the slot through the view model of the player"
@@ -3036,8 +3095,8 @@ TASK FEAT195
 	SPEC "the specs of cli-merge and cli-validate pass unchanged"
 		IMPL "packages/cli-merge/cli/merge-cli.node.spec.js"
 		IMPL "packages/cli-validate/cli/validate-cli.node.spec.js"
-	AFTER @TASK.FEAT185
-	WAVE @WAVE.15
+	AFTER @TASK.T185
+	MILESTONE @MILESTONE.M15
 	RATIONALE "The owner wanted the game's icons in the equipment slots; they are assets of Miju"
 		+ "Games that the public repository cannot carry, so the owner ruled that original"
 		+ "simplified icons are drawn, for the equipment only, the game's icons being looked at as"
@@ -3069,14 +3128,15 @@ TASK FEAT195
 		+ "»; « bretelles oranges, disposition C, lance la reprise de #282 »"
 		PR 282
 
-TASK FEAT196
+TASK T196
 	TITLE "Give each planet a page showing what no other page shows"
 	STATUS draft
+	TYPE feat
 	DESC "the intent of the owner alone; the content is chosen with the owner by refining this task"
 		+ "before it is ratified"
 	SPEC "the Details button of each planet card of the Overview opens the page of that planet,"
 		+ "which shows data of that planet no other page of the save manager shows"
-	AFTER @TASK.FEAT143
+	AFTER @TASK.T143
 	RATIONALE "Data of a planet read from the save and shown on no page on 2026-10-04, none chosen"
 		+ "yet: the buildings placed on the planet, in total and by category, already mapped per"
 		+ "planet; the flora and the fauna, the growth of each and the hunger of the animals, read"
@@ -3084,18 +3144,20 @@ TASK FEAT196
 		+ "tied to a planet; marginally the exchange platforms, the world events and the signs"
 		REF @DATATABLE.WorldObjectLabels
 		REF @RULE.AnAnimalHungerLevelLiesBetweenMinus100And100
-	SOURCE "Owner ruling of 2026-10-04 on the planet page of FEAT143: « Je pense que cette tâche"
-		+ "doit être revue pour en faire quelque chose d'intéressant. Je veux y afficher des choses"
-		+ "qui ne sont pas sur les autres pages. »"
+	SOURCE "Owner ruling of 2026-10-04 on the planet page of T143: « Je pense que cette tâche doit"
+		+ "être revue pour en faire quelque chose d'intéressant. Je veux y afficher des choses qui"
+		+ "ne sont pas sur les autres pages. »"
 		PR 280
-		REF @TASK.FEAT143
+		REF @TASK.T143
 
-TASK CHORE198
+TASK T198
 	TITLE "Make the corpus one that brigade plans into and delivers from, and document how the"
 		+ "project is registered"
 	STATUS todo
+	TYPE chore
 	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
-		+ "corpus declares; add AFTER on FIX197 once this branch stands on a base that defines it"
+		+ "corpus declares"
+	AFTER @TASK.T197
 	SPEC "the schema declares MILESTONE in place of WAVE, and no WAVE type, field or entity is"
 		+ "left: each open wave is a planned milestone bearing the title of its GitHub milestone"
 		+ "and holding the same tasks, each delivered wave a reached one, so that registering the"
@@ -3111,7 +3173,7 @@ TASK CHORE198
 	SPEC "the decision on waves is replaced by one on milestones: planned on master, delivered on"
 		+ "the branch brigade names after its title, reached when the owner merges the pull request"
 		+ "of that branch"
-		REF @DECISION.AWaveIsPlannedOnMasterAndDeletedOnceDelivered
+		REF @DECISION.AMilestoneIsPlannedOnMasterAndReachedOnceMerged
 	SPEC "AGENTS.md and agents/ name milestones and T ids, say which part of the workflow brigade"
 		+ "carries and which stays with a session, that a task of TYPE fix names in CORRECTS the"
 		+ "pull request it corrects before it is ratified, and restate nothing of the brigade wiki"
@@ -3122,8 +3184,8 @@ TASK CHORE198
 	RATIONALE "The owner wants the ratified tasks delivered without a session launching them, and"
 		+ "relies on brigade as far as the corpus can adapt to it. brigade reads the tasks of a"
 		+ "project in control mode only: in area mode it never reads this corpus. It ignores WAVE"
-		+ "and cuts a todo task without MILESTONE from master at the next tick, which FEAT151 would"
-		+ "be the first to suffer; it names a branch from TYPE; and its planner refuses a project"
+		+ "and cuts a todo task without MILESTONE from master at the next tick, which T151 would be"
+		+ "the first to suffer; it names a branch from TYPE; and its planner refuses a project"
 		+ "whose task names share no prefix. Moving the type from the name to a field removes a"
 		+ "duplicate rather than adding one: a trial on a copy of the corpus renamed the 63 tasks"
 		+ "and linted clean. Turned down: keeping WAVE beside MILESTONE, two types for one thing"
@@ -3132,19 +3194,20 @@ TASK CHORE198
 		+ "machine, which no pull request of this repository delivers: the owner registers the"
 		+ "project once the task is merged, and the first wave takes the tasks ratified by then"
 		+ "that name no milestone"
-		REF @TASK.FEAT151
+		REF @TASK.T151
 	SOURCE "Owner request, 2026-12-21: install brigade on this project so that the work the watch"
 		+ "raises is implemented through the project workflow"
 	SOURCE "Owner rulings, 2026-12-21, refining the task: MILESTONE replaces WAVE; the corpus"
 		+ "adapts to brigade, and brigade changes only where adapting the corpus would be a"
 		+ "contortion, discussed first"
 
-TASK FEAT199
+TASK T199
 	TITLE "Detect a game release the code must follow, from the installed game and the owner's"
 		+ "saves"
 	STATUS todo
+	TYPE feat
 	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
-		+ "corpus declares; add AFTER on FIX197 once this branch stands on a base that defines it"
+		+ "corpus declares; add AFTER on T197 once this branch stands on a base that defines it"
 	SPEC "a command of the repository reads the release and the Steam build of the installed game,"
 		+ "and finds a release the corpus declares no GAME_RELEASE for; a new build of a declared"
 		+ "release is no finding by itself"
@@ -3176,24 +3239,25 @@ TASK FEAT199
 		+ "build alone would open a pull request with nothing to adapt. The findings end in a"
 		+ "public pull request, hence what they leave out. On 2026-12-21 the decompilation takes"
 		+ "three seconds, and the validator rejects 2 of the owner's 19 saves, both of release"
-		+ "2.210 for the same errors, which FIX197 corrects: the command falls silent on the"
+		+ "2.210 for the same errors, which T197 corrects: the command falls silent on the"
 		+ "installed game once it is merged"
 	SOURCE "Owner request, 2026-12-21: a bot that watches the releases of the game and warns when"
 		+ "the code must evolve"
 	SOURCE "Owner ruling, 2026-12-21, refining the task: a release the corpus does not know raises"
 		+ "a finding even when the format holds"
 
-TASK FEAT200
+TASK T200
 	TITLE "Have brigade open the plan of the adaptation as a pull request when the game release"
 		+ "watch fires"
 	STATUS todo
+	TYPE feat
 	DESC "its pull request carries the GitHub milestone game-release-watch, which no entity of the"
 		+ "corpus declares"
-	AFTER @TASK.CHORE198
-	AFTER @TASK.FEAT199
-	SPEC "a RECIPE of the corpus, which brigade runs on a schedule, runs the command of FEAT199"
-		+ "and, when it prints a finding, records one brigade request carrying the release, the"
-		+ "build and the findings; when it prints none, no request is recorded and no agent runs"
+	AFTER @TASK.T198
+	AFTER @TASK.T199
+	SPEC "a RECIPE of the corpus, which brigade runs on a schedule, runs the command of T199 and,"
+		+ "when it prints a finding, records one brigade request carrying the release, the build"
+		+ "and the findings; when it prints none, no request is recorded and no agent runs"
 	SPEC "the request asks for one active milestone named after the release and for todo tasks,"
 		+ "each naming the findings it answers, so that merging the pull request of the plan"
 		+ "ratifies them and brigade delivers them"
@@ -3218,9 +3282,10 @@ TASK FEAT200
 	SOURCE "Owner rulings, 2026-12-21, refining the task: brigade is relied on as far as possible;"
 		+ "the tasks are proposed todo, the merge being the ratification"
 
-TASK FIX197
+TASK T197
 	TITLE "Read, validate, merge and display the saves written by game release 2.210"
 	STATUS implemented
+	TYPE fix
 	PRIORITY high
 	SPEC "a save written by release 2.210 validates without error: terraformation levels carrying"
 		+ "unitMagneticStabilizationLevel and specificUnlocks, player entries carrying"
@@ -3323,9 +3388,10 @@ TASK FIX197
 		REF @DECISION.TheEnergyOfASaveTakesTheValuesOfItsRelease
 	DELIVERED_BY 294
 
-TASK CHORE201
+TASK T201
 	TITLE "Let a version tag rely on the checks the push of its commit to master already ran"
 	STATUS implemented
+	TYPE chore
 	SPEC "the Release workflow runs no check of its own on a version tag: it passes once the"
 		+ "Quality, UI tests and Dependencies runs of the push of the tagged commit to master"
 		+ "succeed"
@@ -3339,9 +3405,10 @@ TASK CHORE201
 		IMPL "docs/wiki/releases.md::fails unless each succeeds"
 	DELIVERED_BY 300
 
-TASK REFACTOR202
+TASK T202
 	TITLE "Migrate the save manager to Solid 2, without SolidStart, server rendering kept"
 	STATUS implemented
+	TYPE refactor
 	DELIVERED_BY 309
 	SPEC "ui-save-manager resolves solid-js, @solidjs/web and @solidjs/router to version 2, and"
 		+ "neither its manifest nor bun.lock holds @solidjs/start"
@@ -3408,9 +3475,10 @@ TASK REFACTOR202
 		PR 306
 		REF @URL.SolidStartIsBuiltIntoSolid2
 
-TASK FIX203
+TASK T203
 	TITLE "Match the power of a planet with the one the game shows in release 2.210"
 	STATUS draft
+	TYPE fix
 	DESC "refine with the owner first: needs one save of 2.210 and, for the same planet, the energy"
 		+ "window of the game, which lists the machines, their number and their kW"
 	SPEC "on that save, the production and the consumption of the planet equal those the game"
@@ -3418,7 +3486,7 @@ TASK FIX203
 	SPEC "a machine the game stops under water counts for nothing in the power of its planet, or"
 		+ "the limitation says what of the game files leaves it undecided"
 		REF @LIMITATION.SubmergedMachinesAreCountedAsDrawingPower
-	RATIONALE "The base levels are not the first suspect: FIX197 read those of 2.210 in the game"
+	RATIONALE "The base levels are not the first suspect: T197 read those of 2.210 in the game"
 		+ "assets and found every earlier row unchanged. The save still carries no sign of a"
 		+ "machine under water, but the game decides it from facts a tool can have: the position of"
 		+ "the machine, which the save holds, raised by 2 meters, tested against the water volumes"
@@ -3426,8 +3494,8 @@ TASK FIX203
 		+ "A machine may also be built to work under water. The volumes, their rise and that flag"
 		+ "are data of the game assets, which are not read yet. The game stops such a machine only"
 		+ "while the player is on its planet, so its own total can depend on a visit"
-		REF @TASK.FIX197
-		REF @TASK.DOCS193
+		REF @TASK.T197
+		REF @TASK.T193
 		REF @RULE.APlanetConsumesTheSumOfTheBaseLevelsOfItsMachines
 	SOURCE "Owner's observation of 2026-12-26: since the Skeo update, the count of the application"
 		+ "no longer matches the one in game"
@@ -3437,9 +3505,10 @@ TASK FIX203
 		+ "JsonableWorldObject saves no energy"
 		REF @GAME_RELEASE.2.210
 
-TASK FIX204
+TASK T204
 	TITLE "Answer 404, uncached, for an unknown address under the asset folder"
 	STATUS draft
+	TYPE fix
 	DESC "refine with the owner first: whether the other unknown addresses, which show the Not"
 		+ "Found page with 200, answer 404 as well"
 	SPEC "on the Netlify preview, an address under /assets/ that names no file of the build answers"

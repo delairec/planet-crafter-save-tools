@@ -113,7 +113,7 @@ DECISION ValidationIsTheSingleSourceOfWarnings
 
 DECISION UserTextLivesInCoreMappingPresentation
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR164
+	APPLIES_TO_TASK @TASK.T164
 	SPEC "An internal code (warning, merge failure, validation issue, unreadable line) is turned"
 		+ "into a sentence by the core-mapping presentation, in the messages directory of the"
 		+ "business that shows it, or of save when several do; the ViewModel exposes strings ready"
@@ -145,13 +145,13 @@ DECISION UserTextLivesInCoreMappingPresentation
 	REJECTED "Displaying the internal code when no sentence exists"
 	SOURCE "Migration"
 		PR 61
-	SOURCE "Delivery of REFACTOR164: validation issues and unreadable lines carried as codes, their"
+	SOURCE "Delivery of T164: validation issues and unreadable lines carried as codes, their"
 		+ "sentences built in presentation"
 		PR 234
 
 DECISION ALocationIsABusinessLabelFollowedByTheIndex
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR164
+	APPLIES_TO_TASK @TASK.T164
 	SPEC "A validation message travels as a message and a location, null when the issue concerns"
 		+ "the whole file"
 		IMPL "packages/core-mapping/src/save/presentation/mappers/formatValidationError.ts::'section'"
@@ -197,9 +197,9 @@ DECISION ALocationIsABusinessLabelFollowedByTheIndex
 		+ "carried: the presentation imported the section indexes of the save format, a detail the"
 		+ "infrastructure owns"
 	REJECTED "Labelling the reserved part Reserved, shown as Reserved (section 10): a new text the"
-		+ "specs of the CLIs and the scenarios of the save manager would have to follow, which"
-		+ "REFACTOR164 forbids"
-		REF @TASK.REFACTOR164
+		+ "specs of the CLIs and the scenarios of the save manager would have to follow, which T164"
+		+ "forbids"
+		REF @TASK.T164
 	REJECTED "A generic fallback on the bare index for any section the format does not name: it"
 		+ "would show a broken reading of the format as an ordinary location, while the reserved"
 		+ "part is the one unnamed part and is named on purpose"
@@ -209,8 +209,8 @@ DECISION ALocationIsABusinessLabelFollowedByTheIndex
 		+ "the refactoring"
 	SOURCE "Pull request"
 		PR 37
-	SOURCE "Delivery of REFACTOR164: the section name resolved by the infrastructure, the reserved"
-		+ "part shown by its index alone"
+	SOURCE "Delivery of T164: the section name resolved by the infrastructure, the reserved part"
+		+ "shown by its index alone"
 		PR 234
 
 DECISION BothMessageListsShareOneRendering
@@ -232,7 +232,7 @@ DECISION BothMessageListsShareOneRendering
 		+ "one line"
 	SOURCE "Review"
 		PR 37
-	SOURCE "Owner ruling while refining DOCS50 on 2026-09-25"
+	SOURCE "Owner ruling while refining T50 on 2026-09-25"
 		PR 179
 
 DECISION UiSaveManagerHasOneUiErrorIdiom
@@ -260,7 +260,7 @@ DECISION UiSaveManagerHasOneUiErrorIdiom
 	REJECTED "A bare catch that logs nothing"
 	SOURCE "Review"
 		PR 58
-	SOURCE "Delivery of REFACTOR202: under Solid 2 a rejected view model replaces the whole page"
+	SOURCE "Delivery of T202: under Solid 2 a rejected view model replaces the whole page"
 		PR 309
 
 DECISION ADomainRuleIgnoresValidationVocabulary
@@ -484,7 +484,7 @@ DECISION AnUnprintedEnergyValueIsNeitherInferredNorZero
 		REF @DECISION.AZeroInTheGameDataExportIsNotAPrice
 	SOURCE "Pull request"
 		PR 43
-	SOURCE "Widened to the game data export by the delivery of FEAT124"
+	SOURCE "Widened to the game data export by the delivery of T124"
 		PR 178
 
 DECISION TheByteOrderMarkIsNotPreserved
@@ -665,9 +665,8 @@ DECISION CoreMappingExportsOnlyControllersAndViewModels
 		+ "with which a consumer wires core-mapping itself"
 	SOURCE "Package rule"
 		PR 61
-	SOURCE "Owner rulings on the review of the pull request delivering REFACTOR166: the wired"
-		+ "controllers are imported from the composition root, and the controllers folder is no"
-		+ "longer exported"
+	SOURCE "Owner rulings on the review of the pull request delivering T166: the wired controllers"
+		+ "are imported from the composition root, and the controllers folder is no longer exported"
 		PR 244
 
 DECISION EachUseCaseResponseIsDeclaredInItsOwnFile
@@ -703,8 +702,8 @@ DECISION DissolvedPackagesAreNotRecreated
 
 DECISION WireAbbreviationsStayInTheWireFormatRecords
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.CHORE158
-	APPLIES_TO_TASK @TASK.REFACTOR170
+	APPLIES_TO_TASK @TASK.T158
+	APPLIES_TO_TASK @TASK.T170
 	SPEC "Wire format abbreviations are tolerated only in the records of the wire format modules of"
 		+ "core-mapping, and translated at the domain boundary"
 		IMPL "packages/core-mapping/src/save/infrastructure/saveEntryCodecs.ts"
@@ -730,7 +729,7 @@ DECISION WireAbbreviationsStayInTheWireFormatRecords
 		+ "check:wire-format"
 		PR 222
 		PR 228
-	SOURCE "REFACTOR170: one guard refuses every import of another workspace package outside the"
+	SOURCE "T170: one guard refuses every import of another workspace package outside the"
 		+ "infrastructure"
 		PR 245
 
@@ -751,7 +750,7 @@ DECISION CreateSaveRecordsIsTheOnlySourceOfRecordBuilders
 
 DECISION ASectionIndexIsNeverHardCoded
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR170
+	APPLIES_TO_TASK @TASK.T170
 	SPEC "Section indexes and counters, legacy format and reserved part included, are declared once"
 		+ "with a name and read from their module"
 		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/sectionIndexes.js::PLAYERS_SECTION_INDEX"
@@ -788,7 +787,7 @@ DECISION ASectionIndexIsNeverHardCoded
 		PR 47
 		PR 82
 		PR 141
-	SOURCE "Owner ruling during the launch of REFACTOR170, 2026-09-30"
+	SOURCE "Owner ruling during the launch of T170, 2026-09-30"
 		PR 245
 
 DECISION ACrossPackageJsdocTypeImportIsWrittenAsTypedef
@@ -840,7 +839,7 @@ DECISION AnUnknownCliFlagIsAUsageError
 		+ "without a test failing"
 	SOURCE "T34"
 		PR 60
-	SOURCE "Rewritten in place by the task pull request of FEAT107"
+	SOURCE "Rewritten in place by the task pull request of T107"
 		PR 148
 
 DECISION SectionControllersReceiveTheValidatedText
@@ -1050,8 +1049,7 @@ DECISION NameMergedFileEscapesControlCharacters
 		+ "binary diff"
 	SOURCE "Owner ruling"
 		PR 62
-	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
-		+ "leaves"
+	SOURCE "Rewritten in place on delivery of T163, its anchors naming the code the task leaves"
 		PR 241
 
 DECISION AUsageReportIsCommittedInTheTaskPullRequest
@@ -1177,9 +1175,9 @@ DECISION RepositoryGuardsAreGroupedScripts
 	SOURCE "T12"
 		PR 40
 		PR 46
-	SOURCE "Helper package refused while refining REFACTOR59 with the owner on 2026-09-26"
+	SOURCE "Helper package refused while refining T59 with the owner on 2026-09-26"
 		PR 101
-	SOURCE "Guards run by Bun's pattern matching, ruled in the pull request delivering CHORE56"
+	SOURCE "Guards run by Bun's pattern matching, ruled in the pull request delivering T56"
 		PR 195
 
 DECISION EveryPublishedCommandHasARealProcessTest
@@ -1217,7 +1215,7 @@ DECISION MockIsolationIsAGlobalPreload
 		+ "fails silently"
 	SOURCE "Review of T9"
 		PR 61
-	SOURCE "Owner ruling while refining DOCS50 on 2026-09-25"
+	SOURCE "Owner ruling while refining T50 on 2026-09-25"
 		PR 179
 
 DECISION NoSaveIsCommittedToThePublicRepository
@@ -1237,8 +1235,8 @@ DECISION NoSaveIsCommittedToThePublicRepository
 			+ "the repository tracks"
 	SOURCE "T22"
 		PR 45
-	SOURCE "Owner ruling while refining DOCS50 on 2026-09-25: the generated scenario saves need not"
-		+ "be committed"
+	SOURCE "Owner ruling while refining T50 on 2026-09-25: the generated scenario saves need not be"
+		+ "committed"
 		PR 183
 
 DECISION AScenarioReadsTheDownloadThroughTheNodeFileApi
@@ -1282,7 +1280,7 @@ DECISION AUiScenarioAssertsWhatTheScreenShows
 		REF @DECISION.AUiTestDoesNotBreakOnAChangeOfTheDomStructure
 	SOURCE "T40"
 		PR 78
-	SOURCE "TEST147, owner ruling of 2026-09-27"
+	SOURCE "T147, owner ruling of 2026-09-27"
 		PR 206
 
 DECISION ALoadingStateIsObservedByHoldingTheFileRead
@@ -1331,7 +1329,7 @@ DECISION ScenarioFixturesAreGeneratedAndReplayedByAGuard
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
 	SOURCE "T41"
 		PR 81
-	SOURCE "Design settled while refining TEST122 on 2026-09-25"
+	SOURCE "Design settled while refining T122 on 2026-09-25"
 		PR 183
 
 DECISION AGuardRefusesLocatorsTheScreenDoesNotShow
@@ -1362,7 +1360,7 @@ DECISION AGuardRefusesLocatorsTheScreenDoesNotShow
 		REF @DECISION.AUiTestDoesNotBreakOnAChangeOfTheDomStructure
 	SOURCE "T42"
 		PR 83
-	SOURCE "TEST147, owner ruling of 2026-09-27"
+	SOURCE "T147, owner ruling of 2026-09-27"
 		PR 206
 
 DECISION TheSchemaGovernsEveryAreaFromTheDocsRoot
@@ -1428,10 +1426,10 @@ DECISION AnAnchorNamesAFileTrackedByGit
 		+ "alone, never its fragment, so a fragment moved with its file is the author's to verify"
 		REF @DECISION.TheEraIsNotTheArchive
 	SOURCE "Review of the target schema"
-	SOURCE "Review of FEAT93: a decision retired by the task was deleted because the guard refused"
-		+ "its archived IMPL"
+	SOURCE "Review of T93: a decision retired by the task was deleted because the guard refused its"
+		+ "archived IMPL"
 		PR 146
-	SOURCE "Owner ruling while refining DOCS50 on 2026-09-25: the anchors move off the generated"
+	SOURCE "Owner ruling while refining T50 on 2026-09-25: the anchors move off the generated"
 		+ "scenario saves"
 		PR 183
 
@@ -1508,8 +1506,8 @@ DECISION TheMergedSaveDisplayNameComesFromTheCaller
 	REJECTED "Escaping @ instead of replacing it: the parser splits the text on @ and knows no"
 		+ "escape"
 	REJECTED "Replacing @ in the display name alone: any other field holding @ would split the save"
-	SOURCE "Owner ruling during the refinement of REFACTOR162: the serializer of"
-		+ "shared-save-processing replaces every @ of an entry"
+	SOURCE "Owner ruling during the refinement of T162: the serializer of shared-save-processing"
+		+ "replaces every @ of an entry"
 		PR 236
 	REJECTED "Refusing a folder name holding @: the merge would fail on a name the save format can"
 		+ "carry once replaced"
@@ -1591,14 +1589,14 @@ DECISION AValueTableIsAJsonFileBesideTheModuleThatReadsIt
 		+ "kind boosts machines that are no energy producers"
 	REJECTED "The optimizer configuration in data-save-format: it describes world objects of the"
 		+ "game, not the format of a save"
-	APPLIES_TO_TASK @TASK.REFACTOR168
-	APPLIES_TO_TASK @TASK.CHORE169
+	APPLIES_TO_TASK @TASK.T168
+	APPLIES_TO_TASK @TASK.T169
 	RATIONALE "A JSON table imported by a module is a database read by that module; the data-"
 		+ "package is its driver, and the port keeps the shape of the table out of the domain"
-	SOURCE "Owner ruling during the refinement of REFACTOR163, 2026-09-29: a JSON value table is a"
+	SOURCE "Owner ruling during the refinement of T163, 2026-09-29: a JSON value table is a"
 		+ "database, external to the packages that read it and read behind a port"
 		PR 238
-	SOURCE "Owner ruling during the refinement of CHORE169, 2026-09-29: the schema of a table sits"
+	SOURCE "Owner ruling during the refinement of T169, 2026-09-29: the schema of a table sits"
 		+ "beside it, under the table's own name, and the guard discovers the tables of the data-"
 		+ "packages by it"
 		PR 240
@@ -1688,9 +1686,9 @@ DECISION ASaveIsNeverDiscriminatedByItsVersionAlone
 	REJECTED "Reading a save by its declared version alone: a hand-edited save contradicts its"
 		+ "version"
 	REJECTED "The parser of shared-save-processing raising the contradiction warning, as it did"
-		+ "until REFACTOR163: resolving a declared version is a business judgement, which the"
-		+ "domain of core-mapping owns alone"
-		REF @TASK.REFACTOR163
+		+ "until T163: resolving a declared version is a business judgement, which the domain of"
+		+ "core-mapping owns alone"
+		REF @TASK.T163
 	REJECTED "Ignoring the declared version: a contradiction would pass without a word"
 		REF @OPEN_QUESTION.DeprecatedGroupIdsOfTheSkeoUpdateAreHandled
 	REJECTED "Refusing a save that contradicts its version: the content is the fact, and the save"
@@ -1705,8 +1703,7 @@ DECISION ASaveIsNeverDiscriminatedByItsVersionAlone
 	SOURCE "The table, the resolution of a declared version and the contradiction warning, on"
 		+ "delivery of the task"
 		PR 124
-	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
-		+ "leaves"
+	SOURCE "Rewritten in place on delivery of T163, its anchors naming the code the task leaves"
 		PR 241
 
 DECISION ColorTokenPairsMeetWcagAaByCatalog
@@ -1773,28 +1770,28 @@ DECISION ColorTokenPairsMeetWcagAaByCatalog
 	REJECTED "the series colours held to 4.5:1 as text colours: the pair measured on the mockup,"
 		+ "which passes the colour-vision check on both surfaces, would have to darken, while no"
 		+ "text is ever written in them"
-		REF @TASK.FEAT183
+		REF @TASK.T183
 	REJECTED "the shades of the mockup, the series colour lightened toward white with white text on"
 		+ "every segment: the lighter shades fail 4.5:1 under their text and 3:1 on the light"
 		+ "track, and white on --series-production of the light theme is 3.68:1"
 	RATIONALE "The task's SPEC left the threshold and the verification method open. WCAG 2.1 AA is"
 		+ "the widely defensible floor; the catalog is CSS-only and does not verify the actually"
 		+ "-rendered DOM, a gap the axe audits of the accessibility tests close in the light"
-		+ "scheme, @TASK.TEST91 extending them to the dark one"
-		REF @TASK.TEST91
+		+ "scheme, @TASK.T91 extending them to the dark one"
+		REF @TASK.T91
 	SOURCE "the launching command's defensible-option guidance, checked against the palette before"
 		+ "ratifying"
 		PR 121
-	SOURCE "CHORE99's delivery: the catalog keyed on the selector, literals reported, every"
-		+ "stylesheet of the package scanned"
+	SOURCE "T99's delivery: the catalog keyed on the selector, literals reported, every stylesheet"
+		+ "of the package scanned"
 		PR 150
 	SOURCE "Owner ruling of 2026-09-28 on the second review round: the contrast of the download"
 		+ "link of the merge result is fixed in this pull request"
 		PR 211
-	SOURCE "Ruled while delivering FEAT183: the series colours fill the power bars, never text,"
+	SOURCE "Ruled while delivering T183: the series colours fill the power bars, never text,"
 		+ "checked at the non-text floor"
 		PR 264
-	SOURCE "Ruled while delivering FEAT184: the share segments take shades that carry their written"
+	SOURCE "Ruled while delivering T184: the share segments take shades that carry their written"
 		+ "share in --inverted"
 		PR 277
 
@@ -1918,7 +1915,7 @@ DECISION ADeprecatedGroupIdIsCarriedThroughUnchanged
 		+ "keeps both ids itself, so the tool would write what the game never writes"
 	REJECTED "Dropping a deprecated object: it destroys content a save legitimately carries"
 	REJECTED "A table of deprecated group ids by release: nothing reads it once no conversion"
-		+ "happens, and the release table of FEAT89 already carries what the code tells apart"
+		+ "happens, and the release table of T89 already carries what the code tells apart"
 	RESTS_ON @RULE.TheGameKeepsDeprecatedPhytoplanktonGroupIds
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	RATIONALE "The same ground as the format: the tool returns the save the user gave it, and"
@@ -1949,9 +1946,9 @@ DECISION EachSaveFormatIsValidatedByAWholeFileSchemaOfItsOwn
 	RESTS_ON @RULE.ALegacySaveCarriesTerrainLayersInTwelveParts
 	RATIONALE "The part count decides which section sits at each index, so a validator reading the"
 		+ "indexes of one format misreads the other"
-	SOURCE "Owner ruling, 2026-09-23, refining FEAT93: two schemas rather than one loosened schema"
+	SOURCE "Owner ruling, 2026-09-23, refining T93: two schemas rather than one loosened schema"
 		PR 146
-	SOURCE "Delivery of REFACTOR164: a located issue carries the section name instead of the format"
+	SOURCE "Delivery of T164: a located issue carries the section name instead of the format"
 		+ "release"
 		PR 234
 
@@ -2001,18 +1998,17 @@ DECISION AMergeReportsItsFormatOnlyWhenTheTwoSavesDiffer
 		+ "for no transformation: a domain type crossed the output boundary and the presenter"
 		+ "imported it from domain/, what the instructions rule error_layer_by_meaning forbids"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR165
+	APPLIES_TO_TASK @TASK.T165
 	RATIONALE "The report exists to tell a user what the merge changed in the format of a save; two"
 		+ "saves of one format lose nothing, and a report there would be noise on every ordinary"
 		+ "merge"
 		REF @DECISION.AMergedSaveTakesTheMoreRecentFormatUnlessAsked
-	SOURCE "Agent ruling while implementing FEAT94, 2026-09-24"
+	SOURCE "Agent ruling while implementing T94, 2026-09-24"
 		PR 151
-	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
-		+ "leaves"
+	SOURCE "Rewritten in place on delivery of T163, its anchors naming the code the task leaves"
 		PR 241
-	SOURCE "Rewritten in place on delivery of REFACTOR165: the merge rule reports the format, and"
-		+ "the merge warning is a domain type the response carries as is, as the owner ruled while"
+	SOURCE "Rewritten in place on delivery of T165: the merge rule reports the format, and the"
+		+ "merge warning is a domain type the response carries as is, as the owner ruled while"
 		+ "refining the task"
 		PR 246
 	SOURCE "Owner ruling on the review of the Clean Architecture boundaries of core-mapping,"
@@ -2026,9 +2022,14 @@ DECISION ATaskBranchRunsTheAcceptanceListOfTheWorktreeInstructions
 	SPEC "bun run audit:quality and bun run test:ui are not run locally: the fallow and scenarios"
 		+ "jobs of the pull request are read green before it is reported ready"
 		IMPL "agents/worktree.md::ne se lancent pas en local"
-	SPEC "A wave launch prompt quotes the acceptance list of agents/worktree.md rather than a list"
-		+ "of its own"
-		IMPL "agents/worktree.md::C'est cette liste que cite le prompt de lancement d'une vague"
+	SPEC "the RECIPE acceptance brigade runs and the prompt of a task agent hold the acceptance"
+		+ "list of agents/worktree.md, never a list of their own; the RECIPE heavy holds the"
+		+ "commands that list leaves to the CI"
+		IMPL "agents/worktree.md::C'est cette liste que portent"
+		IMPL "docs/awawa-project-methodology/recipes.awawa::RECIPE acceptance"
+		IMPL "docs/awawa-project-methodology/recipes.awawa::RECIPE heavy"
+		REF @RECIPE.acceptance
+		REF @RECIPE.heavy
 	REJECTED "An acceptance list held by the wave launch prompt: it omitted the fallow audit and"
 		+ "drifted unreported"
 	REJECTED "bun run audit:quality in the local acceptance list: the fallow audit it chains risks"
@@ -2041,8 +2042,8 @@ DECISION ATaskBranchRunsTheAcceptanceListOfTheWorktreeInstructions
 		REF @USAGE_REPORT.PR101_102_103
 	SOURCE "Ruled in the pull request that delivers the task"
 		PR 128
-	SOURCE "Owner ruling of 2026-09-30 while TEST91 was delivered: the UI tests and fallow are left"
-		+ "to the CI, the general rule going to the instructions corpus"
+	SOURCE "Owner ruling of 2026-09-30 while T91 was delivered: the UI tests and fallow are left to"
+		+ "the CI, the general rule going to the instructions corpus"
 		PR 237
 
 DECISION ACallerReachesASaveSectionThroughASharedFunction
@@ -2073,7 +2074,7 @@ DECISION ADraftTaskReportsNoFindingUntilRatified
 	REJECTED "A spec spawning awawa lint on a probe corpus: no CI job installs awawa"
 	RATIONALE "A draft is exploration; what it lacks or cites wrongly is reported at ratification,"
 		+ "whose lint runs with the task todo"
-	SOURCE "Refinement of CHORE63 with the user on 2026-09-23"
+	SOURCE "Refinement of T63 with the user on 2026-09-23"
 		PR 129
 
 DECISION AReleaseIsVerifiedOnATagHoldingAVersionNumber
@@ -2087,16 +2088,16 @@ DECISION AReleaseIsVerifiedOnATagHoldingAVersionNumber
 	SPEC "a version tag naming a commit that no push to master ran on fails"
 		IMPL ".github/workflows/release.yml::a version tag names a commit of master"
 	REJECTED "every tag: the before-awawa rollback tag would run a release check"
-	APPLIES_TO_TASK @TASK.CHORE201
+	APPLIES_TO_TASK @TASK.T201
 	REJECTED "running every check again on each version tag: the tags of one release name one"
 		+ "commit, so the checks ran once per tag, after the runs of master had already passed them"
 	REJECTED "one run elected among the tags of a commit to run the checks again: it still repeats"
 		+ "master, and less strictly, fallow scoped to an empty diff against the tagged master and"
 		+ "no coverage threshold"
-	RATIONALE "The tag form of a version is CHORE83's to pick; both patterns cover the forms its"
+	RATIONALE "The tag form of a version is T83's to pick; both patterns cover the forms its"
 		+ "candidates write, cli-merge-v1.2.0 and cli-merge@1.2.0. A version is tagged on a commit"
 		+ "of master, which the push workflows have already checked over the whole project"
-	SOURCE "Delivery of CHORE100"
+	SOURCE "Delivery of T100"
 		PR 133
 	SOURCE "Amended with the user on 2026-12-21 after the release of 0.1.5 ran the same checks"
 		+ "three times on one commit"
@@ -2140,7 +2141,7 @@ DECISION ConsumerVersionsAreComputedByARepositoryScript
 	REJECTED "Starting the consumers at 1.0.0: much of the product is not settled yet"
 	RATIONALE "A version exists so that a bug report names what ran; what runs is a consumer and"
 		+ "every workspace package it bundles, and only the paths a commit changes say which"
-	SOURCE "Ruled with the user on 2026-09-23 after the comparison CHORE83 asks for"
+	SOURCE "Ruled with the user on 2026-09-23 after the comparison T83 asks for"
 		PR 135
 
 DECISION ProductionIsPublishedByHandFromAReleaseTag
@@ -2168,7 +2169,7 @@ DECISION ProductionIsPublishedByHandFromAReleaseTag
 		+ "production; a tag is pushed once its squash commit is on master, so only a build hook"
 		+ "the tag triggers builds that commit, and Netlify never cancels a hook build whatever its"
 		+ "ignore command exits"
-	SOURCE "Ruled with the user on 2026-09-23 during CHORE83"
+	SOURCE "Ruled with the user on 2026-09-23 during T83"
 		PR 135
 	SOURCE "Amended with the user on 2026-09-27: master is built only from a release tag"
 		PR 208
@@ -2214,7 +2215,7 @@ DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 		+ "meta): an environment difference belongs to configuration, never to the code that serves"
 		+ "production"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	SOURCE "Measured while implementing FIX101 on 2026-09-23"
+	SOURCE "Measured while implementing T101 on 2026-09-23"
 		PR 134
 	SOURCE "Measured on the development server on 2026-09-27: Vite injects every style as an inline"
 		+ "element, and the SolidStart toolbar logo carries style attributes; owner ruling on the"
@@ -2271,11 +2272,11 @@ DECISION TheSectionValidatorsAreGeneratedAndVersioned
 		+ "path compiling at run time"
 	REJECTED "An unversioned generation: bun test and the CLI would depend on a step having run"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR170
+	APPLIES_TO_TASK @TASK.T170
 	RATIONALE "Ajv compiles a schema with new Function, which the content security policy of the"
 		+ "web UI refuses without 'unsafe-eval'"
-	SOURCE "Refinement of FIX104 with the user on 2026-09-24"
-	SOURCE "Owner ruling during the launch of REFACTOR170, 2026-09-30"
+	SOURCE "Refinement of T104 with the user on 2026-09-24"
+	SOURCE "Owner ruling during the launch of T170, 2026-09-30"
 		PR 245
 
 DECISION TheScheduledDependencyAuditRunsMonthly
@@ -2325,36 +2326,50 @@ DECISION EveryActionIsPinnedOnACommitSha
 		+ "actions/checkout@<commit>, and the version comment when it sits on the same line"
 		REF @URL.DependabotSupportedEcosystemsGithubActions
 
-DECISION AWaveIsPlannedOnMasterAndDeletedOnceDelivered
-	SPEC "a wave is prepared on master: its WAVE entity, carrying its MILESTONE and its BRANCH, and"
-		+ "its TASK entities reach master through a plan pull request"
-		IMPL "docs/awawa-project-methodology/waves.awawa::WAVE 14"
-		IMPL "AGENTS.md::Une wave se prépare sur `master`"
-	SPEC "the integration branch of a wave is created from master and serves the implementation:"
-		+ "the task branches of the wave base on it, and the corpus changes of its tasks reach"
-		+ "master when it merges"
-		IMPL "AGENTS.md::s'implémente sur sa branche d'intégration"
-	SPEC "AGENTS.md and the files of agents/ name no integration branch: the base of a task is the"
-		+ "BRANCH of its wave, master for a task with no wave"
-		IMPL "AGENTS.md::La base d'une tâche est le `BRANCH` de sa wave"
-		IMPL "agents/worktree.md::c'est le `BRANCH` de sa wave"
-	SPEC "a delivered wave is deleted from the corpus with the tasks it comprises, never archived"
-		IMPL "AGENTS.md::Une wave se prépare sur `master`"
-	REJECTED "a delivered wave staying on master once its tasks are purged: the GitHub milestone"
-		+ "keeps the trace of a delivered wave"
-	REJECTED "declaring a wave and its tasks on its integration branch only: the plan reaches"
-		+ "master only once implemented, and no task agent reads it from master before"
+DECISION AMilestoneIsPlannedOnMasterAndReachedOnceMerged
+	SPEC "a milestone is planned on master: its MILESTONE entity, bearing the title of its GitHub"
+		+ "milestone, and its TASK entities reach master through a plan pull request"
+		IMPL "docs/_schema.awawa::the title of its GitHub milestone"
+		IMPL "AGENTS.md::Un milestone se planifie sur `master`"
+	SPEC "a milestone starts none of its tasks before its STATUS is active on master"
+		IMPL "docs/_schema.awawa::planned: none of its tasks starts"
+		IMPL "agents/brigade.md::reste `planned`"
+	SPEC "a milestone is delivered on the branch brigade names after its TITLE and cuts from"
+		+ "master: the task branches of the milestone base on it, and the corpus changes of its"
+		+ "tasks reach master when it merges; no session creates that branch"
+		IMPL "AGENTS.md::se livre sur la branche que brigade nomme d'après son `TITLE`"
+		IMPL "agents/brigade.md::Une session ne crée jamais la branche d'un milestone"
+	SPEC "AGENTS.md and the files of agents/ name the branch of no milestone: the base of a task is"
+		+ "the branch of its MILESTONE, master for a task that names none"
+		IMPL "AGENTS.md::La base d'une tâche est la branche de son `MILESTONE`"
+		IMPL "agents/worktree.md::c'est la branche de son `MILESTONE`"
+	SPEC "a milestone is reached when the owner merges the pull request of its branch, which"
+		+ "carries its STATUS reached"
+		IMPL "AGENTS.md::Il est atteint quand le propriétaire fusionne"
+	SPEC "a reached milestone is deleted by the cleanup pass with the tasks it comprises, never"
+		+ "archived"
+		IMPL "AGENTS.md::la passe de nettoyage le supprime"
+	REJECTED "a WAVE entity beside the MILESTONE, carrying the integration branch and the title of"
+		+ "the GitHub milestone: two types for one thing, and a ratification on master brigade"
+		+ "would take for a task to deliver at once"
+	REJECTED "a reached milestone staying on master once its tasks are purged: the GitHub milestone"
+		+ "keeps the trace of what was delivered"
+	REJECTED "declaring a milestone and its tasks on its branch only: the plan reaches master only"
+		+ "once implemented, and no task agent reads it from master before"
 	REJECTED "naming the base in an AGENTS.md table: the prose drifted, still naming"
 		+ "integration/save-format-preserved while release-and-hardening was open"
-	APPLIES_TO_TASK @TASK.DOCS156
-	RATIONALE "A wave planned on master is reviewed as a plan before any implementation starts, and"
-		+ "every agent launched on one of its tasks finds the task and its base in the corpus it"
-		+ "reads. The integration branch then carries only the implementation"
+	APPLIES_TO_TASK @TASK.T198
+	RATIONALE "A milestone planned on master is reviewed as a plan before any implementation"
+		+ "starts, and every agent launched on one of its tasks finds the task and its base in the"
+		+ "corpus it reads. Its branch then carries only the implementation"
 	SOURCE "Owner request and refinement of the task, session of 2026-09-24"
 		PR 170
-	SOURCE "Owner ruling, session of 2026-09-28: a wave is prepared on master and implemented on"
-		+ "its integration branch; the delivered waves are deleted, not archived"
+	SOURCE "Owner ruling, session of 2026-09-28: the plan is prepared on master and implemented on"
+		+ "its integration branch; what is delivered is deleted, not archived"
 		PR 222
+	SOURCE "Owner rulings, 2026-12-21, refining T198: MILESTONE replaces WAVE, and the corpus"
+		+ "adapts to brigade"
+		REF @TASK.T198
 
 DECISION AChangelogEntryListsOnlyUserFacingCommits
 	SPEC "A changelog entry lists the commits whose subject is feat or fix, scoped or not, and"
@@ -2415,10 +2430,10 @@ DECISION AChangelogEntryListsOnlyUserFacingCommits
 		+ "announces a change they must know of whatever its type, and the subject of a commit made"
 		+ "for another tool tells them nothing either"
 		REF @LIMITATION.AVersionTagCreatesNoGitHubRelease
-	SOURCE "Owner request after reading the 0.1.0 changelog entries, ruled while delivering FEAT120"
+	SOURCE "Owner request after reading the 0.1.0 changelog entries, ruled while delivering T120"
 		PR 165
 		PR 171
-	SOURCE "Owner review of the 0.1.1 release, ruled while refining CHORE130"
+	SOURCE "Owner review of the 0.1.1 release, ruled while refining T130"
 		PR 199
 
 DECISION TheFuseBoostIsCountedInTheOptimizerNotInTheMachineBreakdown
@@ -2443,7 +2458,7 @@ DECISION TheFuseBoostIsCountedInTheOptimizerNotInTheMachineBreakdown
 	RATIONALE "The shares are indicative: they tell whether adding a machine yields more than"
 		+ "adding an optimizer. The production formula they divide is confirmed by in-game"
 		+ "measurements and stays"
-	SOURCE "Owner ruling while refining FIX113 on 2026-09-25"
+	SOURCE "Owner ruling while refining T113 on 2026-09-25"
 
 DECISION UnitTestCoverageIsGatedAtTheMeasuredFloorOfEachModule
 	REJECTED "coverage = true in bunfig.toml: a filtered bun test run would fail on the modules it"
@@ -2477,10 +2492,10 @@ DECISION UnitTestCoverageIsGatedAtTheMeasuredFloorOfEachModule
 		+ "one module and never sees a module no test imports; fallow's coverage-gaps rule covers"
 		+ "that one"
 		REF @DECISION.ACoverageGapExemptionIsATestRootDeclaredInOneFile
-	SOURCE "Delivery of CHORE105, measured with Bun 1.4.2 on 2026-09-25"
+	SOURCE "Delivery of T105, measured with Bun 1.4.2 on 2026-09-25"
 		PR 173
 	SOURCE "Function threshold dropped by owner ruling on the review of the pull request delivering"
-		+ "TEST123, 2026-09-26"
+		+ "T123, 2026-09-26"
 		PR 197
 
 DECISION ACoverageGapExemptionIsATestRootDeclaredInOneFile
@@ -2527,9 +2542,9 @@ DECISION ACoverageGapExemptionIsATestRootDeclaredInOneFile
 		+ "the limitation"
 		REF @DECISION.EveryPublishedCommandHasARealProcessTest
 		REF @LIMITATION.ARuntimeReachedModuleEscapesTheStaticCoverageGate
-	SOURCE "Delivery of CHORE105 and its review, fallow 3.27.0 and 3.28.0 tried on 2026-09-25"
+	SOURCE "Delivery of T105 and its review, fallow 3.27.0 and 3.28.0 tried on 2026-09-25"
 		PR 173
-	SOURCE "Extended to ui-save-manager by the delivery of CHORE112, measured on 2026-09-25"
+	SOURCE "Extended to ui-save-manager by the delivery of T112, measured on 2026-09-25"
 		PR 181
 	SOURCE "The Release runs of the 0.1.3 tags, failed on a coverage gap the fallow job of #256 and"
 		+ "#257 had passed with a warning"
@@ -2632,7 +2647,7 @@ DECISION AgentInstructionsAreWrittenInFrench
 		+ "agent instructions read by one owner who works in French"
 	RATIONALE "The general rule puts committed documentation in English; these files are the one"
 		+ "exception, and without a decision only their own prose held it"
-	SOURCE "Owner ruling while refining DOCS50 on 2026-09-25"
+	SOURCE "Owner ruling while refining T50 on 2026-09-25"
 		PR 179
 
 DECISION TheRootCliScriptsRunTheirEntryPointDirectly
@@ -2684,11 +2699,11 @@ DECISION TheRootCliScriptsRunTheirEntryPointDirectly
 	RATIONALE "bun run echoes the command of the script it runs, as it does for the node: scripts;"
 		+ "that one line is the package manager's under both runtimes, every other line is the"
 		+ "command's own"
-	SOURCE "Agent ruling while implementing FEAT114, 2026-09-25, amended by the owner's review of"
-		+ "the pull request for the tick and the empty line opening each block"
+	SOURCE "Agent ruling while implementing T114, 2026-09-25, amended by the owner's review of the"
+		+ "pull request for the tick and the empty line opening each block"
 		PR 182
-	SOURCE "Agent ruling while implementing CHORE54, 2026-09-26: a guard proves the package scripts"
-		+ "run neither bun with --cwd nor the entry point of a cli- package"
+	SOURCE "Agent ruling while implementing T54, 2026-09-26: a guard proves the package scripts run"
+		+ "neither bun with --cwd nor the entry point of a cli- package"
 		PR 196
 
 DECISION AScriptTestInjectsItsInputAndOutputAndCoverageIgnoresTheRealAdapter
@@ -2724,8 +2739,8 @@ DECISION AScriptTestInjectsItsInputAndOutputAndCoverageIgnoresTheRealAdapter
 		+ "scriptIo.ts is not defined"
 		REF @DECISION.UnitTestCoverageIsGatedAtTheMeasuredFloorOfEachModule
 		REF @DECISION.ScenarioFixturesAreGeneratedAndReplayedByAGuard
-	SOURCE "Owner ruling while refining TEST123 on 2026-09-26"
-	SOURCE "Delivery of TEST123, the entry handed to the adapter"
+	SOURCE "Owner ruling while refining T123 on 2026-09-26"
+	SOURCE "Delivery of T123, the entry handed to the adapter"
 		PR 197
 
 DECISION AZeroInTheGameDataExportIsNotAPrice
@@ -2748,7 +2763,7 @@ DECISION AZeroInTheGameDataExportIsNotAPrice
 		+ "therefore only a non-zero value"
 		REF @URL.CompanionAppGameDataV2103
 		REF @DECISION.AnUnprintedEnergyValueIsNeitherInferredNorZero
-	SOURCE "Ruling taken while delivering FEAT124 on 2026-09-25, from the owner ruling that only a"
+	SOURCE "Ruling taken while delivering T124 on 2026-09-25, from the owner ruling that only a"
 		+ "price found is stored"
 		PR 178
 
@@ -2770,7 +2785,7 @@ DECISION TheSubmergedMachinesLimitationIsCarriedByTheEnergyViewModel
 		REF @LIMITATION.SubmergedMachinesAreCountedAsDrawingPower
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	SOURCE "Owner review of the FEAT128 pull request"
+	SOURCE "Owner review of the T128 pull request"
 		PR 187
 	SOURCE "Owner review of 2026-09-26, comment r4111099239: the disclaimer becomes a limitation"
 		+ "notification"
@@ -2807,7 +2822,7 @@ DECISION ANotificationIsRenderedByTheNotificationComponent
 		REF @DECISION.UserTextLivesInCoreMappingPresentation
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	SOURCE "Owner review of the FEAT128 pull request"
+	SOURCE "Owner review of the T128 pull request"
 		PR 187
 	SOURCE "Owner review of 2026-09-26, comment r4111099239: the disclaimer and the notes become"
 		+ "notifications of a generic component, severity limitation (purple) or warning set by the"
@@ -2816,9 +2831,9 @@ DECISION ANotificationIsRenderedByTheNotificationComponent
 	SOURCE "Owner review of 2026-09-28: a setting of the save the figures apply is an information,"
 		+ "neither a limit of the tool nor a gap with the game"
 		PR 215
-	SOURCE "Owner ruling of 2026-09-27 on FEAT133: the merge precedence notice is a static message"
-		+ "on the UI side, rendered with the information severity of PR 215 rather than a severity"
-		+ "of its own"
+	SOURCE "Owner ruling of 2026-09-27 on T133: the merge precedence notice is a static message on"
+		+ "the UI side, rendered with the information severity of PR 215 rather than a severity of"
+		+ "its own"
 		PR 216
 
 DECISION TheEnergyOfASaveTakesTheValuesOfItsRelease
@@ -2898,8 +2913,7 @@ DECISION TheEnergyOfASaveTakesTheValuesOfItsRelease
 		+ "gameReleaseNote dans un disclaimer sous celui des submerged machines, et uniquement"
 		+ "lorsque la release est legacy, pour la current, pas de disclaimer\""
 		PR 189
-	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
-		+ "leaves"
+	SOURCE "Rewritten in place on delivery of T163, its anchors naming the code the task leaves"
 		PR 241
 	SOURCE "Game asset resources.assets of release 2.210, Steam build 27444506, read on 2026-12-21:"
 		+ "the serialized unitGenerationEnergy of its GroupDataConstructible objects equals every"
@@ -2968,12 +2982,12 @@ DECISION AnArgumentOfAnExportedFunctionMakesALineReachable
 	SPEC "A line only a broken test setup reaches is deleted, the library raising the failure"
 		+ "itself"
 		IMPL "scripts/release/testing/createReleaseRepository.ts::execFileSync('git', gitArguments"
-	RATIONALE "TEST123 deletes a line no input can reach; the input of a module is the arguments of"
+	RATIONALE "T123 deletes a line no input can reach; the input of a module is the arguments of"
 		+ "what it exports, not only the save a user opens, and the frontier is whether something"
 		+ "in the repository can produce the argument: the merge presenter emits the unusable"
 		+ "outcome, the section index 10 is a constant of the format, but git ls-remote never lists"
 		+ "a tag twice"
-	SOURCE "Delivery of TEST123"
+	SOURCE "Delivery of T123"
 		PR 197
 	SOURCE "Ratified with its frontier by the owner on the review of that pull request, 2026-09-26"
 		PR 197
@@ -3012,12 +3026,12 @@ DECISION AViewModelServesOneView
 		+ "to no view, and a change for one page reaches the other unnoticed"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT139
-	APPLIES_TO_TASK @TASK.FEAT141
-	APPLIES_TO_TASK @TASK.FEAT142
-	APPLIES_TO_TASK @TASK.FEAT143
-	APPLIES_TO_TASK @TASK.FEAT144
-	APPLIES_TO_TASK @TASK.FEAT145
+	APPLIES_TO_TASK @TASK.T139
+	APPLIES_TO_TASK @TASK.T141
+	APPLIES_TO_TASK @TASK.T142
+	APPLIES_TO_TASK @TASK.T143
+	APPLIES_TO_TASK @TASK.T144
+	APPLIES_TO_TASK @TASK.T145
 	RATIONALE "Today core-mapping exposes one controller and one view model per section of the"
 		+ "save, every value a formatted string in a generic table, and the page renders the five"
 		+ "results one under the other. The redesign shows the save by pages and zones whose"
@@ -3058,7 +3072,7 @@ DECISION TheModulesTheClisImportKeepTheirContract
 	SPEC "the number formatters and the section presenters, presenter ports and view models serve"
 		+ "the save manager only and may change; a task of the redesign that touches core-mapping"
 		+ "leaves the specs of cli-merge and cli-validate unchanged and green"
-		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK FEAT145"
+		IMPL "docs/awawa-project-methodology/tasks.awawa::TASK T145"
 	REJECTED "reshaping the merge result view model for the merge page: cli-merge renders the same"
 		+ "view model, and the page shows it as the merge section does today"
 	REJECTED "freezing every formatter and message of the presentation: the number formatters reach"
@@ -3075,9 +3089,9 @@ DECISION TheModulesTheClisImportKeepTheirContract
 	SOURCE "Owner ruling of 2026-09-27 on the redesign plan: the parts of core-mapping the CLIs use"
 		+ "must not move"
 		REF @URL.SaveManagerRedesignMockup
-	SOURCE "Owner rulings on the review of the pull request delivering REFACTOR166: the wired"
-		+ "controllers are imported from the composition root, by the entry file of each CLI, which"
-		+ "hands its controller to the initialiser"
+	SOURCE "Owner rulings on the review of the pull request delivering T166: the wired controllers"
+		+ "are imported from the composition root, by the entry file of each CLI, which hands its"
+		+ "controller to the initialiser"
 		PR 244
 
 DECISION TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
@@ -3131,9 +3145,9 @@ DECISION AUiTestDoesNotBreakOnAChangeOfTheDomStructure
 		+ "nor a behaviour"
 	REJECTED "Renaming now the positional test ids the generic field groups build from a column and"
 		+ "a value rank: the view models of the pages are replaced and the data they show changes"
-		+ "page by page, in wave 15, each page task rewriting those scenarios and naming those ids"
-		+ "there"
-		REF @WAVE.15
+		+ "page by page, in milestone M15, each page task rewriting those scenarios and naming"
+		+ "those ids there"
+		REF @MILESTONE.M15
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
 	RATIONALE "A scenario tests a user flow; the markup that draws it changes with every layout"
 		+ "review. A data-testid attribute changes nothing the user sees or uses, so it ties the"
@@ -3141,8 +3155,8 @@ DECISION AUiTestDoesNotBreakOnAChangeOfTheDomStructure
 		REF @PROCESS.ATestTaskChangesTheUiOnlyForItsOwnSake
 	SOURCE "Owner review comment on packages/ui-save-manager/e2e/warnings.e2e.ts line 21"
 		PR 205
-	SOURCE "Owner ruling of 2026-09-27 ratifying TEST147: a UI test must not break on a change of"
-		+ "the DOM structure, which justifies data-testid"
+	SOURCE "Owner ruling of 2026-09-27 ratifying T147: a UI test must not break on a change of the"
+		+ "DOM structure, which justifies data-testid"
 		PR 206
 	SOURCE "Owner review comment on packages/ui-save-manager/src/routes/index.tsx line 104: test"
 		+ "ids must be unique"
@@ -3206,8 +3220,8 @@ DECISION AUiTestIsEitherAScenarioOrAnAccessibilityTest
 	SOURCE "Owner ruling of 2026-09-27: the UI tests that check accessibility form a category of"
 		+ "their own, the UI tests focus on the scenarios"
 		PR 206
-	SOURCE "Owner ruling at the refinement of TEST148, 2026-09-28: hand-written Playwright"
-		+ "assertions plus an axe audit, one accessibility.e2e.ts split by page later"
+	SOURCE "Owner ruling at the refinement of T148, 2026-09-28: hand-written Playwright assertions"
+		+ "plus an axe audit, one accessibility.e2e.ts split by page later"
 		PR 213
 
 DECISION EachPageOfTheSaveManagerIsARoute
@@ -3237,8 +3251,8 @@ DECISION EachPageOfTheSaveManagerIsARoute
 		+ "each page an address, and the file routes are already exempt as a whole from the static"
 		+ "coverage gate"
 		REF @DECISION.ACoverageGapExemptionIsATestRootDeclaredInOneFile
-	SOURCE "Owner ruling of 2026-09-27, when FEAT134 started: one route per page, the loaded save"
-		+ "in a store above the routes"
+	SOURCE "Owner ruling of 2026-09-27, when T134 started: one route per page, the loaded save in a"
+		+ "store above the routes"
 		PR 202
 
 DECISION TheSaveIdentityShowsTheResolvedGameRelease
@@ -3257,8 +3271,7 @@ DECISION TheSaveIdentityShowsTheResolvedGameRelease
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	SOURCE "Owner ruling of 2026-09-27 at the launch of wave 10"
 		PR 205
-	SOURCE "Rewritten in place on delivery of REFACTOR163, its anchors naming the code the task"
-		+ "leaves"
+	SOURCE "Rewritten in place on delivery of T163, its anchors naming the code the task leaves"
 		PR 241
 
 DECISION APlayerOnAnEmptyPlanetShowsNoPlanet
@@ -3304,7 +3317,7 @@ DECISION TheSeverityPillLabelIsAMessageOfTheUi
 		REF @DECISION.UserTextLivesInCoreMappingPresentation
 	REJECTED "A ternary on the severity: a third severity would read as Warning in silence"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	SOURCE "FEAT138 delivery"
+	SOURCE "T138 delivery"
 		PR 210
 
 DECISION OneLoadSavePageLoadsTheFirstAndEveryNextSave
@@ -3352,8 +3365,8 @@ DECISION OneLoadSavePageLoadsTheFirstAndEveryNextSave
 		+ "address redirects to it, the Overview page moves to /overview; the staging of the picked"
 		+ "file answers three bot review threads"
 		PR 211
-	SOURCE "Owner ruling of 2026-09-28 when FEAT150 was refined: the root address opens a home page"
-		+ "of its own, and the scenarios that load a save open /load-save by its own address"
+	SOURCE "Owner ruling of 2026-09-28 when T150 was refined: the root address opens a home page of"
+		+ "its own, and the scenarios that load a save open /load-save by its own address"
 		PR 217
 
 DECISION TheMergedSavesLiveInAStoreAboveTheRouter
@@ -3378,8 +3391,8 @@ DECISION TheMergedSavesLiveInAStoreAboveTheRouter
 	RATIONALE "The route component is disposed when the reader opens another page, taking any"
 		+ "signal it holds; a store above the router outlives every page, as the loaded save does"
 		REF @DECISION.EachPageOfTheSaveManagerIsARoute
-	SOURCE "Ruling taken when FEAT149 was implemented, within the owner's ask of a dedicated"
-		+ "provider above the routes"
+	SOURCE "Ruling taken when T149 was implemented, within the owner's ask of a dedicated provider"
+		+ "above the routes"
 		PR 215
 
 DECISION TheConfigurationPageListsEightUnlockFlagsAndStatesEachToneInText
@@ -3415,7 +3428,7 @@ DECISION TheConfigurationPageListsEightUnlockFlagsAndStatesEachToneInText
 		+ "progression as it was"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	SOURCE "Rulings of the FEAT136 agent of 2026-09-28, checking the unlock flags against the save"
+	SOURCE "Rulings of the T136 agent of 2026-09-28, checking the unlock flags against the save"
 		+ "format as the task asks"
 		PR 218
 		REF @URL.SaveManagerRedesignMockup
@@ -3445,8 +3458,8 @@ DECISION ATaskCarriesAPriorityOnTheReviewScale
 		PR 221
 
 DECISION AGuardAllowListOnlyShrinks
-	APPLIES_TO_TASK @TASK.CHORE157
-	APPLIES_TO_TASK @TASK.CHORE158
+	APPLIES_TO_TASK @TASK.T157
+	APPLIES_TO_TASK @TASK.T158
 	SPEC "A guard exempts a file only by listing it in a JSON allow-list of scripts/allow-lists/,"
 		+ "read through scripts/guards/common/shrinkingAllowList.ts"
 		IMPL "scripts/guards/common/shrinkingAllowList.ts::readAllowList"
@@ -3458,7 +3471,7 @@ DECISION AGuardAllowListOnlyShrinks
 		IMPL "scripts/guards/common/shrinkingAllowList.ts"
 	REJECTED "The allow-list as a constant of the guard module: each new guard would rewrite the"
 		+ "mechanism"
-		REF @TASK.CHORE158
+		REF @TASK.T158
 	REJECTED "A baseline count of violations instead of named files: a fixed file and a new"
 		+ "offender cancel out unseen"
 	RATIONALE "An allow-list measures what a task has left to fix; it stays a measure only if"
@@ -3468,7 +3481,7 @@ DECISION AGuardAllowListOnlyShrinks
 
 DECISION AProjectionForOnePresenterIsAResponseBuiltByItsUseCase
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR159
+	APPLIES_TO_TASK @TASK.T159
 	SPEC "PlayerMenuEntry, PlayerCard, SaveIdentity, TerraformationLevelSummary and EnergyLevels"
 		+ "are interfaces of application/responses, each built as a literal by its use case; no"
 		+ "factory re-checks their fields"
@@ -3515,7 +3528,7 @@ DECISION AProjectionForOnePresenterIsAResponseBuiltByItsUseCase
 
 DECISION ASaveWithUnreadableLinesIsNotLoaded
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR159
+	APPLIES_TO_TASK @TASK.T159
 	SPEC "ValidateSaveFile, which the validation and the loading of a save both run, calls"
 		+ "presentSaveFileWithUnreadableLines when the parser reports at least one unreadable line,"
 		+ "and never presents that save as valid; the valid outcome carries warnings only"
@@ -3567,12 +3580,12 @@ DECISION EachBrokenSchemaConstraintIsAValidationIssueOfItsOwn
 	REJECTED "The path alone under a generic sentence: the reader loses which constraint the field"
 		+ "breaks"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR164
+	APPLIES_TO_TASK @TASK.T164
 	RATIONALE "The domain says what is invalid, the infrastructure how it is detected; the text of"
 		+ "the schema validator is the second. The section validators report seven constraints, so"
 		+ "seven issues cover them, and an eighth fails loudly instead of reaching the user as text"
-	SOURCE "Owner ruling in the review, reversing the one of the refinement of REFACTOR164: the"
-		+ "text of the schema validator is not carried in a validation issue"
+	SOURCE "Owner ruling in the review, reversing the one of the refinement of T164: the text of"
+		+ "the schema validator is not carried in a validation issue"
 		PR 234
 	SOURCE "Pull request 60 of the instructions, stating in error_layer_by_meaning that the domain"
 		+ "says what is invalid and the infrastructure how it is detected"
@@ -3582,7 +3595,7 @@ DECISION EachBrokenSchemaConstraintIsAValidationIssueOfItsOwn
 DECISION ASectionUseCaseReportsTheLinesItCannotRead
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.REFACTOR161
+	APPLIES_TO_TASK @TASK.T161
 	SPEC "a use case reading the sections of a save calls displaySaveWithUnreadableLines when the"
 		+ "reader reports at least one unreadable line, and no other presenter method, whether or"
 		+ "not validation refused the save first"
@@ -3621,7 +3634,7 @@ DECISION AMergeReadsEachInputThroughTheSectionReaderForItsHost
 	STATUS archived
 	ARCHIVED_ON 2026-10-02
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR160
+	APPLIES_TO_TASK @TASK.T160
 	SPEC "MergeSaveFiles reads each validated input through the section reader port to check its"
 		+ "host, then parses it for the merge; the reader is never fed the sections the parser"
 		+ "returned"
@@ -3636,12 +3649,12 @@ DECISION AMergeReadsEachInputThroughTheSectionReaderForItsHost
 		REF @RULE.PlayersAreDeduplicatedByName
 	RATIONALE "The read is deterministic and its cost stays below that of the validation run on the"
 		+ "same input"
-	SOURCE "Ruled while implementing REFACTOR160"
+	SOURCE "Ruled while implementing T160"
 		PR 233
 
 DECISION TheHostIsCheckedOnlyOnceValidationAcceptsTheSave
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR160
+	APPLIES_TO_TASK @TASK.T160
 	SPEC "ValidateSaveFile and MergeSaveFiles check the unique host only once the validator"
 		+ "accepted the save and the parser read every line, from the player entries that one parse"
 		+ "returned; a save refused by validation reports its validation errors alone, a host"
@@ -3663,9 +3676,9 @@ DECISION TheHostIsCheckedOnlyOnceValidationAcceptsTheSave
 	REJECTED "Checking the host on the merged save only: the merge rule leaves a single host, so an"
 		+ "input at fault would never be reported"
 		REF @RULE.PlayersAreDeduplicatedByName
-	RATIONALE "Before REFACTOR160 the validator appended the host violation to the schema errors of"
-		+ "the same save; the violation now shows once the schema errors are fixed"
-	SOURCE "Ruled while implementing REFACTOR160"
+	RATIONALE "Before T160 the validator appended the host violation to the schema errors of the"
+		+ "same save; the violation now shows once the schema errors are fixed"
+	SOURCE "Ruled while implementing T160"
 		PR 233
 	SOURCE "Owner request of 2026-10-02 to apply, outside any task, the review of a plan splitting"
 		+ "core-mapping into one core per business: validation and merge read the parser, never the"
@@ -3693,7 +3706,7 @@ DECISION ASaveEntryKeepsTheFieldOrderItWasReadIn
 		+ "fields: a canonical order arranged by a domain rule, which reordered every merged level"
 		+ "and player, two saves of one format included"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR162
+	APPLIES_TO_TASK @TASK.T162
 	SOURCE "Ruled while implementing the decoding of the save format"
 		PR 236
 
@@ -3715,7 +3728,7 @@ DECISION ACoordinateTextCrossesTheDomainUndecoded
 		+ "compares these texts for equality, never reading a coordinate in them; the display,"
 		+ "which needs the coordinates, has its mapper decode them"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR162
+	APPLIES_TO_TASK @TASK.T162
 	SOURCE "Ruled while implementing the decoding of the save format"
 		PR 236
 
@@ -3731,14 +3744,14 @@ DECISION ADomainSpecBuildsSaveEntriesWithTheBusinessBuilders
 	REJECTED "Entry builders in shared-save-processing/testing: a shared package would know the"
 		+ "domain types of core-mapping"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR162
+	APPLIES_TO_TASK @TASK.T162
 	SOURCE "Ruled while implementing the decoding of the save format"
 		PR 236
 
 DECISION EachValidationIssueIsANamedInterfaceInItsOwnFile
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR164
-	APPLIES_TO_TASK @TASK.REFACTOR170
+	APPLIES_TO_TASK @TASK.T164
+	APPLIES_TO_TASK @TASK.T170
 	SPEC "Each validation issue of core-mapping is a named interface declared in a file of its own,"
 		+ "in a folder grouping them; ValidationIssue is the union of those interfaces and declares"
 		+ "no member inline"
@@ -3776,9 +3789,9 @@ DECISION EachValidationIssueIsANamedInterfaceInItsOwnFile
 		+ "in a save is none of the four"
 	REJECTED "The issues carried into domain/ as they stood: they held the text of the schema"
 		+ "validator, a detail of how the violation was detected"
-	REJECTED "The move into domain/ in the pull request of REFACTOR164: the presenter ports receive"
-		+ "the issues and import nothing from domain/ until REFACTOR170 gives them responses"
-		REF @TASK.REFACTOR170
+	REJECTED "The move into domain/ in the pull request of T164: the presenter ports receive the"
+		+ "issues and import nothing from domain/ until T170 gives them responses"
+		REF @TASK.T170
 	DEROGATES "@RULE.error_layer_by_meaning"
 	RATIONALE "Each code carries data of its own, so each issue is a type of its own, named and"
 		+ "found by that name. The domain says what is invalid, the infrastructure how it is"
@@ -3788,8 +3801,8 @@ DECISION EachValidationIssueIsANamedInterfaceInItsOwnFile
 		+ "the other save rather than drop them"
 	SOURCE "Owner rulings in the review: one named interface per issue, each in its own file, in a"
 		+ "subfolder grouping them; the domain says what is invalid and the infrastructure how it"
-		+ "is detected; the move into domain/ goes with the responses of REFACTOR170; a merge"
-		+ "reports the findings of each save as it did before the refactoring"
+		+ "is detected; the move into domain/ goes with the responses of T170; a merge reports the"
+		+ "findings of each save as it did before the refactoring"
 		PR 234
 
 DECISION ADataPackageExportsItsTypeScriptModulesByPath
@@ -3803,25 +3816,25 @@ DECISION ADataPackageExportsItsTypeScriptModulesByPath
 		+ "packages that read the tables are TypeScript"
 	REJECTED "An index module re-exporting every selector: one module per selector keeps each"
 		+ "import naming what it reads"
-	APPLIES_TO_TASK @TASK.REFACTOR168
+	APPLIES_TO_TASK @TASK.T168
 	RATIONALE "The packages that read a table, core-mapping and shared-save-processing, run under"
 		+ "Bun and type-check TypeScript already"
-	SOURCE "Ruling taken while implementing REFACTOR168"
+	SOURCE "Ruling taken while implementing T168"
 		PR 238
 
 DECISION GameReleasesKeepsItsApiUntilTheReleaseRulesMove
 	STATUS archived
 	ARCHIVED_ON 2026-09-30
 	SPEC "shared-save-processing/gameReleases.js reads the releases table through the selector of"
-		+ "data-save-format and keeps the API it exports, the release rules moving with REFACTOR163"
+		+ "data-save-format and keeps the API it exports, the release rules moving with T163"
 		IMPL "packages/core-mapping/src/save/infrastructure/wireFormat/gameReleases.js::selectGameReleaseRows()"
-		REF @TASK.REFACTOR163
-	REJECTED "Moving the release rules behind a port of core-mapping in this task: REFACTOR163 owns"
-		+ "that move, and two tasks rewriting the same rules meet in a rebase"
-	APPLIES_TO_TASK @TASK.REFACTOR168
+		REF @TASK.T163
+	REJECTED "Moving the release rules behind a port of core-mapping in this task: T163 owns that"
+		+ "move, and two tasks rewriting the same rules meet in a rebase"
+	APPLIES_TO_TASK @TASK.T168
 	RATIONALE "The table moves before the rules that read it, so that the release rules task starts"
 		+ "from a table already behind its selector"
-	SOURCE "Ruling taken while implementing REFACTOR168"
+	SOURCE "Ruling taken while implementing T168"
 		PR 238
 
 DECISION TheValidatorReportsTheReleasesTheUseCasesJudge
@@ -3856,11 +3869,11 @@ DECISION TheValidatorReportsTheReleasesTheUseCasesJudge
 	REJECTED "A module under application/ the three use cases share to append the contradiction:"
 		+ "ruled out by @RULE.application_holds_use_cases_ports_requests_responses of ~/.ai"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR163
+	APPLIES_TO_TASK @TASK.T163
 	RATIONALE "The version a save declares and the parts it carries are facts the validator reads"
 		+ "on its single pass; the judgement that they contradict each other needs the releases"
 		+ "table, which reaches the use case through its port"
-	SOURCE "Agent ruling while implementing REFACTOR163"
+	SOURCE "Agent ruling while implementing T163"
 		PR 241
 
 DECISION TheMergeUseCaseChoosesTheSuffixOfTheMergedFileName
@@ -3880,16 +3893,16 @@ DECISION TheMergeUseCaseChoosesTheSuffixOfTheMergedFileName
 		+ "know where the name comes from"
 	REJECTED "The use case composing the whole file name, extension included: a module under"
 		+ "application/ would name a file extension"
-		REF @TASK.REFACTOR163
+		REF @TASK.T163
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR163
+	APPLIES_TO_TASK @TASK.T163
 	SOURCE "Owner ruling in the review: the -merged suffix is a business decision passed as a"
 		+ "parameter, the .json extension stays in the service, renamed FileNameSanitizer"
 		PR 241
 
 DECISION AControllerIsBuiltAroundItsUseCaseFactory
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR166
+	APPLIES_TO_TASK @TASK.T166
 	SPEC "a controller of core-mapping is a class whose constructor takes the factory building its"
 		+ "use case and the presenter that use case reports to; the controller runs the use case,"
 		+ "then reads the view model of that presenter; it imports no infrastructure module nor"
@@ -3930,14 +3943,14 @@ DECISION AControllerIsBuiltAroundItsUseCaseFactory
 		+ "manager. The instructions rule has the controller provide the presenter; here the"
 		+ "factory builds it with the use case, so that a controller imports no concrete presenter"
 		+ "and its spec mounts it on a double of the factory"
-	SOURCE "Owner rulings on the review of the pull request delivering REFACTOR166: the composition"
-		+ "root exports the wired controllers, each controller module keeps its class alone, and"
-		+ "the use case factories move to a composition module of their own"
+	SOURCE "Owner rulings on the review of the pull request delivering T166: the composition root"
+		+ "exports the wired controllers, each controller module keeps its class alone, and the use"
+		+ "case factories move to a composition module of their own"
 		PR 244
 
 DECISION TheCompositionRootIsWiringAndCarriesNoUnitTest
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.REFACTOR170
+	APPLIES_TO_TASK @TASK.T170
 	SPEC "The composition root of each business of core-mapping only assembles concrete"
 		+ "implementations, and no unit test is written for it"
 		IMPL "packages/core-mapping/src/display/composition/useCaseFactories.ts"
@@ -3960,10 +3973,10 @@ DECISION TheCompositionRootIsWiringAndCarriesNoUnitTest
 	RATIONALE "Wiring is no behaviour: the type check refuses a factory built around another port,"
 		+ "and the specs of the CLIs and the scenarios of the save manager call every wired"
 		+ "controller"
-	SOURCE "Coverage gate failing on the first head of the pull request delivering REFACTOR166"
+	SOURCE "Coverage gate failing on the first head of the pull request delivering T166"
 		PR 244
-	SOURCE "Owner ruling during the launch of REFACTOR170, 2026-09-30, reversing the ruling of the"
-		+ "pull request delivering REFACTOR166"
+	SOURCE "Owner ruling during the launch of T170, 2026-09-30, reversing the ruling of the pull"
+		+ "request delivering T166"
 		PR 245
 
 DECISION TheInvariantsOfASaveAreJudgedByDomainRulesTheUseCasesCall
@@ -4173,7 +4186,7 @@ DECISION APlanetWithoutPurificationCarriesNoPurificationLevel
 
 DECISION TheApplicationTitleIsTheFirstLevelHeadingOfEveryPage
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT187
+	APPLIES_TO_TASK @TASK.T187
 	SPEC "the application title is the one first-level heading of every page: at the top of the"
 		+ "menu on a page that shows the menu, above the content on the home page; a page title is"
 		+ "a heading of a lower level"
@@ -4188,10 +4201,10 @@ DECISION TheApplicationTitleIsTheFirstLevelHeadingOfEveryPage
 		+ "as page F draws it: page titles are third-level headings rendered by components the page"
 		+ "tasks of the wave own, so pages would hold none or two first-level headings until the"
 		+ "last of them lands"
-		REF @WAVE.15
+		REF @MILESTONE.M15
 	REJECTED "the title inside the navigation landmark: the landmark then opens on the name of the"
 		+ "application rather than on its first group of pages"
-	SOURCE "Ruled while delivering FEAT187, the title moving from the header above the shell to the"
+	SOURCE "Ruled while delivering T187, the title moving from the header above the shell to the"
 		+ "top of the menu"
 		PR 260
 
@@ -4211,11 +4224,11 @@ DECISION TheFileSizeIsReadWhereTheFileIsRead
 	REJECTED "formatting the size in the save manager: the page computes no figure"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT142
+	APPLIES_TO_TASK @TASK.T142
 	SOURCE "Ruling taken when the task started, the task leaving open how the file size reaches the"
 		+ "view model"
 		PR 262
-		REF @TASK.FEAT142
+		REF @TASK.T142
 
 DECISION ASaveAreaOfTheMergePageShowsItsNativeFileInput
 	SPEC "Each save area of the Merge two saves page shows the native file input of its save under"
@@ -4231,14 +4244,14 @@ DECISION ASaveAreaOfTheMergePageShowsItsNativeFileInput
 		REF @DECISION.ADroppedSaveIsSelectedThroughItsFileInput
 		REF @URL.SaveManagerRedesignMockup
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT186
-	SOURCE "Ruled while delivering FEAT186: page F draws a choose a file link, the save areas keep"
-		+ "the native input a drop writes into"
+	APPLIES_TO_TASK @TASK.T186
+	SOURCE "Ruled while delivering T186: page F draws a choose a file link, the save areas keep the"
+		+ "native input a drop writes into"
 		PR 261
 
 DECISION TheOverviewPowerBarsShareTheLargestFigureOfTheSaveAsTheirScale
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT183
+	APPLIES_TO_TASK @TASK.T183
 	SPEC "the production and the consumption bars of every planet card of the Overview share one"
 		+ "scale: 100 % is the largest production or consumption over every planet of the save, a"
 		+ "bar is as wide as its value divided by that largest figure, and empty when that figure"
@@ -4255,13 +4268,13 @@ DECISION TheOverviewPowerBarsShareTheLargestFigureOfTheSaveAsTheirScale
 		+ "its bar and has to be clipped"
 	REJECTED "each planet's share of the total of the save: the bars of a small planet fall to"
 		+ "almost nothing"
-	SOURCE "Owner ruling of 2026-10-02 at the launch of FEAT183"
+	SOURCE "Owner ruling of 2026-10-02 at the launch of T183"
 		PR 264
 
 DECISION TheOverviewShowsACardForEveryPlanetOfEitherList
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT183
+	APPLIES_TO_TASK @TASK.T183
 	SPEC "the Overview shows one card per planet of the union of the terraformation levels and the"
 		+ "energy planets: the terraformation entries in save order, then the planets with machines"
 		+ "placed and no terraformation entry, in energy order"
@@ -4286,12 +4299,12 @@ DECISION TheOverviewShowsACardForEveryPlanetOfEitherList
 		REF @DECISION.AnUnprintedEnergyValueIsNeitherInferredNorZero
 	REJECTED "cards for the terraformation planets only: a planet with machines placed vanishes"
 		+ "from the Overview"
-	SOURCE "Owner ruling of 2026-10-02 at the launch of FEAT183"
+	SOURCE "Owner ruling of 2026-10-02 at the launch of T183"
 		PR 264
 
 DECISION TheStylesOfOnePageLiveInAStylesheetNamedAfterIt
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT183
+	APPLIES_TO_TASK @TASK.T183
 	SPEC "the rules whose selectors serve one page of ui-save-manager live in a stylesheet of"
 		+ "src/styles named after that page and imported by app.css; components.css keeps the rules"
 		+ "of the pieces several pages share"
@@ -4328,17 +4341,17 @@ DECISION APlayerGaugeIsMeasuredAgainstTheMaximumItsEquipmentGives
 		+ "the value over its maximum already says it"
 	REJECTED "a fourth gauge for toxicity in this task: its maximum is the toxic time of the area"
 		+ "the player stands in, which the save does not carry; left to a task of its own"
-		REF @TASK.FEAT190
+		REF @TASK.T190
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT144
+	APPLIES_TO_TASK @TASK.T144
 	RATIONALE "The save stores each gauge as a raw value without its maximum. Health and thirst"
 		+ "never exceed 100 in the reference saves; oxygen reaches 280, 370 or 450 with the tank"
 		+ "tiers 3, 4 and 5 and 100 without a tank, which the wiki confirms. One reference save"
 		+ "holds players at 450 oxygen with no tank found, so a value may exceed the computed"
 		+ "maximum: the fill is held at full and the figure stays truthful"
-	SOURCE "Research of task FEAT144 on 2026-10-02: the wiki page Oxygen Tanks and the gauges of"
-		+ "the players of the reference saves"
+	SOURCE "Research of task T144 on 2026-10-02: the wiki page Oxygen Tanks and the gauges of the"
+		+ "players of the reference saves"
 		REF @URL.WikiOxygenTanks
 		REF @PROJECT.DNC
 		PR 263
@@ -4362,19 +4375,19 @@ DECISION TheToolsPagesDrawTheirSaveFormWithSharedStyles
 		+ "merge card is: with one save to pick, it adds a zone the reader does not see for the"
 		+ "button row alone"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT188
+	APPLIES_TO_TASK @TASK.T188
 	RATIONALE "The two tools pages load files the same way, so their form is one piece of two"
 		+ "pages: its rules stay in the shared forms stylesheet rather than in a stylesheet named"
 		+ "after one page"
 		REF @DECISION.TheStylesOfOnePageLiveInAStylesheetNamedAfterIt
-	SOURCE "Ruled while delivering FEAT188: the Load save page takes the form pieces the Merge two"
+	SOURCE "Ruled while delivering T188: the Load save page takes the form pieces the Merge two"
 		+ "saves page leaves"
 		PR 267
 
 DECISION AnEquipmentSlotIsAKindOfTheEquipmentKindsTable
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT185
+	APPLIES_TO_TASK @TASK.T185
 	SPEC "the player card shows one equipment slot per kind of the EquipmentKinds table, in the"
 		+ "order of the table, each holding the item worn of that kind or marked Empty; a worn item"
 		+ "the table names no kind for takes a slot of its own after them; the caption counts the"
@@ -4417,7 +4430,7 @@ DECISION AnEquipmentSlotIsAKindOfTheEquipmentKindsTable
 
 DECISION AConsumerShareOnThePowerPageIsItsShareOfProduction
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT139
+	APPLIES_TO_TASK @TASK.T139
 	SPEC "the share of a consumer on the Power page is its total divided by the production of its"
 		+ "planet, as the share of a producer is, so the total row of the consumers reads the share"
 		+ "the load meter shows"
@@ -4427,14 +4440,14 @@ DECISION AConsumerShareOnThePowerPageIsItsShareOfProduction
 			+ "build the zone of a planet"
 	REJECTED "its share of the consumption: the column of the consumers would always total 100 %"
 		+ "and the table would contradict the load meter"
-	SOURCE "Ruling of the FEAT139 agent on 2026-10-03, the mockup of page F leaving the base of the"
+	SOURCE "Ruling of the T139 agent on 2026-10-03, the mockup of page F leaving the base of the"
 		+ "share open"
 		PR 269
 		REF @URL.SaveManagerRedesignMockup
 
 DECISION ATightPowerBalanceTakesTheNeutralTone
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT139
+	APPLIES_TO_TASK @TASK.T139
 	SPEC "the status pill of a tight power balance takes the neutral tone, as a balanced one does,"
 		+ "the deficit taking the danger tone and the surplus the positive one; its word and its"
 		+ "tone label tell it apart"
@@ -4445,13 +4458,13 @@ DECISION ATightPowerBalanceTakesTheNeutralTone
 	REJECTED "a warning tone: the tone badge has none, and adding one needs a new colour token pair"
 		+ "the contrast guard approves in both themes, a change of the palette this task does not"
 		+ "carry"
-	SOURCE "Ruling of the FEAT139 agent on 2026-10-03"
+	SOURCE "Ruling of the T139 agent on 2026-10-03"
 		PR 269
 		REF @DECISION.ColorTokenPairsMeetWcagAaByCatalog
 
 DECISION ThePowerBreakdownSummaryCountsMachines
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT139
+	APPLIES_TO_TASK @TASK.T139
 	SPEC "the line above the producers and the consumers of the Power page counts machines, the sum"
 		+ "of the quantities of each table, and optimizers placed"
 		IMPL "packages/core-mapping/src/display/presentation/mappers/createPlanetPowerZone.ts::sumBreakdown(planet.productionBreakdown).quantity"
@@ -4459,12 +4472,12 @@ DECISION ThePowerBreakdownSummaryCountsMachines
 			+ "build the zone of a planet"
 	REJECTED "the number of machine types: it is the number of rows of each table, which the line"
 		+ "would only repeat"
-	SOURCE "Ruling of the FEAT139 agent on 2026-10-03"
+	SOURCE "Ruling of the T139 agent on 2026-10-03"
 		PR 269
 
 DECISION ThePowerUseCaseIsNamedAfterItsPageItsResponseAfterTheEnergyLevels
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT139
+	APPLIES_TO_TASK @TASK.T139
 	SPEC "the use case of the Power page is LoadPowerPage, its presenter port"
 		+ "PowerPagePresenterPort and its controller LoadPowerPageController, while its response"
 		+ "keeps the name EnergyLevelsResponse"
@@ -4480,7 +4493,7 @@ DECISION ThePowerUseCaseIsNamedAfterItsPageItsResponseAfterTheEnergyLevels
 	REJECTED "keeping LoadEnergyLevelsSection: the section is gone, the use case now serves the"
 		+ "Power page alone"
 		REF @DECISION.AViewModelServesOneView
-	SOURCE "Ruling of the FEAT139 agent on 2026-10-03"
+	SOURCE "Ruling of the T139 agent on 2026-10-03"
 		PR 269
 
 DECISION TheOverviewShowsTheSysTiOfTheSaveInATileOfItsOwn
@@ -4521,12 +4534,12 @@ DECISION TheOverviewShowsTheSysTiOfTheSaveInATileOfItsOwn
 		+ "the wiki: the game assembly writes Ud, Dd, Td on up to Spd, Ocd and Nod"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT132
-	APPLIES_TO_TASK @TASK.DOCS192
+	APPLIES_TO_TASK @TASK.T132
+	APPLIES_TO_TASK @TASK.T192
 	RATIONALE "The task left open whether the SysTi sums or weighs the Ti of the planets. The wiki"
 		+ "states a product that leaves out the planets at zero, and the reference saves confirm"
 		+ "it: the objects they hold are unlocked at thresholds only the product reaches"
-	SOURCE "Research of task FEAT132 on 2026-10-03: the wiki page Terraformation Index and the"
+	SOURCE "Research of task T132 on 2026-10-03: the wiki page Terraformation Index and the"
 		+ "reference saves"
 		REF @URL.WikiTerraformationIndex
 		REF @PROJECT.DNC
@@ -4593,7 +4606,7 @@ DECISION TheOverviewCardOfAPlanetNamesTheTerraformationStageItHasReached
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
 	APPLIES_TO_PACKAGE @PACKAGE.data_planets
-	APPLIES_TO_TASK @TASK.FEAT131
+	APPLIES_TO_TASK @TASK.T131
 	RESTS_ON @RULE.APlanetIsAtTheLatestOfItsStagesStartedAtOrBelowItsTerraformationIndex
 	RATIONALE "The task left the stages, their thresholds and the value they are read from to its"
 		+ "start. The game reads them from its own data, per planet, against the Terraformation"
@@ -4639,13 +4652,13 @@ DECISION AnOtherPowerBarFoldsTwoMachineTypesOrMore
 		+ "two totals"
 		REF @DECISION.TheOverviewPowerBarsShareTheLargestFigureOfTheSaveAsTheirScale
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT140
-	APPLIES_TO_TASK @TASK.FEAT184
-	SOURCE "Ruling of the FEAT140 agent on 2026-10-04, page F folding from the twelfth row"
+	APPLIES_TO_TASK @TASK.T140
+	APPLIES_TO_TASK @TASK.T184
+	SOURCE "Ruling of the T140 agent on 2026-10-04, page F folding from the twelfth row"
 		PR 273
 		REF @URL.SaveManagerRedesignMockup
-	SOURCE "Ruling of the FEAT184 agent on 2026-10-04, the share form folding as the bars do, page"
-		+ "F folding from the eighth segment"
+	SOURCE "Ruling of the T184 agent on 2026-10-04, the share form folding as the bars do, page F"
+		+ "folding from the eighth segment"
 		PR 277
 		REF @URL.SaveManagerRedesignMockup
 
@@ -4662,13 +4675,13 @@ DECISION TheDisplayFormOfThePowerLivesInAProviderAboveTheRouter
 		+ "same module instance, so one reader's choice would leak to the next"
 	REJECTED "the choice in the query of the address: the planet page is another route and would"
 		+ "not carry it"
-		REF @TASK.FEAT196
+		REF @TASK.T196
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT140
+	APPLIES_TO_TASK @TASK.T140
 	RATIONALE "The same reason as for the merged saves: only a store above the router outlives"
 		+ "every page"
 		REF @DECISION.TheMergedSavesLiveInAStoreAboveTheRouter
-	SOURCE "Ruling of the FEAT140 agent on 2026-10-04"
+	SOURCE "Ruling of the T140 agent on 2026-10-04"
 		PR 273
 
 DECISION TheTerraformationIndexHeroNamesTheSysTiItIsAFactorOf
@@ -4698,7 +4711,7 @@ DECISION TheTerraformationIndexHeroNamesTheSysTiItIsAFactorOf
 	REJECTED "no SysTi in the caption, the Ti figure alone: the Terraformation page then drops the"
 		+ "SysTi the Overview page already computes"
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT141
+	APPLIES_TO_TASK @TASK.T141
 	RESTS_ON @RULE.TheSysTiMultipliesTheTiOfThePlanetsALaterTiBelowOneCountingAsOne
 	RATIONALE "The task was written when the SysTi was thought a sum, of which a planet holds a"
 		+ "share; the SysTi multiplies the Ti of the planets, so the Ti of a planet is one of its"
@@ -4706,7 +4719,7 @@ DECISION TheTerraformationIndexHeroNamesTheSysTiItIsAFactorOf
 		+ "is true to the game, invents no figure and holds whatever that rule refines of the"
 		+ "product; a planet at zero is not counted among them, so its caption cannot name the"
 		+ "SysTi"
-	SOURCE "Owner ruling of 2026-10-04 at the launch of FEAT141, to the question what the caption"
+	SOURCE "Owner ruling of 2026-10-04 at the launch of T141, to the question what the caption"
 		+ "under the Ti names: the factor of the SysTi, without a share"
 		PR 275
 
@@ -4730,11 +4743,11 @@ DECISION TheShareFormDrawsBothBarsOnTheScaleOfTheLargerTotal
 		REF @DECISION.AConsumerShareOnThePowerPageIsItsShareOfProduction
 		REF @URL.SaveManagerRedesignMockup
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT184
+	APPLIES_TO_TASK @TASK.T184
 	RATIONALE "On one scale the shares the segments write and their widths agree whenever the"
 		+ "planet produces at least what it consumes, and the empty end of the consumption track"
 		+ "reads the available power; in a deficit the production bar is the shorter one"
-	SOURCE "Ruling of the FEAT184 agent on 2026-10-04, the mockup of page F drawing each bar on its"
+	SOURCE "Ruling of the T184 agent on 2026-10-04, the mockup of page F drawing each bar on its"
 		+ "own total"
 		PR 277
 		REF @URL.SaveManagerRedesignMockup
@@ -4752,23 +4765,23 @@ DECISION TheExportGuardReadsTheManifestAndTheCompositionRootsOfCoreMapping
 		+ "reaches is the composition root"
 	REJECTED "an allow list of the wired controllers: every page task would edit the guard, the"
 		+ "planet page first"
-		REF @TASK.FEAT196
+		REF @TASK.T196
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FEAT145
+	APPLIES_TO_TASK @TASK.T145
 	RATIONALE "The section controllers are gone; what keeps one from coming back is the boundary a"
 		+ "consumer reaches, the manifest exports and the controllers each composition root wires."
 		+ "Reading that boundary accepts any page or zone controller a later task wires and refuses"
 		+ "a section controller by the name every one of them carried"
 		REF @DECISION.CoreMappingExportsOnlyControllersAndViewModels
 		REF @DECISION.AViewModelServesOneView
-	SOURCE "Choice FEAT145 left open until it started, taken by the pull request delivering it"
+	SOURCE "Choice T145 left open until it started, taken by the pull request delivering it"
 		PR 279
 
 DECISION AnEquipmentKindNamesTheOriginalIconItsSlotShows
 	APPLIES_TO_PACKAGE @PACKAGE.data_world_objects
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT195
+	APPLIES_TO_TASK @TASK.T195
 	SPEC "each kind of the EquipmentKinds table names its icon in the icon column, the tiers of a"
 		+ "kind sharing it; the icon reaches the slot through the view model of the player card,"
 		+ "and a worn item the table names no kind for takes the generic-equipment icon"
@@ -4858,10 +4871,10 @@ DECISION TheGlowingCyanCardHeaderBelongsToTheRedesignedLook
 		IMPL "packages/ui-save-manager/src/styles/components.css::.card-header {"
 		IMPL "packages/ui-save-manager/src/styles/typography.css::h4 {"
 	REJECTED "Removing the glowing card title as a remnant of the earlier look, as the first"
-		+ "acceptance line of FEAT189 listed it: the owner keeps it"
+		+ "acceptance line of T189 listed it: the owner keeps it"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT189
-	SOURCE "Owner ruling of 2026-10-04 on the running application, during FEAT189"
+	APPLIES_TO_TASK @TASK.T189
+	SOURCE "Owner ruling of 2026-10-04 on the running application, during T189"
 		PR 284
 
 DECISION TheHealthGaugeFillsItsTriangleByArea
@@ -4874,8 +4887,8 @@ DECISION TheHealthGaugeFillsItsTriangleByArea
 		+ "almost no consumption"
 	REJECTED "The neon pink of the earlier health gauge: the owner reads health in green"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT189
-	SOURCE "Owner ruling of 2026-10-04 on the running application, during FEAT189"
+	APPLIES_TO_TASK @TASK.T189
+	SOURCE "Owner ruling of 2026-10-04 on the running application, during T189"
 		PR 284
 
 DECISION AValidationListTitleNamesTheValidation
@@ -4886,8 +4899,8 @@ DECISION AValidationListTitleNamesTheValidation
 	REJECTED "Naming the validation in the Merge warnings title: the merge raises those warnings,"
 		+ "not the validation"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT189
-	SOURCE "Owner ruling of 2026-10-04 on the running application, during FEAT189"
+	APPLIES_TO_TASK @TASK.T189
+	SOURCE "Owner ruling of 2026-10-04 on the running application, during T189"
 		PR 284
 
 DECISION TheSaveManagerIsHeldAtAScreen360PixelsWide
@@ -4923,10 +4936,10 @@ DECISION TheSaveManagerIsHeldAtAScreen360PixelsWide
 	REJECTED "the equipment unfolded when the Players page opens: the card shows the inventory"
 		+ "first, and a folded equipment makes it the shortest card on a phone"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT146
+	APPLIES_TO_TASK @TASK.T146
 	RATIONALE "360 pixels is the smallest common Android screen; a page that fits it fits the 375"
 		+ "and 390 pixel screens of the iPhone SE, 13 and 14"
-	SOURCE "Owner ruling of 2026-10-04 at the start of FEAT146: « 360 px (Recommandé) » as the"
+	SOURCE "Owner ruling of 2026-10-04 at the start of T146: « 360 px (Recommandé) » as the"
 		+ "narrowest width the page holds without a horizontal scroll, and « test.use viewport"
 		+ "(Recommandé) », the file fixing {width: 360, height: 800} on the three existing engines"
 		PR 285
@@ -4959,11 +4972,11 @@ DECISION AtPhoneWidthATooltipIsFixedAlongTheBottomOfTheScreen
 	REJECTED "an absolute tooltip with a narrower max-width: a stylesheet cannot know how far its"
 		+ "anchor sits from the right edge of the screen"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT146
+	APPLIES_TO_TASK @TASK.T146
 	RATIONALE "a hidden absolute box still counts in the scrollable overflow of the page: the"
 		+ "tooltips of the Power bars and of the Prefer legacy format checkbox made a 360 pixel"
 		+ "screen scroll sideways"
-	SOURCE "Ruled while delivering FEAT146, on the phone-width scenarios that measured the page"
+	SOURCE "Ruled while delivering T146, on the phone-width scenarios that measured the page"
 		+ "widened by the hidden tooltips"
 		PR 285
 	SOURCE "Owner review of 2026-10-04 on PR 285: « le tooltip s'affiche toujours en bas, mais du"
@@ -4991,9 +5004,9 @@ DECISION EveryControlTheKeyboardReachesDrawsOneSolidOutline
 	REJECTED "the outline the browser draws by default: its colour and width differ by engine, and"
 		+ "nothing holds its contrast on the neon palette"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
-	APPLIES_TO_TASK @TASK.FEAT146
-	SOURCE "Ruled while delivering FEAT146: the box-shadow rings of the buttons and the form"
-		+ "controls and the default outline of the links gave way to one outline"
+	APPLIES_TO_TASK @TASK.T146
+	SOURCE "Ruled while delivering T146: the box-shadow rings of the buttons and the form controls"
+		+ "and the default outline of the links gave way to one outline"
 		PR 285
 
 DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
@@ -5065,7 +5078,7 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 		+ "unit starts at 0"
 		REF @DATATABLE.PlanetUnits
 	APPLIES_TO_PACKAGE @PACKAGE.core_mapping
-	APPLIES_TO_TASK @TASK.FIX197
+	APPLIES_TO_TASK @TASK.T197
 	RESTS_ON @RULE.ATerraformationLevelCarriesMagneticStabilizationAndSpecificUnlocks
 	RESTS_ON @RULE.APlayerEntryCarriesTheDamagesGaugeInPlaceOfTheToxicityGauge
 	RATIONALE "The game reads a missing field at its default and ignores an unknown one, so either"
@@ -5073,6 +5086,6 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 		+ "against the schema of the format it declares, and the starting values are those the game"
 		+ "constructs a fresh entry with"
 		REF @DECISION.MissingPlayerFieldsAreWrittenAsZero
-	SOURCE "Ruled while delivering FIX197 on 2026-12-21, from the assembly of release 2.210"
+	SOURCE "Ruled while delivering T197 on 2026-12-21, from the assembly of release 2.210"
 		PR 294
 		REF @GAME_RELEASE.2.210

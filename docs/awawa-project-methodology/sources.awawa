@@ -106,7 +106,7 @@ URL AkarnokdSupports2103
 USAGE_REPORT PR107
 	FILE "docs/awawa-usage-reports/pull-requests/2026-09-21-pr-107.md::<!-- awawa-usage-report -->"
 	EVALUATES 107
-	DESC "usage report of pull request 107, the refinement and split of FEAT55, committed on its"
+	DESC "usage report of pull request 107, the refinement and split of T55, committed on its"
 		+ "branch before the merge"
 
 USAGE_REPORT IntellijUi_2026_09_22
@@ -168,7 +168,7 @@ URL CompanionAppGameDataV2103
 	DESC "item data of The Planet Crafter v2.103 exported from the game for a community companion"
 		+ "app, commit of 2026-09-22; stats.energy is the unitGenerationEnergy of each group, in"
 		+ "kW, negative for a consumer"
-	SOURCE "Read on 2026-09-25 for FEAT124, the 541 names of the group without a known energy level"
+	SOURCE "Read on 2026-09-25 for T124, the 541 names of the group without a known energy level"
 		+ "looked up in it"
 		PR 178
 

@@ -164,7 +164,7 @@ PROCESS ATestTaskChangesTheUiOnlyForItsOwnSake
 		REF @DECISION.AUiTestDoesNotBreakOnAChangeOfTheDomStructure
 	SOURCE "Review of T23"
 		PR 38
-	SOURCE "Owner ruling of 2026-09-27 on TEST147: a data-testid attribute is neutral and does not"
+	SOURCE "Owner ruling of 2026-09-27 on T147: a data-testid attribute is neutral and does not"
 		+ "change the UI"
 		PR 206
 
@@ -242,7 +242,7 @@ PROCESS TheArchiveIsPurgedWithoutAScript
 	RATIONALE "P9 of the corpus starter asks for a cleanup pass or for a conscious skip. The pass"
 		+ "exists without a script: the awawa-ui plugin deletes archived entities from the IDE, and"
 		+ "an agent reading status, show and refs does the rest on request"
-	SOURCE "Owner ruling of 2026-09-25 dropping FEAT47: the awawa-ui plugin or an agent runs the"
+	SOURCE "Owner ruling of 2026-09-25 dropping T47: the awawa-ui plugin or an agent runs the"
 		+ "cleanup pass"
 		PR 180
 
@@ -273,7 +273,7 @@ PROCESS EveryChangeReachesMasterThroughAPullRequest
 	RATIONALE "A release reads the subjects of master to size a version and write a changelog; on"
 		+ "2026-09-23, 28 of the 66 commits of the last 30 days had been pushed directly and"
 		+ "escaped the title check"
-	SOURCE "Ruled with the user on 2026-09-23 during CHORE83"
+	SOURCE "Ruled with the user on 2026-09-23 during T83"
 		PR 135
 
 PROCESS TheGameFilesAreReadByDecompilingTheirAssemblyInAScratchDirectory
@@ -292,6 +292,6 @@ PROCESS TheGameFilesAreReadByDecompilingTheirAssemblyInAScratchDirectory
 		+ "PR 268 found contradicting the game; the game ships its logic as a Mono assembly that a"
 		+ "decompiler reads, and its constants and methods settle what a sample of saves only"
 		+ "suggests"
-	SOURCE "Owner rulings of 2026-10-03, refining task DOCS192: the reading is recorded in a"
-		+ "PROCESS and in agents/jeu-lire.md; the owner installs the decompiler"
+	SOURCE "Owner rulings of 2026-10-03, refining task T192: the reading is recorded in a PROCESS"
+		+ "and in agents/jeu-lire.md; the owner installs the decompiler"
 		PR 276

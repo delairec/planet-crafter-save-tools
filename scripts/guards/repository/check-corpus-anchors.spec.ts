@@ -118,7 +118,7 @@ describe('findCorpusAnchors', () => {
     it('should give each one with its entity, its field, its path and its line', () => {
       // Arrange
       const source = [
-        'TASK FIX45',
+        'TASK T45',
         '\tTITLE "a title naming src/not-an-anchor.ts"',
         '\tSPEC "a criterion"',
         '\t\tIMPL "src/merge.spec.ts"',
@@ -130,8 +130,8 @@ describe('findCorpusAnchors', () => {
 
       // Assert
       expect<CorpusAnchor[]>(anchors).toEqual([
-        {entity: '@TASK.FIX45', field: 'SPEC > IMPL', path: 'src/merge.spec.ts', line: 4},
-        {entity: '@TASK.FIX45', field: 'MANIFEST', path: 'package.json', line: 5}
+        {entity: '@TASK.T45', field: 'SPEC > IMPL', path: 'src/merge.spec.ts', line: 4},
+        {entity: '@TASK.T45', field: 'MANIFEST', path: 'package.json', line: 5}
       ]);
     });
   });
@@ -140,7 +140,7 @@ describe('findCorpusAnchors', () => {
     it('should give the path alone, on the line the field starts', () => {
       // Arrange
       const source = [
-        'TASK FIX45',
+        'TASK T45',
         '\tSPEC "a criterion"',
         '\t\tIMPL "AGENTS.md::a sentence long enough to be"',
         '\t\t\t+ "wrapped"'
@@ -151,7 +151,7 @@ describe('findCorpusAnchors', () => {
 
       // Assert
       expect<CorpusAnchor[]>(anchors).toEqual([
-        {entity: '@TASK.FIX45', field: 'SPEC > IMPL', path: 'AGENTS.md', line: 3}
+        {entity: '@TASK.T45', field: 'SPEC > IMPL', path: 'AGENTS.md', line: 3}
       ]);
     });
   });
@@ -160,14 +160,14 @@ describe('findCorpusAnchors', () => {
     it('should give that anchor too', () => {
       // Arrange
       const schemaWithWildcard = [TASK_SCHEMA, '', 'SCHEMA *', '\tFIELD SEEN_IN anchor'].join('\n');
-      const source = ['TASK FIX45', '\tSEEN_IN "docs/save-format.md::Players"'].join('\n');
+      const source = ['TASK T45', '\tSEEN_IN "docs/save-format.md::Players"'].join('\n');
 
       // Act
       const anchors = findCorpusAnchors(source, readAnchorFields(schemaWithWildcard));
 
       // Assert
       expect<CorpusAnchor[]>(anchors).toEqual([
-        {entity: '@TASK.FIX45', field: 'SEEN_IN', path: 'docs/save-format.md', line: 2}
+        {entity: '@TASK.T45', field: 'SEEN_IN', path: 'docs/save-format.md', line: 2}
       ]);
     });
   });
@@ -176,12 +176,12 @@ describe('findCorpusAnchors', () => {
     it('should give only the anchors of the entity that still binds', () => {
       // Arrange
       const source = [
-        'TASK FIX45',
+        'TASK T45',
         '\tSPEC "a criterion"',
         '\t\tIMPL "src/deleted-module.ts"',
         '\tSTATUS archived',
         '\tARCHIVED_ON "2026-09-24"',
-        'TASK FIX46',
+        'TASK T46',
         '\tMANIFEST "package.json"'
       ].join('\n');
 
@@ -190,7 +190,7 @@ describe('findCorpusAnchors', () => {
 
       // Assert
       expect<CorpusAnchor[]>(anchors).toEqual([
-        {entity: '@TASK.FIX46', field: 'MANIFEST', path: 'package.json', line: 7}
+        {entity: '@TASK.T46', field: 'MANIFEST', path: 'package.json', line: 7}
       ]);
     });
   });
@@ -217,7 +217,7 @@ describe('checkCorpusAnchors', () => {
       const {io, printed, exitCodes} = createFakeScriptIo({
         files: {
           'docs/_schema.awawa': TASK_SCHEMA,
-          'docs/tasks.awawa': 'TASK FIX45\n\tSPEC "a criterion"\n\t\tIMPL "src/merge.spec.ts::describe"\n\t\tIMPL "src"'
+          'docs/tasks.awawa': 'TASK T45\n\tSPEC "a criterion"\n\t\tIMPL "src/merge.spec.ts::describe"\n\t\tIMPL "src"'
         },
         trackedFiles: ['docs/_schema.awawa', 'docs/tasks.awawa', 'src/merge.spec.ts']
       });
@@ -239,7 +239,7 @@ describe('checkCorpusAnchors', () => {
       const {io, printed, exitCodes} = createFakeScriptIo({
         files: {
           'docs/_schema.awawa': TASK_SCHEMA,
-          'docs/tasks.awawa': 'TASK FIX45\n\tSPEC "a criterion"\n\t\tIMPL "input/Test/save.json"',
+          'docs/tasks.awawa': 'TASK T45\n\tSPEC "a criterion"\n\t\tIMPL "input/Test/save.json"',
           'input/Test/save.json': '{}'
         },
         trackedFiles: ['docs/_schema.awawa', 'docs/tasks.awawa']
@@ -251,7 +251,7 @@ describe('checkCorpusAnchors', () => {
       // Assert
       expect({printed, exitCodes}).toEqual({
         printed: [
-          'docs/tasks.awawa:3\n  @TASK.FIX45 SPEC > IMPL names input/Test/save.json, a path git does not track',
+          'docs/tasks.awawa:3\n  @TASK.T45 SPEC > IMPL names input/Test/save.json, a path git does not track',
           'check:anchors: 1 anchor(s) naming a path git does not track.'
         ],
         exitCodes: [1]
@@ -265,7 +265,7 @@ describe('checkCorpusAnchors', () => {
       const {io, printed, exitCodes} = createFakeScriptIo({
         files: {
           'docs/_schema.awawa': TASK_SCHEMA,
-          'docs/tasks.awawa': 'TASK FIX45\n\tMANIFEST "missing/package.json"'
+          'docs/tasks.awawa': 'TASK T45\n\tMANIFEST "missing/package.json"'
         },
         trackedFiles: ['docs/_schema.awawa', 'docs/tasks.awawa']
       });
@@ -276,7 +276,7 @@ describe('checkCorpusAnchors', () => {
       // Assert
       expect({printed, exitCodes}).toEqual({
         printed: [
-          'docs/tasks.awawa:2\n  @TASK.FIX45 MANIFEST names missing/package.json, a path git does not track',
+          'docs/tasks.awawa:2\n  @TASK.T45 MANIFEST names missing/package.json, a path git does not track',
           'check:anchors: 1 anchor(s) naming a path git does not track.'
         ],
         exitCodes: [1]

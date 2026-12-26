@@ -123,7 +123,7 @@ LIMITATION TheFallowAuditReadsNoFileOfUiSaveManager
 		+ "src/routes/index.tsx"
 	SOURCE "Exclusion written in the migration"
 		PR 61
-	SOURCE "Rewritten from a decision by the review of CHORE109"
+	SOURCE "Rewritten from a decision by the review of T109"
 		PR 145
 
 LIMITATION AVersionTagCreatesNoGitHubRelease
@@ -187,8 +187,8 @@ LIMITATION ARuntimeReachedModuleEscapesTheStaticCoverageGate
 		+ "not a defect"
 		REF @DECISION.EveryPublishedCommandHasARealProcessTest
 		REF @DECISION.UiSaveManagerHasNoComponentTestLayer
-	SOURCE "The review of CHORE112, the owner asking for the exemption reasons to be a limitation"
-		+ "the configuration refers to rather than comments and a decision"
+	SOURCE "The review of T112, the owner asking for the exemption reasons to be a limitation the"
+		+ "configuration refers to rather than comments and a decision"
 		PR 181
 
 LIMITATION TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
