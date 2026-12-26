@@ -1,6 +1,8 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 import { nitro } from "nitro/vite";
-import { solidStart } from "@solidjs/start/config";
+import solid from "@solidjs/vite-plugin";
+import { fileRoutes } from "filesystem-routing/vite";
 import { readSiteHeaders } from "./siteHeaders.ts";
 import { writeVersionDocument } from "./versionDocument.ts";
 import uiManifest from "./package.json" with { type: "json" };
@@ -31,11 +33,16 @@ export default defineConfig(({ command }) => ({
       command === "serve" ? allowInlineStyles(siteContentSecurityPolicy) : siteContentSecurityPolicy
     )
   },
-  optimizeDeps: {
-    include: ["@solidjs/start > @jridgewell/trace-mapping"]
+  resolve: {
+    alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) }
   },
   plugins: [
-    solidStart(),
+    solid({
+      start: { middleware: "./src/middleware.ts" },
+      ssr: true,
+      extensions: [".jsx", ".tsx"]
+    }),
+    fileRoutes(),
     nitro({
       routeRules: {
         "/**": { headers: otherSiteHeaders }

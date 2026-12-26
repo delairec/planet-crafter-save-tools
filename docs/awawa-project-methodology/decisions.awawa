@@ -2183,7 +2183,7 @@ DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 		IMPL "packages/ui-save-manager/vite.config.ts::routeRules"
 	SPEC "the rendered document carries the Content-Security-Policy of public/_headers with a nonce"
 		+ "drawn for that response in script-src, and Solid writes it on its inline scripts"
-		IMPL "packages/ui-save-manager/src/entry-server.tsx::allowTheInlineScriptsOf"
+		IMPL "packages/ui-save-manager/src/middleware.ts::allowTheInlineScripts"
 		IMPL "packages/ui-save-manager/e2e/security.e2e.ts"
 	SPEC "the development server policy is derived in the Vite config alone: 'unsafe-inline' added"
 		+ "to style-src under the serve command, public/_headers verbatim under the build; the"
@@ -3071,6 +3071,8 @@ DECISION TheModulesTheClisImportKeepTheirContract
 		PR 244
 
 DECISION TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
+	STATUS archived
+	ARCHIVED_ON 2026-12-26
 	SPEC "the development server pre-bundles @jridgewell/trace-mapping, which the SolidStart"
 		+ "toolbar imports from node_modules, so that its @jridgewell/resolve-uri import, resolved"
 		+ "to a UMD file by the browser condition, is converted to a module"
@@ -3200,7 +3202,7 @@ DECISION AUiTestIsEitherAScenarioOrAnAccessibilityTest
 
 DECISION EachPageOfTheSaveManagerIsARoute
 	SPEC "each page of the save manager is a file route of its own, addressed by its URL through"
-		+ "the SolidStart router"
+		+ "the Solid router"
 		IMPL "packages/ui-save-manager/src/routes/configuration.tsx"
 		IMPL "packages/ui-save-manager/src/routes/power.tsx"
 		IMPL "packages/ui-save-manager/src/routes/terraformation.tsx"
@@ -3211,8 +3213,7 @@ DECISION EachPageOfTheSaveManagerIsARoute
 		ENFORCED_BY "packages/ui-save-manager/e2e/shell.e2e.ts::should keep the loaded save without"
 			+ "reading its file again nor reloading the page"
 	SPEC "a page of the save requested while no save is loaded opens the Load save page"
-		IMPL "packages/ui-save-manager/src/components/shell/SavePage.tsx::<Navigate"
-			+ "href={PAGE_PATHS.loadSavePath}/>"
+		IMPL "packages/ui-save-manager/src/components/shell/SavePage.tsx::<LoadSavePageRedirect/>"
 		ENFORCED_BY "packages/ui-save-manager/e2e/shell.e2e.ts::should open the Load save page"
 	SPEC "the route files the shell adds are test roots of the coverage-gaps plugin, reached by the"
 		+ "production build the scenarios spawn"
@@ -3307,8 +3308,7 @@ DECISION OneLoadSavePageLoadsTheFirstAndEveryNextSave
 	SPEC "the Overview page has the address /overview and opens once a save is loaded; requested"
 		+ "with no save loaded, it opens the Load save page"
 		IMPL "packages/ui-save-manager/src/lib/pagePaths.ts::const overviewPath = '/overview';"
-		IMPL "packages/ui-save-manager/src/components/shell/SavePage.tsx::fallback={<Navigate"
-			+ "href={PAGE_PATHS.loadSavePath}/>}"
+		IMPL "packages/ui-save-manager/src/components/shell/SavePage.tsx::fallback={<LoadSavePageRedirect/>}"
 		ENFORCED_BY "packages/ui-save-manager/e2e/load-save.e2e.ts::should open the Overview page"
 			+ "at its own address"
 	SPEC "the file picked, its validation and its errors belong to the load page; the store above"
@@ -3323,8 +3323,8 @@ DECISION OneLoadSavePageLoadsTheFirstAndEveryNextSave
 			+ "visualize before a file is picked on it"
 	SPEC "the Overview page names the loaded save from the validated save, never from the file"
 		+ "chosen in the input"
-		IMPL "packages/ui-save-manager/src/providers/LoadedSaveProvider.tsx::const [overviewPage] ="
-			+ "createResource(validatedSave,"
+		IMPL "packages/ui-save-manager/src/providers/LoadedSaveProvider.tsx::const overviewPage ="
+			+ "createLoadedPage(validatedSave,"
 	REJECTED "the Overview page carrying the load section before a save is loaded, beside a Load"
 		+ "another save page: the same form at two addresses, and no entry of the menu marked"
 		+ "current before a save is loaded"

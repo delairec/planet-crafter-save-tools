@@ -21,8 +21,8 @@ entryPoints = [
     # Spawned as a real process by release-tag.spec.ts.
     "scripts/release/release-tag.ts",
     # Loaded by the production build the Playwright scenarios spawn through the webServer of playwright.config.ts.
-    "packages/ui-save-manager/src/entry-client.tsx",
-    "packages/ui-save-manager/src/entry-server.tsx",
+    "packages/ui-save-manager/src/Document.tsx",
+    "packages/ui-save-manager/src/middleware.ts",
     "packages/ui-save-manager/src/app.tsx",
     "packages/ui-save-manager/src/routes/*.tsx",
     # Spawned as a real process by check-site.spec.ts.

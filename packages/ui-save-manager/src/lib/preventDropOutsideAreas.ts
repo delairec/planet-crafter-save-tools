@@ -1,4 +1,4 @@
-import {onCleanup, onMount} from 'solid-js';
+import {onSettled} from 'solid-js';
 
 export function preventDropOutsideAreas(): void {
   const refuseWithoutOpening = (event: DragEvent) => {
@@ -11,8 +11,9 @@ export function preventDropOutsideAreas(): void {
     }
   };
   const eventTypes = ['dragenter', 'dragover', 'drop'] as const;
-  onMount(() => {
+  onSettled(() => {
     eventTypes.forEach((type) => window.addEventListener(type, refuseWithoutOpening));
-    onCleanup(() => eventTypes.forEach((type) => window.removeEventListener(type, refuseWithoutOpening)));
+
+    return () => eventTypes.forEach((type) => window.removeEventListener(type, refuseWithoutOpening));
   });
 }

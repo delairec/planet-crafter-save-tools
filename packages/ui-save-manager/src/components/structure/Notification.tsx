@@ -1,4 +1,4 @@
-import {JSX} from "solid-js";
+import {type JSX} from "@solidjs/web";
 import {NotificationSeverity} from "core-mapping/display/presentation/viewModels/NotificationViewModel";
 import {notificationSeveritySeparator, resolveNotificationSeverityLabel} from "~/messages/notificationMessages";
 

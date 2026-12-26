@@ -15,13 +15,13 @@ export default function PowerPage() {
   const loadedSave = useLoadedSave();
   const [selectedPlanetIndex, setSelectedPlanetIndex] = createSignal(0);
   const selectedPlanetName = () => {
-    const powerPage = loadedSave.viewModels.powerPage;
-    return powerPage.state === 'ready' ? powerPage().planets[selectedPlanetIndex()]?.planetName : undefined;
+    const powerPage = loadedSave.viewModels.powerPage();
+    return powerPage?.status === 'ready' ? powerPage.viewModel.planets[selectedPlanetIndex()]?.planetName : undefined;
   };
 
   return (
     <SavePage group={saveGroupTitle} page={powerPageTitle} subject={selectedPlanetName()}>
-      <SectionState title={powerSectionTitle} resource={loadedSave.viewModels.powerPage}>
+      <SectionState title={powerSectionTitle} page={loadedSave.viewModels.powerPage}>
         {(powerPage) => (<>
           <SectionTitle testId="power-title" aside={
             <Show when={powerPage().planets.length}>

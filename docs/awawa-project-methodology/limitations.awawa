@@ -40,8 +40,7 @@ LIMITATION TheHydrationFallbackHasNoScenario
 		+ "end-to-end scenario"
 	UNTIL "a scenario can hold the hydration without depending on the chunking of the production"
 		+ "build nor on a test hook added to the page"
-	SEEN_IN "packages/ui-save-manager/src/components/LoadSaveSection.tsx::onMount(() =>"
-		+ "setIsReady(true));"
+	SEEN_IN "packages/ui-save-manager/src/components/LoadSaveSection.tsx::setIsReady(true);"
 	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
 	RATIONALE "The two other states are observed by holding the file read"
 		+ "(@DECISION.ALoadingStateIsObservedByHoldingTheFileRead); here there is nothing to hold,"

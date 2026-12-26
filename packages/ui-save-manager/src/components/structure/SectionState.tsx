@@ -1,5 +1,7 @@
-import {Accessor, createEffect, JSX, Resource, Show} from "solid-js";
+import {Accessor, createEffect, Loading, Show} from "solid-js";
+import {type JSX} from "@solidjs/web";
 import {SaveValidationMessageViewModel} from "core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel";
+import {LoadedPage} from "~/providers/LoadedSaveProvider.tsx";
 import Spinner from "~/components/structure/Spinner";
 import SectionTitle from "~/components/structure/SectionTitle";
 import ValidationMessagesList from "~/components/validation/ValidationMessagesList";
@@ -11,7 +13,7 @@ interface SectionViewModel {
 
 interface SectionStateProps<ViewModel extends SectionViewModel> {
   title: string;
-  resource: Resource<ViewModel>;
+  page: Accessor<LoadedPage<ViewModel> | undefined>;
   children: (viewModel: Accessor<ViewModel>) => JSX.Element;
 }
 
@@ -20,17 +22,26 @@ function findUnreadableLines(viewModel: SectionViewModel): SaveValidationMessage
 }
 
 export default function SectionState<ViewModel extends SectionViewModel>(props: SectionStateProps<ViewModel>) {
-  createEffect(() => {
-    if (props.resource.error) {
-      console.error(props.resource.error);
+  const failure = () => {
+    const page = props.page();
+    return page?.status === 'failed' ? page : undefined;
+  };
+  const readyViewModel = () => {
+    const page = props.page();
+    return page?.status === 'ready' ? page.viewModel : undefined;
+  };
+
+  createEffect(failure, (failedPage) => {
+    if (failedPage) {
+      console.error(failedPage.error);
     }
   });
 
   return (
-    <Show when={!props.resource.loading} fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><Spinner/></>}>
-      <Show when={!props.resource.error}
+    <Loading fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><Spinner/></>}>
+      <Show when={!failure()}
             fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><p class="message-group-title text-color-danger">{sectionLoadingErrorMessage}</p></>}>
-        <Show when={props.resource()}>
+        <Show when={readyViewModel()}>
           {(viewModel) => (
             <Show when={findUnreadableLines(viewModel())}
                   fallback={props.children(viewModel)}>
@@ -43,6 +54,6 @@ export default function SectionState<ViewModel extends SectionViewModel>(props: 
           )}
         </Show>
       </Show>
-    </Show>
+    </Loading>
   );
 }

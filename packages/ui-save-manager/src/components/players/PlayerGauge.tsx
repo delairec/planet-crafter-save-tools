@@ -1,4 +1,4 @@
-import {JSX} from 'solid-js';
+import {type JSX} from '@solidjs/web';
 import {PlayerGaugeKindViewModel, PlayerGaugeViewModel} from 'core-mapping/display/presentation/viewModels/PlayersPageViewModel';
 
 const GAUGE_WIDTH = 48;
