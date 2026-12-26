@@ -252,3 +252,16 @@ GAME_RELEASE 2.210
 		+ "playerGaugeToxic"
 	SOURCE "A save of the owner written by release 2.210, 2026-12-21: the game loads it, the"
 		+ "validator rejects its sections 1 and 2"
+
+URL Solid2MigrationGuide
+	LOCATION "https://github.com/solidjs/solid/blob/main/documentation/solid-2.0/MIGRATION.md"
+	DESC "official guide from Solid 1 to Solid 2, read on 2026-12-26"
+
+URL SolidStartIsBuiltIntoSolid2
+	LOCATION "https://github.com/solidjs/solid-start/pull/2383"
+	DESC "upstream announcement that everything SolidStart did ships with Solid 2, merged on"
+		+ "2026-11-18"
+
+URL Solid2FullstackTemplate
+	LOCATION "https://github.com/solidjs/templates/tree/main/solid-v2/fullstack"
+	DESC "official server-rendered template of Solid 2, without SolidStart, read on 2026-12-26"

@@ -3331,3 +3331,34 @@ TASK CHORE201
 	SPEC "release:verify is gone: no script runs it, and no document or entity names it"
 		IMPL "docs/wiki/releases.md::fails unless each succeeds"
 	DELIVERED_BY 300
+
+TASK REFACTOR202
+	TITLE "Migrate the save manager to Solid 2, without SolidStart"
+	STATUS draft
+	DESC "refine with the owner first: the server rendering kept or dropped, what replaces nitro on"
+		+ "Netlify, one pull request or several"
+	SPEC "ui-save-manager resolves solid-js and @solidjs/router to version 2, and neither its"
+		+ "manifest nor bun.lock holds @solidjs/start"
+	SPEC "every page of the save manager keeps its address, its content and its behaviour: the UI"
+		+ "scenarios pass with no expectation changed"
+	SPEC "the document keeps the content security policy and the headers of the site, its inline"
+		+ "scripts allowed by a nonce drawn for that document alone"
+		REF @DECISION.TheSiteHeadersReachTheDocumentThroughTheServer
+	SPEC "the Netlify deployment serves the migrated save manager, version.json included"
+	SPEC "dependabot.yml ignores no version of solid-js nor of @solidjs/router"
+	SPEC "every entity, guard and document naming SolidStart states what replaces it, or is"
+		+ "archived where nothing does"
+		REF @DECISION.TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
+		REF @LIMITATION.TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
+	PRIORITY high
+	RATIONALE "Solid 2 takes over what SolidStart did, and @solidjs/start 2.2.5, its latest version"
+		+ "on 2026-12-26, requires solid-js ^1.9.15 and @solidjs/router below 2: the migration"
+		+ "replaces the framework, its file routes, its server entry and its build, not only the"
+		+ "APIs of the components. Upgrading the versions alone fails the build, the type check and"
+		+ "the UI scenarios, measured on pull request 302"
+		REF @URL.Solid2MigrationGuide
+		REF @URL.Solid2FullstackTemplate
+	SOURCE "Owner ruling of 2026-12-26: Solid 2 is held back from the Dependabot group and migrated"
+		+ "right after, ahead of the other tasks"
+		PR 302
+		REF @URL.SolidStartIsBuiltIntoSolid2
