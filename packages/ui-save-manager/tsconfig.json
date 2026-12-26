@@ -3,7 +3,7 @@
   "compilerOptions": {
     "lib": ["esnext", "dom", "dom.iterable"],
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "types": ["vite/client"],
     "isolatedModules": true,
     "paths": {
@@ -11,5 +11,5 @@
     }
   },
   "include": ["**/*.js", "**/*.ts", "**/*.tsx"],
-  "exclude": ["node_modules", ".output", ".vinxi", "e2e"]
+  "exclude": ["node_modules", ".output", "e2e"]
 }

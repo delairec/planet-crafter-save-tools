@@ -1,4 +1,5 @@
-import {JSX, Show} from 'solid-js';
+import {Show} from 'solid-js';
+import {type JSX} from '@solidjs/web';
 import {SaveIdentityViewModel} from 'core-mapping/display/presentation/viewModels/SaveIdentityViewModel';
 import Surface from '~/components/structure/Surface';
 import {saveIdentityLabel} from '~/messages/shellMessages';

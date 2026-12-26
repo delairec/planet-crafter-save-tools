@@ -1,4 +1,5 @@
-import {Accessor, createContext, createSignal, JSX, onCleanup} from "solid-js";
+import {Accessor, createContext, createSignal, onCleanup} from "solid-js";
+import {type JSX} from "@solidjs/web";
 import {MergeResultViewModel} from "core-mapping/merge/presentation/viewModels/MergeResultViewModel";
 
 const KEPT_MERGED_SAVES_LIMIT = 5;
@@ -71,5 +72,5 @@ export function MergedSavesProvider(props: MergedSavesProviderProps) {
     removeMergedSave
   };
 
-  return <MergedSavesContext.Provider value={mergedSaves}>{props.children}</MergedSavesContext.Provider>;
+  return <MergedSavesContext value={mergedSaves}>{props.children}</MergedSavesContext>;
 }

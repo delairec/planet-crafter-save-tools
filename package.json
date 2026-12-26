@@ -62,7 +62,7 @@
     "fallow:coverage-gaps": "fallow health --config ./fallow.toml --coverage-gaps --no-cache --ci",
     "release": "bun scripts/release/release.ts",
     "release:tag": "bun scripts/release/release-tag.ts",
-    "audit": "bun audit --audit-level=moderate --ignore=GHSA-vfj7-8cjw-p6xm",
+    "audit": "bun audit --audit-level=moderate",
     "dev:ui": "bun run --filter ui-save-manager dev",
     "preview:ui": "bun run --filter ui-save-manager preview",
     "clean:ui": "bun run --filter ui-save-manager clean",
@@ -88,8 +88,6 @@
     "bun": ">=1.3.14"
   },
   "overrides": {
-    "fast-uri": "^3.1.8",
-    "browserslist": "^4.28.7",
-    "parse5": "^8.1.1"
+    "fast-uri": "^3.1.8"
   }
 }

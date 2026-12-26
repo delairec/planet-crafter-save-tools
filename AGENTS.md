@@ -77,7 +77,7 @@ Depuis la racine du dépôt (workspace Bun) :
 - `bun run lint:types` — `tsc --noEmit` à la racine, puis le `lint:types` de chaque package (un `tsconfig.json` par
   package, étendant celui de la racine). Seul `ui-*` déclare les libs DOM ; une globale navigateur référencée depuis
   `core-*` ou `cli-*` échoue donc au lieu de se résoudre en silence.
-- `bun run build:ui` — build de `ui-save-manager` (SolidStart).
+- `bun run build:ui` — build de `ui-save-manager` (Solid 2, rendu par le serveur).
 - `bun merge` — lance `cli-merge` (traite `input/` vers `output/`, surchargeables via `--input=`/`--output=`).
 - `bun validate -- --file=<chemin>` — lance `cli-validate` sur une save.
 - `bun run node:merge` / `bun run node:validate -- --file=<chemin>` — les mêmes outils sous Node au lieu de Bun.

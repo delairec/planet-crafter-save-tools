@@ -1,32 +1,12 @@
-# SolidStart
+# ui-save-manager
 
-Everything you need to build a Solid project, powered by [`solid-start`](https://start.solidjs.com);
+The web interface of the Planet Crafter save tools, a [Solid 2](https://github.com/solidjs/solid) application rendered
+by the server. It consumes the controllers of `core-mapping` and holds no business rule.
 
-## Creating a project
+| Piece                                                                        | What it does                                                                                                                      |
+|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| [`@solidjs/vite-plugin`](https://www.npmjs.com/package/@solidjs/vite-plugin) | Generates the server and client entries from `src/app.tsx` and `src/Document.tsx`, and runs `src/middleware.ts` on every request. |
+| [`filesystem-routing`](https://www.npmjs.com/package/filesystem-routing)     | Turns each file of `src/routes/` into a page.                                                                                     |
+| [`nitro`](https://nitro.build)                                               | Builds the server, as a Node server or as a Netlify function, and sends the site headers.                                         |
 
-```bash
-# create a new project in the current directory
-npm init solid@latest
-
-# create a new project in my-app
-npm init solid@latest my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-Solid apps are built with _presets_, which optimise your project for deployment to different environments.
-
-By default, `npm run build` will generate a Node app that you can run with `npm start`. To use a different preset, add it to the `devDependencies` in `package.json` and specify in your `app.config.js`.
-
-## This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli)
+The commands run from the root of the repository; the [development guide](../../docs/wiki/development.md) describes them.

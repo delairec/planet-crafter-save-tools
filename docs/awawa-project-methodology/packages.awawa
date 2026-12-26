@@ -17,7 +17,7 @@ PACKAGE cli_validate
 	MANIFEST "packages/cli-validate/package.json::cli-validate"
 
 PACKAGE ui_save_manager
-	DESC "SolidStart UI consuming the core-mapping controllers directly"
+	DESC "Solid 2 UI rendered by the server, consuming the core-mapping controllers directly"
 	MANIFEST "packages/ui-save-manager/package.json::ui-save-manager"
 
 PACKAGE data_energy

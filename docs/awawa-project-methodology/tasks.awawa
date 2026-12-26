@@ -2765,8 +2765,11 @@ TASK FEAT189
 
 TASK CHORE191
 	TITLE "Stop ignoring GHSA-vfj7-8cjw-p6xm in the audit script once braces publishes a fix"
-	STATUS draft
-	DESC "due when braces publishes a version patching GHSA-vfj7-8cjw-p6xm"
+	STATUS archived
+	ARCHIVED_ON 2026-12-26
+	DESC "without object: the advisory was withdrawn on 2026-10-23, and @TASK.REFACTOR202 removed"
+		+ "the ignore"
+		REF @TASK.REFACTOR202
 	SPEC "the audit script of the root package.json ignores no advisory and bun run audit exits 0"
 	SPEC "bun.lock resolves braces to a version outside the range GHSA-vfj7-8cjw-p6xm affects"
 	SOURCE "The owner ruling on 2026-10-03 that the ignore of the advisory is a limitation with an"

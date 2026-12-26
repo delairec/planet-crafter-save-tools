@@ -2,7 +2,7 @@ import {runAsEntryPoint, type ScriptIo} from '../../common/scriptIo.ts';
 import {maskStringLiterals, reportViolations} from '../common/specSources.ts';
 
 const COMPONENT_FILES_PATTERN = 'packages/*/**/*.tsx';
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 const COMPONENT_EXTENSION = /\.tsx$/;
 
 const DESTRUCTURED_PROPS = /\b(?:function\s+[A-Z]\w*\s*(?:<[^(]*>)?\s*\(\s*\{|const\s+[A-Z]\w*\s*(?::[^=]*)?=\s*(?:<[^(]*>\s*)?\(\s*\{)/;

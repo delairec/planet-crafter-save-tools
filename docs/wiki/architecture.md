@@ -8,7 +8,7 @@ This is a Bun workspace monorepo, organized around package prefixes:
 | `core-mapping`           | Validation, merge and display engines in Clean Architecture layers, one folder per business, reusable across front ends (CLIs, UIs). |
 | `cli-merge`              | Thin CLI: parses `--input`/`--output`/`--prefer-legacy` arguments and delegates to `core-mapping`.                                   |
 | `cli-validate`           | Thin CLI: parses `--file` argument and delegates to `core-mapping`.                                                                  |
-| `ui-save-manager`        | SolidStart UI to visualize save files, consuming `core-mapping` controllers.                                                         |
+| `ui-save-manager`        | Solid 2 UI, rendered by the server, to visualize and merge save files, consuming `core-mapping` controllers.                         |
 | `data-energy`            | Energy levels and those of an earlier release: JSON tables, row types and selectors.                                                 |
 | `data-planets`           | Planet names by numeric id: JSON table, row type and selector.                                                                       |
 | `data-world-objects`     | World object labels and optimizer configuration: JSON tables, row types and selectors.                                               |

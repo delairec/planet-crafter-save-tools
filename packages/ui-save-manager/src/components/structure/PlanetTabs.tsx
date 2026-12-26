@@ -19,7 +19,7 @@ export default function PlanetTabs(props: PlanetTabsProps) {
             role="tab"
             class="planet-tab"
             id={`${props.testIdPrefix}${index()}`}
-            aria-selected={index() === props.selectedIndex}
+            aria-selected={index() === props.selectedIndex ? 'true' : 'false'}
             aria-controls={props.panelId}
             data-testid={`${props.testIdPrefix}${index()}`}
             onClick={() => props.onSelect(index())}

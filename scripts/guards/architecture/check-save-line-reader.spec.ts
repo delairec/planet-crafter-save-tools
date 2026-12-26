@@ -55,8 +55,7 @@ describe('isProductionSourceFile', () => {
       'packages/ui-save-manager/dist/index.js',
       'packages/ui-save-manager/build/index.js',
       'packages/core-mapping/coverage/lcov-report/prettify.js',
-      'packages/ui-save-manager/.output/server/index.mjs',
-      'packages/ui-save-manager/.vinxi/build/client/entry.js'
+      'packages/ui-save-manager/.output/server/index.mjs'
     ])('should leave %s alone', filePath => {
       // Act
       const isProduction = isProductionSourceFile(filePath);
