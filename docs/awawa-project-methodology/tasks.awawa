@@ -3432,3 +3432,25 @@ TASK FIX203
 		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
 		+ "JsonableWorldObject saves no energy"
 		REF @GAME_RELEASE.2.210
+
+TASK FIX204
+	TITLE "Answer 404, uncached, for an unknown address under the asset folder"
+	STATUS draft
+	DESC "refine with the owner first: whether the other unknown addresses, which show the Not"
+		+ "Found page with 200, answer 404 as well"
+	SPEC "on the Netlify preview, an address under /assets/ that names no file of the build answers"
+		+ "404, with no Cache-Control that lets a browser or a proxy keep it"
+	SPEC "a file of the build under /assets/ keeps the status, the type and the one-year immutable"
+		+ "cache it has today"
+	RATIONALE "The server renders the Not Found page for such an address and answers it with the"
+		+ "status and the cache of a real asset. A browser that asks for a script an earlier"
+		+ "deployment served receives a page instead, and may keep it for a year under that"
+		+ "address. No header rule of the repository sets that cache, so its origin is the first"
+		+ "thing to find"
+	SOURCE "Measured on 2026-12-26: a missing script answers 200, text/html,"
+		+ "public,max-age=31536000,immutable, under /_build/assets/ on the live site and under"
+		+ "/assets/ on the preview of the Solid 2 migration; the same name outside the asset folder"
+		+ "answers 200 with no-cache"
+		PR 309
+	SOURCE "Owner ruling of 2026-12-26: the defect predates the migration and is a task of its own"
+		PR 309
