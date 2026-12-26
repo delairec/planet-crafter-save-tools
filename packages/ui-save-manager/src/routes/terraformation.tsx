@@ -21,7 +21,7 @@ export default function TerraformationPage() {
 
   return (
     <SavePage group={saveGroupTitle} page={terraformationPageTitle} subject={selectedPlanetName()}>
-      <SectionState title={terraformationSectionTitle} page={loadedSave.viewModels.terraformationPage}>
+      <SectionState title={terraformationSectionTitle} load={loadedSave.viewModels.terraformationPage}>
         {(terraformationPage) => (<>
           <SectionTitle testId="terraformation-title" aside={
             <Show when={terraformationPage().planets.length}>

@@ -3,13 +3,13 @@ import {type JSX} from "@solidjs/web";
 import {SaveValidationMessageViewModel} from "core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel";
 import {
   loadConfigurationPageController,
+  loadOverviewPageController,
   loadPowerPageController,
   loadPlayersMenuController,
   loadSaveIdentityController,
   loadTerraformationPageController,
   loadPlayersPageController
 } from "core-mapping/display/composition/compositionRoot";
-import {loadOverviewPageController} from "core-mapping/display/composition/compositionRoot";
 import {OverviewPageViewModel} from "core-mapping/display/presentation/viewModels/OverviewPageViewModel";
 import {ConfigurationPageViewModel} from "core-mapping/display/presentation/viewModels/ConfigurationPageViewModel";
 import {PowerPageViewModel} from "core-mapping/display/presentation/viewModels/PowerPageViewModel";
@@ -17,17 +17,16 @@ import {TerraformationPageViewModel} from "core-mapping/display/presentation/vie
 import {PlayersPageViewModel} from "core-mapping/display/presentation/viewModels/PlayersPageViewModel";
 import {SaveIdentityViewModel} from "core-mapping/display/presentation/viewModels/SaveIdentityViewModel";
 import {PlayersMenuViewModel} from "core-mapping/display/presentation/viewModels/PlayersMenuViewModel";
-
-export type LoadedPage<ViewModel> = {status: 'ready'; viewModel: ViewModel} | {status: 'failed'; error: unknown};
+import {LoadOutcome, settleLoad} from "~/lib/settleLoad";
 
 export interface LoadedSaveViewModels {
-  configurationPage: Accessor<LoadedPage<ConfigurationPageViewModel> | undefined>;
-  powerPage: Accessor<LoadedPage<PowerPageViewModel> | undefined>;
-  terraformationPage: Accessor<LoadedPage<TerraformationPageViewModel> | undefined>;
-  playersPage: Accessor<LoadedPage<PlayersPageViewModel> | undefined>;
-  saveIdentity: Accessor<SaveIdentityViewModel | undefined>;
-  playersMenu: Accessor<PlayersMenuViewModel | undefined>;
-  overviewPage: Accessor<LoadedPage<OverviewPageViewModel> | undefined>;
+  configurationPage: Accessor<LoadOutcome<ConfigurationPageViewModel> | undefined>;
+  powerPage: Accessor<LoadOutcome<PowerPageViewModel> | undefined>;
+  terraformationPage: Accessor<LoadOutcome<TerraformationPageViewModel> | undefined>;
+  playersPage: Accessor<LoadOutcome<PlayersPageViewModel> | undefined>;
+  saveIdentity: Accessor<LoadOutcome<SaveIdentityViewModel> | undefined>;
+  playersMenu: Accessor<LoadOutcome<PlayersMenuViewModel> | undefined>;
+  overviewPage: Accessor<LoadOutcome<OverviewPageViewModel> | undefined>;
 }
 export interface ValidatedSave {
   content: string;
@@ -51,21 +50,13 @@ interface LoadedSaveProviderProps {
   children: JSX.Element;
 }
 
-async function settlePage<ViewModel>(loading: Promise<ViewModel>): Promise<LoadedPage<ViewModel>> {
-  try {
-    return {status: 'ready', viewModel: await loading};
-  } catch (error) {
-    return {status: 'failed', error};
-  }
-}
-
-function createLoadedPage<ViewModel>(
+function createLoadOutcome<ViewModel>(
   validatedSave: Accessor<ValidatedSave | null>,
-  loadPage: (save: ValidatedSave) => Promise<ViewModel>
-): Accessor<LoadedPage<ViewModel> | undefined> {
+  load: (save: ValidatedSave) => Promise<ViewModel>
+): Accessor<LoadOutcome<ViewModel> | undefined> {
   return createMemo(() => {
     const save = validatedSave();
-    return save ? settlePage(loadPage(save)) : undefined;
+    return save ? settleLoad(load(save)) : undefined;
   });
 }
 
@@ -73,20 +64,14 @@ export function LoadedSaveProvider(props: LoadedSaveProviderProps) {
   const [validatedSave, setValidatedSave] = createSignal<ValidatedSave | null>(null);
   const validatedContent = () => validatedSave()?.content ?? null;
 
-  const configurationPage = createLoadedPage(validatedSave, ({content}) => loadConfigurationPageController.loadConfigurationPage(content));
-  const powerPage = createLoadedPage(validatedSave, ({content}) => loadPowerPageController.loadPowerPage(content));
-  const terraformationPage = createLoadedPage(validatedSave, ({content}) => loadTerraformationPageController.loadTerraformationPage(content));
-  const playersPage = createLoadedPage(validatedSave, ({content}) => loadPlayersPageController.loadPlayersPage(content));
-  const overviewPage = createLoadedPage(validatedSave, ({content, fileName, fileSize}) =>
+  const configurationPage = createLoadOutcome(validatedSave, ({content}) => loadConfigurationPageController.loadConfigurationPage(content));
+  const powerPage = createLoadOutcome(validatedSave, ({content}) => loadPowerPageController.loadPowerPage(content));
+  const terraformationPage = createLoadOutcome(validatedSave, ({content}) => loadTerraformationPageController.loadTerraformationPage(content));
+  const playersPage = createLoadOutcome(validatedSave, ({content}) => loadPlayersPageController.loadPlayersPage(content));
+  const overviewPage = createLoadOutcome(validatedSave, ({content, fileName, fileSize}) =>
     loadOverviewPageController.loadOverviewPage({content, fileName, fileSize}));
-  const saveIdentity = createMemo(() => {
-    const save = validatedSave();
-    return save ? loadSaveIdentityController.loadSaveIdentity(save.content, save.fileName) : undefined;
-  });
-  const playersMenu = createMemo(() => {
-    const save = validatedSave();
-    return save ? loadPlayersMenuController.loadPlayersMenu(save.content) : undefined;
-  });
+  const saveIdentity = createLoadOutcome(validatedSave, ({content, fileName}) => loadSaveIdentityController.loadSaveIdentity(content, fileName));
+  const playersMenu = createLoadOutcome(validatedSave, ({content}) => loadPlayersMenuController.loadPlayersMenu(content));
 
   const loadedSave: LoadedSave = {
     validatedSave,

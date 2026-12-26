@@ -18,7 +18,7 @@ export default function OverviewPage() {
       <Show when={loadedSave.warnings().length}>
         <ValidationMessagesList title={displayRouteWarningsTitle} testId="display-warnings" severity="warning" messages={loadedSave.warnings()}/>
       </Show>
-      <SectionState title={overviewPageTitle} page={loadedSave.viewModels.overviewPage}>
+      <SectionState title={overviewPageTitle} load={loadedSave.viewModels.overviewPage}>
         {(overviewPage) => (
           <>
             <section class="overview-identity" aria-label={overviewPageTitle} data-testid="overview-identity">

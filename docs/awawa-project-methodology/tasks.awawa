@@ -3337,28 +3337,46 @@ TASK CHORE201
 
 TASK REFACTOR202
 	TITLE "Migrate the save manager to Solid 2, without SolidStart, server rendering kept"
-	STATUS todo
+	STATUS implemented
+	DELIVERED_BY 309
 	SPEC "ui-save-manager resolves solid-js, @solidjs/web and @solidjs/router to version 2, and"
 		+ "neither its manifest nor bun.lock holds @solidjs/start"
+		IMPL "packages/ui-save-manager/package.json::\"solid-js\": \"^2.0.5\""
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/web\": \"^2.0.5\""
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/router\": \"^2.0.1\""
 	SPEC "the server still renders the pages: each address answers the status, the redirect and the"
 		+ "text it answers before the migration, compared on the Netlify preview with the live site"
+		IMPL "packages/ui-save-manager/vite.config.ts::ssr: true"
 	SPEC "every UI scenario passes on the three engines with no scenario file changed"
+		IMPL ".github/workflows/ui-tests.yml::bun run test:ui"
 	SPEC "the document keeps the content security policy and the headers of the site, its inline"
 		+ "scripts allowed by a nonce drawn for that document alone"
+		IMPL "packages/ui-save-manager/src/middleware.ts::event.nonce = nonce;"
+		IMPL "packages/ui-save-manager/e2e/security.e2e.ts"
 		REF @DECISION.TheSiteHeadersReachTheDocumentThroughTheServer
 	SPEC "a save identity or a players menu that fails to load shows the fixed sentence of the"
 		+ "package messages in its own place, the rest of the page staying usable, and logs the"
 		+ "technical detail"
+		IMPL "packages/ui-save-manager/src/components/structure/LoadedContent.tsx::sectionLoadingErrorMessage"
+		IMPL "packages/ui-save-manager/e2e/failed-load.e2e.ts"
 		REF @DECISION.UiSaveManagerHasOneUiErrorIdiom
 	SPEC "a page the server fails to render answers 500 and its cause is written to the server log"
+		IMPL "packages/ui-save-manager/src/serverSetup.ts::configureServerErrors"
+		IMPL "packages/ui-save-manager/src/serverSetup.spec.ts"
 	SPEC "Netlify deploys the migrated save manager with no change of its dashboard, version.json"
 		+ "included"
+		IMPL "packages/ui-save-manager/vite.config.ts::emitVersionDocument()"
+		IMPL "packages/ui-save-manager/e2e/version.e2e.ts"
 	SPEC "dependabot.yml ignores no version of solid-js nor of @solidjs/router"
+		IMPL ".github/dependabot.yml::bun-dependencies:"
 	SPEC "an override of package.json or an advisory the audit ignores that the migrated tree no"
 		+ "longer needs is removed"
+		IMPL "package.json::\"audit\": \"bun audit --audit-level=moderate\""
 		REF @LIMITATION.TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
 	SPEC "every entity, guard and document naming SolidStart states what replaces it, or is"
 		+ "archived where nothing does"
+		IMPL "packages/ui-save-manager/README.md::@solidjs/vite-plugin"
+		IMPL "fallow-coverage-gaps.toml::packages/ui-save-manager/src/Document.tsx"
 		REF @DECISION.TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
 		REF @DECISION.EachPageOfTheSaveManagerIsARoute
 		REF @DECISION.OneLoadSavePageLoadsTheFirstAndEveryNextSave

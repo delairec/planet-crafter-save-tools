@@ -245,11 +245,23 @@ DECISION UiSaveManagerHasOneUiErrorIdiom
 	SPEC "The failure notice is displayed under the button that produced it, never in the area of"
 		+ "the parse result"
 		IMPL "packages/ui-save-manager/src/components/MergeSection.tsx"
+	SPEC "A part of the page whose view model fails to load, the save identity and the players menu"
+		+ "included, displays the fixed sentence in its own place, the rest of the page staying"
+		+ "usable: a load settles into an outcome and never rejects into the page"
+		IMPL "packages/ui-save-manager/src/lib/settleLoad.ts::status: 'failed'"
+		IMPL "packages/ui-save-manager/src/components/structure/LoadedContent.tsx::sectionLoadingErrorMessage"
+		ENFORCED_BY "packages/ui-save-manager/src/lib/settleLoad.spec.ts"
+		ENFORCED_BY "packages/ui-save-manager/e2e/failed-load.e2e.ts"
+	REJECTED "A rejected view model caught by an error boundary around each part: the boundary also"
+		+ "hides the errors of the rendering, and the one that is forgotten lets the page be"
+		+ "replaced by the error of the framework"
 	REJECTED "Placing the failure notice where the validation messages go: off screen on a short"
 		+ "window, and read as a parse result"
 	REJECTED "A bare catch that logs nothing"
 	SOURCE "Review"
 		PR 58
+	SOURCE "Delivery of REFACTOR202: under Solid 2 a rejected view model replaces the whole page"
+		PR 309
 
 DECISION ADomainRuleIgnoresValidationVocabulary
 	STATUS archived
@@ -2208,6 +2220,9 @@ DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 		+ "element, and the SolidStart toolbar logo carries style attributes; owner ruling on the"
 		+ "shape of the allowance"
 		PR 203
+	SOURCE "Measured again on the production build under Solid 2 on 2026-12-26: a policy set by the"
+		+ "route rule replaces the one the middleware sets"
+		PR 309
 
 DECISION TheSiteCheckFetchesOnlyTheProductionSiteOrItsDeployPreviews
 	SPEC "check:site fetches a URL rebuilt from constants, never the --url= argument itself: the"
@@ -3319,7 +3334,7 @@ DECISION OneLoadSavePageLoadsTheFirstAndEveryNextSave
 	SPEC "the Overview page names the loaded save from the validated save, never from the file"
 		+ "chosen in the input"
 		IMPL "packages/ui-save-manager/src/providers/LoadedSaveProvider.tsx::const overviewPage ="
-			+ "createLoadedPage(validatedSave,"
+			+ "createLoadOutcome(validatedSave,"
 	REJECTED "the Overview page carrying the load section before a save is loaded, beside a Load"
 		+ "another save page: the same form at two addresses, and no entry of the menu marked"
 		+ "current before a save is loaded"

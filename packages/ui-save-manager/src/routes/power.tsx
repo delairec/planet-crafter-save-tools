@@ -21,7 +21,7 @@ export default function PowerPage() {
 
   return (
     <SavePage group={saveGroupTitle} page={powerPageTitle} subject={selectedPlanetName()}>
-      <SectionState title={powerSectionTitle} page={loadedSave.viewModels.powerPage}>
+      <SectionState title={powerSectionTitle} load={loadedSave.viewModels.powerPage}>
         {(powerPage) => (<>
           <SectionTitle testId="power-title" aside={
             <Show when={powerPage().planets.length}>

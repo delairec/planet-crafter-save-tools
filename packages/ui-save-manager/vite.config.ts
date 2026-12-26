@@ -38,7 +38,7 @@ export default defineConfig(({ command }) => ({
   },
   plugins: [
     solid({
-      start: { middleware: "./src/middleware.ts" },
+      start: { middleware: "./src/middleware.ts", serverSetup: "./src/serverSetup.ts" },
       ssr: true,
       extensions: [".jsx", ".tsx"]
     }),

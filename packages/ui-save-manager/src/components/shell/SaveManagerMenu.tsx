@@ -57,9 +57,7 @@ export default function SaveManagerMenu() {
             <a href={PAGE_PATHS.loadSavePath} data-testid="load-save-page-link">{resolveLoadSavePageTitle(loadedSave.isSaveLoaded())}</a>
           </MenuGroup>
           <Show when={loadedSave.isSaveLoaded()}>
-            <Show when={loadedSave.viewModels.saveIdentity()}>
-              {(saveIdentity) => <SaveIdentity saveIdentity={saveIdentity()} testId="save-identity"/>}
-            </Show>
+            <SaveIdentity load={loadedSave.viewModels.saveIdentity} testId="save-identity"/>
             <MenuGroup title={saveGroupTitle} testId="save-pages">
               <a href={PAGE_PATHS.overviewPath} data-testid="overview-page-link">{overviewPageTitle}</a>
               <a href={PAGE_PATHS.configurationPath} data-testid="configuration-page-link">{configurationPageTitle}</a>
@@ -67,9 +65,7 @@ export default function SaveManagerMenu() {
               <a href={PAGE_PATHS.terraformationPath} data-testid="terraformation-page-link">{terraformationPageTitle}</a>
             </MenuGroup>
             <MenuGroup title={playersGroupTitle} testId="players-pages">
-              <Show when={loadedSave.viewModels.playersMenu()}>
-                {(playersMenu) => <PlayersMenu playersMenu={playersMenu()}/>}
-              </Show>
+              <PlayersMenu load={loadedSave.viewModels.playersMenu}/>
               <button data-testid="more-players" onClick={() => navigate(PAGE_PATHS.playersPath)}>{seeMorePlayersButtonLabel}</button>
             </MenuGroup>
           </Show>
