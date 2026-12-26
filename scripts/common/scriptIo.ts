@@ -5,6 +5,7 @@ export interface ScriptIo {
   commandLineArguments: string[];
   scanFiles: (pattern: string) => AsyncIterable<string>;
   readText: (filePath: string) => Promise<string>;
+  writeText: (filePath: string, text: string) => Promise<void>;
   listTrackedFiles: () => string[];
   print: (line: string) => void;
   printError: (line: string) => void;
@@ -23,6 +24,9 @@ const PROCESS_IO: ScriptIo = {
   commandLineArguments: process.argv.slice(2),
   scanFiles: pattern => new Glob(pattern).scan({cwd: process.cwd()}),
   readText: filePath => Bun.file(filePath).text(),
+  writeText: async (filePath, text) => {
+    await Bun.write(filePath, text);
+  },
   listTrackedFiles,
   print: line => console.log(line),
   printError: line => console.error(line),

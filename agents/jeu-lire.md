@@ -26,6 +26,13 @@ Le jeu est installé par Steam (application `1284190`), dans une des bibliothèq
 4. **Chercher** par type et par membre (`grep -rn 'GetValue' <scratchpad>/decompiled/SpaceCraft/WorldUnitSystemTerraformation.cs`),
    ou par chaîne (`strings` sur l'assembly) pour une unité ou un libellé.
 
+## Savoir si une release demande une adaptation
+
+`bun run --silent detect:game-release` lit l'installation et les saves du poste et rend une ligne par écart : release
+non déclarée, champ de save ajouté, retiré ou retypé, saves rejetées par le validateur. **La tâche qui adapte le code à
+une release livre l'empreinte de ses champs** : `bun run detect:game-release --update-fingerprint` réécrit
+`scripts/game-release/saveFields.json`, dans la même pull request. Détail dans `docs/wiki/development.md`.
+
 ## Ce qui entre dans le dépôt
 
 Le fait lu, la release, la build, la date et le type ou le membre qui le porte, dans le `SOURCE` de l'entité qu'il
