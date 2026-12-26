@@ -76,12 +76,12 @@
     "node:validate": "node --import ./scripts/node/register.js packages/cli-validate/cli/validate-cli.js --platform=node"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.5.0",
     "ajv": "^8.20.0",
-    "bun": "1.4.4",
+    "bun": "1.5.0",
     "esbuild": "^0.28.2",
-    "fallow": "3.58.0",
-    "typescript": "^7.0.2"
+    "fallow": "3.59.1",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=23.6.0",
