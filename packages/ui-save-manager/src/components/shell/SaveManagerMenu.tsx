@@ -1,5 +1,5 @@
 import {createSignal, createUniqueId, Show} from 'solid-js';
-import {A, useNavigate} from '@solidjs/router';
+import {useNavigate} from '@solidjs/router';
 import ApplicationTitle from '~/components/shell/ApplicationTitle';
 import FoldableMenu from '~/components/shell/FoldableMenu';
 import MenuGroup from '~/components/shell/MenuGroup';
@@ -53,29 +53,25 @@ export default function SaveManagerMenu() {
       <FoldableMenu id={menuDialogId} isOpen={isMenuOpen()} onClose={closeTheMenu}>
         <nav class="menu-navigation" aria-label={menuLabel} data-testid="page-navigation" onClick={closeOnPageChoice}>
           <MenuGroup title={toolsGroupTitle} testId="tools-pages">
-            <A href={PAGE_PATHS.mergeTwoSavesPath} data-testid="merge-two-saves-page-link">{mergeTwoSavesPageTitle}</A>
-            <A href={PAGE_PATHS.loadSavePath} data-testid="load-save-page-link">{resolveLoadSavePageTitle(loadedSave.isSaveLoaded())}</A>
+            <a href={PAGE_PATHS.mergeTwoSavesPath} data-testid="merge-two-saves-page-link">{mergeTwoSavesPageTitle}</a>
+            <a href={PAGE_PATHS.loadSavePath} data-testid="load-save-page-link">{resolveLoadSavePageTitle(loadedSave.isSaveLoaded())}</a>
           </MenuGroup>
           <Show when={loadedSave.isSaveLoaded()}>
-            <Show when={loadedSave.viewModels.saveIdentity()}>
-              {(saveIdentity) => <SaveIdentity saveIdentity={saveIdentity()} testId="save-identity"/>}
-            </Show>
+            <SaveIdentity load={loadedSave.viewModels.saveIdentity} testId="save-identity"/>
             <MenuGroup title={saveGroupTitle} testId="save-pages">
-              <A href={PAGE_PATHS.overviewPath} end data-testid="overview-page-link">{overviewPageTitle}</A>
-              <A href={PAGE_PATHS.configurationPath} data-testid="configuration-page-link">{configurationPageTitle}</A>
-              <A href={PAGE_PATHS.powerPath} data-testid="power-page-link">{powerPageTitle}</A>
-              <A href={PAGE_PATHS.terraformationPath} data-testid="terraformation-page-link">{terraformationPageTitle}</A>
+              <a href={PAGE_PATHS.overviewPath} data-testid="overview-page-link">{overviewPageTitle}</a>
+              <a href={PAGE_PATHS.configurationPath} data-testid="configuration-page-link">{configurationPageTitle}</a>
+              <a href={PAGE_PATHS.powerPath} data-testid="power-page-link">{powerPageTitle}</a>
+              <a href={PAGE_PATHS.terraformationPath} data-testid="terraformation-page-link">{terraformationPageTitle}</a>
             </MenuGroup>
             <MenuGroup title={playersGroupTitle} testId="players-pages">
-              <Show when={loadedSave.viewModels.playersMenu()}>
-                {(playersMenu) => <PlayersMenu playersMenu={playersMenu()}/>}
-              </Show>
+              <PlayersMenu load={loadedSave.viewModels.playersMenu}/>
               <button data-testid="more-players" onClick={() => navigate(PAGE_PATHS.playersPath)}>{seeMorePlayersButtonLabel}</button>
             </MenuGroup>
           </Show>
         </nav>
       </FoldableMenu>
-      <button ref={menuButton} type="button" class="menu-button" aria-expanded={isMenuOpen()} aria-controls={menuDialogId}
+      <button ref={menuButton} type="button" class="menu-button" aria-expanded={isMenuOpen() ? 'true' : 'false'} aria-controls={menuDialogId}
               data-testid="menu-button" onClick={() => setIsMenuOpen(true)}>{menuButtonLabel}</button>
     </div>
   );

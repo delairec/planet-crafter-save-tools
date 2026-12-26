@@ -1,4 +1,5 @@
-import {createEffect, JSX, on} from 'solid-js';
+import {createEffect} from 'solid-js';
+import {type JSX} from '@solidjs/web';
 import {closeMenuButtonLabel, menuLabel} from '~/messages/shellMessages';
 
 interface FoldableMenuProps {
@@ -11,11 +12,11 @@ interface FoldableMenuProps {
 export default function FoldableMenu(props: FoldableMenuProps) {
   let closeButton!: HTMLButtonElement;
 
-  createEffect(on(() => props.isOpen, (isOpen) => {
+  createEffect(() => props.isOpen, (isOpen) => {
     if (isOpen) {
       closeButton.focus();
     }
-  }, {defer: true}));
+  }, {defer: true});
 
   function closeOnEscape(event: KeyboardEvent) {
     if (props.isOpen && event.key === 'Escape') {
@@ -24,7 +25,7 @@ export default function FoldableMenu(props: FoldableMenuProps) {
   }
 
   return (
-    <div id={props.id} class="menu-dialog" classList={{'menu-dialog-open': props.isOpen}}
+    <div id={props.id} class={['menu-dialog', {'menu-dialog-open': props.isOpen}]}
          role={props.isOpen ? 'dialog' : undefined} aria-modal={props.isOpen ? 'true' : undefined}
          aria-label={props.isOpen ? menuLabel : undefined} data-testid="menu-dialog" onKeyDown={closeOnEscape}>
       <button ref={closeButton} type="button" class="menu-close" data-testid="menu-close" onClick={() => props.onClose()}>

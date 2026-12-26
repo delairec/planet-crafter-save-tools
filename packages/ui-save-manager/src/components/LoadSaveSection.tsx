@@ -1,4 +1,4 @@
-import {createSignal, onCleanup, onMount, Show} from 'solid-js';
+import {createSignal, onCleanup, onSettled, Show} from 'solid-js';
 import {loadAndValidateSaveFileController} from 'core-mapping/validation/composition/compositionRoot';
 import {SaveValidationMessageViewModel} from 'core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel';
 import Spinner from '~/components/structure/Spinner';
@@ -39,7 +39,9 @@ export default function LoadSaveSection(props: LoadSaveSectionProps) {
   });
 
   const [isReady, setIsReady] = createSignal<boolean>(false);
-  onMount(() => setIsReady(true));
+  onSettled(() => {
+    setIsReady(true);
+  });
 
   const [file, setFile] = createSignal<File | null>(null);
   const [isLoading, setIsLoading] = createSignal<boolean>(false);

@@ -12,9 +12,9 @@ export default function EquipmentSlots(props: EquipmentSlotsProps) {
   const slotsId = createUniqueId();
 
   return (
-    <div class="player-section player-equipment" classList={{'player-equipment-unfolded': isUnfolded()}}>
+    <div class={['player-section player-equipment', {'player-equipment-unfolded': isUnfolded()}]}>
       <div class="player-section-caption player-equipment-caption" data-testid={`player-${props.index}-equipment-caption`}>{props.equipment.caption}</div>
-      <button type="button" class="player-equipment-toggle" aria-expanded={isUnfolded()} aria-controls={slotsId}
+      <button type="button" class="player-equipment-toggle" aria-expanded={isUnfolded() ? 'true' : 'false'} aria-controls={slotsId}
               data-testid={`player-${props.index}-show-equipment`} onClick={() => setIsUnfolded((unfolded) => !unfolded)}>
         {props.equipment.caption}
       </button>

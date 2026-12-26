@@ -1,7 +1,8 @@
-import {Router, RouteSectionProps, useMatch} from "@solidjs/router";
-import {FileRoutes} from "@solidjs/start/router";
+import {createRouter, intentPreload, RouteSectionProps, useMatch} from "@solidjs/router";
+import {fileRoutes} from "@solidjs/router/fs";
+import {pageRoutes} from "virtual:file-routes";
 import "./app.css";
-import {Component, Show, Suspense} from "solid-js";
+import {Component, Loading, Show} from "solid-js";
 import {appName, resolveVersionLabel} from "~/messages/appMessages";
 import HomeDisclaimer from "~/components/HomeDisclaimer";
 import ApplicationTitle from "~/components/shell/ApplicationTitle";
@@ -12,6 +13,8 @@ import {version} from "../package.json";
 import {LoadedSaveProvider} from "~/providers/LoadedSaveProvider.tsx";
 import {MergedSavesProvider} from "~/providers/MergedSavesProvider.tsx";
 import {PowerDisplayFormProvider} from "~/providers/PowerDisplayFormProvider.tsx";
+
+const Router = createRouter({routes: fileRoutes(pageRoutes), preloadLinks: intentPreload()});
 
 const Layout: Component<RouteSectionProps> = (props) => {
   preventDropOutsideAreas();
@@ -24,15 +27,15 @@ const Layout: Component<RouteSectionProps> = (props) => {
           <ApplicationTitle class="text-center drop-shadow-engraved">{appName}</ApplicationTitle>
         </header>
       </Show>
-      <div class="container rounded-lg shell" classList={{"shell-without-menu": !!isHomePage()}}>
+      <div class={["container rounded-lg shell", {"shell-without-menu": !!isHomePage()}]}>
         <Show when={!isHomePage()}>
           <SaveManagerMenu/>
         </Show>
         <main class="shell-page">
           <HomeDisclaimer/>
-          <Suspense>
+          <Loading>
             {props.children}
-          </Suspense>
+          </Loading>
         </main>
       </div>
       <footer class="application-version" data-testid="application-version">
@@ -44,14 +47,14 @@ const Layout: Component<RouteSectionProps> = (props) => {
 
 export default function App() {
   return (
-    <Suspense>
+    <Loading>
       <MergedSavesProvider>
         <PowerDisplayFormProvider>
-          <Router root={Layout}>
-            <FileRoutes/>
+          <Router>
+            {(props) => <Layout {...props}/>}
           </Router>
         </PowerDisplayFormProvider>
       </MergedSavesProvider>
-    </Suspense>
+    </Loading>
   );
 }

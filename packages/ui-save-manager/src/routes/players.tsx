@@ -13,7 +13,7 @@ export default function PlayersPage() {
 
   return (
     <SavePage group={playersGroupTitle} page={playersPageTitle}>
-      <SectionState title={playersSectionTitle} resource={loadedSave.viewModels.playersPage}>
+      <SectionState title={playersSectionTitle} load={loadedSave.viewModels.playersPage}>
         {(playersPage) => (<>
           <SectionTitle testId="players-title">{playersSectionTitle}</SectionTitle>
           <Show when={playersPage().playerCountHint}>

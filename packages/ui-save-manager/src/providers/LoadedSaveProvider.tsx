@@ -1,14 +1,15 @@
-import {Accessor, createContext, createResource, createSignal, JSX, Resource} from "solid-js";
+import {Accessor, createContext, createMemo, createSignal} from "solid-js";
+import {type JSX} from "@solidjs/web";
 import {SaveValidationMessageViewModel} from "core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel";
 import {
   loadConfigurationPageController,
+  loadOverviewPageController,
   loadPowerPageController,
   loadPlayersMenuController,
   loadSaveIdentityController,
   loadTerraformationPageController,
   loadPlayersPageController
 } from "core-mapping/display/composition/compositionRoot";
-import {loadOverviewPageController} from "core-mapping/display/composition/compositionRoot";
 import {OverviewPageViewModel} from "core-mapping/display/presentation/viewModels/OverviewPageViewModel";
 import {ConfigurationPageViewModel} from "core-mapping/display/presentation/viewModels/ConfigurationPageViewModel";
 import {PowerPageViewModel} from "core-mapping/display/presentation/viewModels/PowerPageViewModel";
@@ -16,15 +17,16 @@ import {TerraformationPageViewModel} from "core-mapping/display/presentation/vie
 import {PlayersPageViewModel} from "core-mapping/display/presentation/viewModels/PlayersPageViewModel";
 import {SaveIdentityViewModel} from "core-mapping/display/presentation/viewModels/SaveIdentityViewModel";
 import {PlayersMenuViewModel} from "core-mapping/display/presentation/viewModels/PlayersMenuViewModel";
+import {LoadOutcome, settleLoad} from "~/lib/settleLoad";
 
 export interface LoadedSaveViewModels {
-  configurationPage: Resource<ConfigurationPageViewModel>;
-  powerPage: Resource<PowerPageViewModel>;
-  terraformationPage: Resource<TerraformationPageViewModel>;
-  playersPage: Resource<PlayersPageViewModel>;
-  saveIdentity: Resource<SaveIdentityViewModel>;
-  playersMenu: Resource<PlayersMenuViewModel>;
-  overviewPage: Resource<OverviewPageViewModel>;
+  configurationPage: Accessor<LoadOutcome<ConfigurationPageViewModel> | undefined>;
+  powerPage: Accessor<LoadOutcome<PowerPageViewModel> | undefined>;
+  terraformationPage: Accessor<LoadOutcome<TerraformationPageViewModel> | undefined>;
+  playersPage: Accessor<LoadOutcome<PlayersPageViewModel> | undefined>;
+  saveIdentity: Accessor<LoadOutcome<SaveIdentityViewModel> | undefined>;
+  playersMenu: Accessor<LoadOutcome<PlayersMenuViewModel> | undefined>;
+  overviewPage: Accessor<LoadOutcome<OverviewPageViewModel> | undefined>;
 }
 export interface ValidatedSave {
   content: string;
@@ -48,24 +50,28 @@ interface LoadedSaveProviderProps {
   children: JSX.Element;
 }
 
+function createLoadOutcome<ViewModel>(
+  validatedSave: Accessor<ValidatedSave | null>,
+  load: (save: ValidatedSave) => Promise<ViewModel>
+): Accessor<LoadOutcome<ViewModel> | undefined> {
+  return createMemo(() => {
+    const save = validatedSave();
+    return save ? settleLoad(load(save)) : undefined;
+  });
+}
+
 export function LoadedSaveProvider(props: LoadedSaveProviderProps) {
   const [validatedSave, setValidatedSave] = createSignal<ValidatedSave | null>(null);
   const validatedContent = () => validatedSave()?.content ?? null;
 
-  const [configurationPage] = createResource(validatedContent,
-    (content) => loadConfigurationPageController.loadConfigurationPage(content));
-  const [powerPage] = createResource(validatedContent,
-    (content) => loadPowerPageController.loadPowerPage(content));
-  const [terraformationPage] = createResource(validatedContent,
-    (content) => loadTerraformationPageController.loadTerraformationPage(content));
-  const [playersPage] = createResource(validatedContent,
-    (content) => loadPlayersPageController.loadPlayersPage(content));
-  const [saveIdentity] = createResource(validatedSave,
-    ({content, fileName}) => loadSaveIdentityController.loadSaveIdentity(content, fileName));
-  const [playersMenu] = createResource(validatedContent,
-    (content) => loadPlayersMenuController.loadPlayersMenu(content));
-  const [overviewPage] = createResource(validatedSave,
-    ({content, fileName, fileSize}) => loadOverviewPageController.loadOverviewPage({content, fileName, fileSize}));
+  const configurationPage = createLoadOutcome(validatedSave, ({content}) => loadConfigurationPageController.loadConfigurationPage(content));
+  const powerPage = createLoadOutcome(validatedSave, ({content}) => loadPowerPageController.loadPowerPage(content));
+  const terraformationPage = createLoadOutcome(validatedSave, ({content}) => loadTerraformationPageController.loadTerraformationPage(content));
+  const playersPage = createLoadOutcome(validatedSave, ({content}) => loadPlayersPageController.loadPlayersPage(content));
+  const overviewPage = createLoadOutcome(validatedSave, ({content, fileName, fileSize}) =>
+    loadOverviewPageController.loadOverviewPage({content, fileName, fileSize}));
+  const saveIdentity = createLoadOutcome(validatedSave, ({content, fileName}) => loadSaveIdentityController.loadSaveIdentity(content, fileName));
+  const playersMenu = createLoadOutcome(validatedSave, ({content}) => loadPlayersMenuController.loadPlayersMenu(content));
 
   const loadedSave: LoadedSave = {
     validatedSave,
@@ -78,5 +84,5 @@ export function LoadedSaveProvider(props: LoadedSaveProviderProps) {
     }
   };
 
-  return <LoadedSaveContext.Provider value={loadedSave}>{props.children}</LoadedSaveContext.Provider>;
+  return <LoadedSaveContext value={loadedSave}>{props.children}</LoadedSaveContext>;
 }

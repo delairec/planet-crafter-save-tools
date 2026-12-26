@@ -13,7 +13,7 @@ export default function ConfigurationPage() {
 
   return (
     <SavePage group={saveGroupTitle} page={configurationPageTitle}>
-      <SectionState title={configurationPageTitle} resource={loadedSave.viewModels.configurationPage}>
+      <SectionState title={configurationPageTitle} load={loadedSave.viewModels.configurationPage}>
         {(configurationPage) => (<>
           <SectionTitle testId="configuration-title">{configurationPageTitle}</SectionTitle>
           <div class="configuration-cards">

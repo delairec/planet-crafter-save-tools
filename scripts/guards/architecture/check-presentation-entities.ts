@@ -5,7 +5,7 @@ import {readImportSpecifiers} from '../common/importSpecifiers.ts';
 import {isMisplacedAtPresentationRoot} from './isMisplacedAtPresentationRoot.ts';
 
 const SOURCE_FILES_PATTERN = 'packages/*/**/*.{js,ts,tsx}';
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 const PRESENTER_FILE = /(?:^|\/)presentation\/(?:.*\/)?[^/]*Presenter(?:\.spec)?\.(?:ts|js|tsx)$/;
 const MAPPER_FOLDER = /(?:^|\/)presentation\/mappers\//;
 

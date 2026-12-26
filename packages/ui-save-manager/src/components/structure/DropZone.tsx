@@ -1,4 +1,5 @@
-import {createSignal, JSX, Show} from 'solid-js';
+import {createSignal, Show} from 'solid-js';
+import {type JSX} from '@solidjs/web';
 import {resolveNotJsonFileMessage} from '~/messages/dropZoneMessages';
 
 interface DropZoneProps {
@@ -65,8 +66,7 @@ export default function DropZone(props: DropZoneProps) {
 
   return (
     <div role="group" aria-label={props.label} data-testid={props.testId}
-         class={`drop-zone ${props.class ?? ''}`}
-         classList={{'drop-zone-active': dragEnterDepth() > 0, 'drop-zone-holds-a-file': props.holdsAFile}}
+         class={['drop-zone', props.class, {'drop-zone-active': dragEnterDepth() > 0, 'drop-zone-holds-a-file': props.holdsAFile}]}
          onDragEnter={handleDragEnter}
          onDragLeave={() => setDragEnterDepth((depth) => Math.max(depth - 1, 0))}
          onDragOver={handleDragOver}

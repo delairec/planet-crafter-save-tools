@@ -11,11 +11,11 @@ describe('isSolidComponentFile', () => {
     it('should recognise it wherever that component sits', () => {
       // Act
       const isNestedComponent = isSolidComponentFile('packages/ui-save-manager/src/components/structure/FieldsGroup.tsx');
-      const isServerEntry = isSolidComponentFile('packages/ui-save-manager/src/entry-server.tsx');
+      const isDocument = isSolidComponentFile('packages/ui-save-manager/src/Document.tsx');
 
       // Assert
       expect(isNestedComponent).toBe(true);
-      expect(isServerEntry).toBe(true);
+      expect(isDocument).toBe(true);
     });
   });
 
@@ -114,7 +114,7 @@ describe('findIdiomViolations', () => {
   describe('When an anonymous arrow destructures the props of a component slot', () => {
     it('should report nothing, the accepted limit of a line reading being that it cannot tell that arrow from a callback', () => {
       // Arrange
-      const source = '    document={({assets, children, scripts}) => (';
+      const source = '    row={({label, children}) => (';
 
       // Act
       const violations = findIdiomViolations(source);
@@ -144,7 +144,7 @@ describe('findIdiomViolations', () => {
   describe('When a non-null assertion applies to something other than an accessor call', () => {
     it('should report nothing', () => {
       // Arrange
-      const source = 'mount(() => <StartClient />, document.getElementById("app")!);';
+      const source = 'hydrate(() => <App />, document.getElementById("app")!);';
 
       // Act
       const violations = findIdiomViolations(source);

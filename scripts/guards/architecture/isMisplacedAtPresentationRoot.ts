@@ -1,5 +1,5 @@
 const CORE_PRESENTATION_ROOT_FILE = /^packages\/core-[^/]+\/(?:.*\/)?presentation\/([^/]+)$/;
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 const PRESENTER_FILE_NAME = /Presenter(?:\.spec)?\.(?:ts|js|tsx)$/;
 
 export function isMisplacedAtPresentationRoot(filePath: string): boolean {

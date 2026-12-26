@@ -49,13 +49,5 @@ updates:
       bun-dependencies:
         patterns:
           - "*"
-    # Solid 2 is a migration, not an update: it leaves out @solidjs/start, which requires
-    # solid-js 1 and @solidjs/router below 2, so a group carrying either major fails the build.
-    # Lifted by @TASK.REFACTOR202, which migrates the save manager.
-    ignore:
-      - dependency-name: "solid-js"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@solidjs/router"
-        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: "chore(deps)"

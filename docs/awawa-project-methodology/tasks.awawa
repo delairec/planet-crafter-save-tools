@@ -2764,15 +2764,22 @@ TASK FEAT189
 		PR 263
 
 TASK CHORE191
-	TITLE "Stop ignoring GHSA-vfj7-8cjw-p6xm in the audit script once braces publishes a fix"
-	STATUS draft
-	DESC "due when braces publishes a version patching GHSA-vfj7-8cjw-p6xm"
+	TITLE "Stop ignoring GHSA-vfj7-8cjw-p6xm in the audit script"
+	STATUS implemented
+	DELIVERED_BY 309
 	SPEC "the audit script of the root package.json ignores no advisory and bun run audit exits 0"
-	SPEC "bun.lock resolves braces to a version outside the range GHSA-vfj7-8cjw-p6xm affects"
+		IMPL "package.json::\"audit\": \"bun audit --audit-level=moderate\""
+	SPEC "no advisory in force affects the version of braces bun.lock resolves"
+		IMPL ".github/workflows/dependencies.yml::bun run audit"
+	RATIONALE "No patched version of braces was needed: GHSA-vfj7-8cjw-p6xm was withdrawn on"
+		+ "2026-10-23, and braces 3.0.3 stays installed"
 	SOURCE "The owner ruling on 2026-10-03 that the ignore of the advisory is a limitation with an"
 		+ "until; upstream fix read open on 2026-10-03"
 		PR 265
 		REF @URL.BracesNestedPatternFix
+	SOURCE "Withdrawal of the advisory read on 2026-12-26; owner ruling of the same day that the"
+		+ "task is delivered, not without object"
+		PR 309
 
 TASK FEAT190
 	TITLE "Show the toxicity gauge on the player card"
@@ -3334,28 +3341,46 @@ TASK CHORE201
 
 TASK REFACTOR202
 	TITLE "Migrate the save manager to Solid 2, without SolidStart, server rendering kept"
-	STATUS todo
+	STATUS implemented
+	DELIVERED_BY 309
 	SPEC "ui-save-manager resolves solid-js, @solidjs/web and @solidjs/router to version 2, and"
 		+ "neither its manifest nor bun.lock holds @solidjs/start"
+		IMPL "packages/ui-save-manager/package.json::\"solid-js\": \"^2.0.5\""
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/web\": \"^2.0.5\""
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/router\": \"^2.0.1\""
 	SPEC "the server still renders the pages: each address answers the status, the redirect and the"
 		+ "text it answers before the migration, compared on the Netlify preview with the live site"
+		IMPL "packages/ui-save-manager/vite.config.ts::ssr: true"
 	SPEC "every UI scenario passes on the three engines with no scenario file changed"
+		IMPL ".github/workflows/ui-tests.yml::bun run test:ui"
 	SPEC "the document keeps the content security policy and the headers of the site, its inline"
 		+ "scripts allowed by a nonce drawn for that document alone"
+		IMPL "packages/ui-save-manager/src/middleware.ts::event.nonce = nonce;"
+		IMPL "packages/ui-save-manager/e2e/security.e2e.ts"
 		REF @DECISION.TheSiteHeadersReachTheDocumentThroughTheServer
 	SPEC "a save identity or a players menu that fails to load shows the fixed sentence of the"
 		+ "package messages in its own place, the rest of the page staying usable, and logs the"
 		+ "technical detail"
+		IMPL "packages/ui-save-manager/src/components/structure/LoadedContent.tsx::sectionLoadingErrorMessage"
+		IMPL "packages/ui-save-manager/e2e/failed-load.e2e.ts"
 		REF @DECISION.UiSaveManagerHasOneUiErrorIdiom
 	SPEC "a page the server fails to render answers 500 and its cause is written to the server log"
+		IMPL "packages/ui-save-manager/src/serverSetup.ts::configureServerErrors"
+		IMPL "packages/ui-save-manager/src/serverSetup.spec.ts"
 	SPEC "Netlify deploys the migrated save manager with no change of its dashboard, version.json"
 		+ "included"
+		IMPL "packages/ui-save-manager/vite.config.ts::emitVersionDocument()"
+		IMPL "packages/ui-save-manager/e2e/version.e2e.ts"
 	SPEC "dependabot.yml ignores no version of solid-js nor of @solidjs/router"
+		IMPL ".github/dependabot.yml::bun-dependencies:"
 	SPEC "an override of package.json or an advisory the audit ignores that the migrated tree no"
 		+ "longer needs is removed"
+		IMPL "package.json::\"audit\": \"bun audit --audit-level=moderate\""
 		REF @LIMITATION.TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
 	SPEC "every entity, guard and document naming SolidStart states what replaces it, or is"
 		+ "archived where nothing does"
+		IMPL "packages/ui-save-manager/README.md::@solidjs/vite-plugin"
+		IMPL "fallow-coverage-gaps.toml::packages/ui-save-manager/src/Document.tsx"
 		REF @DECISION.TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
 		REF @DECISION.EachPageOfTheSaveManagerIsARoute
 		REF @DECISION.OneLoadSavePageLoadsTheFirstAndEveryNextSave
@@ -3411,3 +3436,25 @@ TASK FIX203
 		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
 		+ "JsonableWorldObject saves no energy"
 		REF @GAME_RELEASE.2.210
+
+TASK FIX204
+	TITLE "Answer 404, uncached, for an unknown address under the asset folder"
+	STATUS draft
+	DESC "refine with the owner first: whether the other unknown addresses, which show the Not"
+		+ "Found page with 200, answer 404 as well"
+	SPEC "on the Netlify preview, an address under /assets/ that names no file of the build answers"
+		+ "404, with no Cache-Control that lets a browser or a proxy keep it"
+	SPEC "a file of the build under /assets/ keeps the status, the type and the one-year immutable"
+		+ "cache it has today"
+	RATIONALE "The server renders the Not Found page for such an address and answers it with the"
+		+ "status and the cache of a real asset. A browser that asks for a script an earlier"
+		+ "deployment served receives a page instead, and may keep it for a year under that"
+		+ "address. No header rule of the repository sets that cache, so its origin is the first"
+		+ "thing to find"
+	SOURCE "Measured on 2026-12-26: a missing script answers 200, text/html,"
+		+ "public,max-age=31536000,immutable, under /_build/assets/ on the live site and under"
+		+ "/assets/ on the preview of the Solid 2 migration; the same name outside the asset folder"
+		+ "answers 200 with no-cache"
+		PR 309
+	SOURCE "Owner ruling of 2026-12-26: the defect predates the migration and is a task of its own"
+		PR 309

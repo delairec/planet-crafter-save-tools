@@ -15,13 +15,13 @@ export default function TerraformationPage() {
   const loadedSave = useLoadedSave();
   const [selectedPlanetIndex, setSelectedPlanetIndex] = createSignal(0);
   const selectedPlanetName = () => {
-    const terraformationPage = loadedSave.viewModels.terraformationPage;
-    return terraformationPage.state === 'ready' ? terraformationPage().planets[selectedPlanetIndex()]?.planetName : undefined;
+    const terraformationPage = loadedSave.viewModels.terraformationPage();
+    return terraformationPage?.status === 'ready' ? terraformationPage.viewModel.planets[selectedPlanetIndex()]?.planetName : undefined;
   };
 
   return (
     <SavePage group={saveGroupTitle} page={terraformationPageTitle} subject={selectedPlanetName()}>
-      <SectionState title={terraformationSectionTitle} resource={loadedSave.viewModels.terraformationPage}>
+      <SectionState title={terraformationSectionTitle} load={loadedSave.viewModels.terraformationPage}>
         {(terraformationPage) => (<>
           <SectionTitle testId="terraformation-title" aside={
             <Show when={terraformationPage().planets.length}>

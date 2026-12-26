@@ -1,4 +1,5 @@
-import {createUniqueId, JSX} from 'solid-js';
+import {createUniqueId} from 'solid-js';
+import {type JSX} from '@solidjs/web';
 
 interface MenuGroupProps {
   title: string;

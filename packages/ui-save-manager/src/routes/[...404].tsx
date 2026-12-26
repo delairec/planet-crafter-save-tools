@@ -1,4 +1,3 @@
-import {A} from "@solidjs/router";
 import {
   notFoundRouteBackHomeIcon,
   notFoundRouteBackHomeLabel,
@@ -15,7 +14,7 @@ export default function NotFound() {
         {notFoundRouteStatusCode}&nbsp;
         <span class="uppercase middle text-lg" data-testid="not-found-title">{notFoundRouteTitle}</span>
       </p>
-      <A href={PAGE_PATHS.homePath} data-testid="home-page-link"><Icon content={notFoundRouteBackHomeIcon}/> {notFoundRouteBackHomeLabel}</A>
+      <a href={PAGE_PATHS.homePath} data-testid="home-page-link"><Icon content={notFoundRouteBackHomeIcon}/> {notFoundRouteBackHomeLabel}</a>
     </div>
   );
 }

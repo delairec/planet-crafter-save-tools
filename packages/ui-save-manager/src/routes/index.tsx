@@ -1,4 +1,3 @@
-import {A} from '@solidjs/router';
 import {Show} from 'solid-js';
 import SaveIdentity from '~/components/shell/SaveIdentity';
 import IconButton from '~/components/structure/IconButton';
@@ -37,17 +36,15 @@ export default function HomePage() {
           <p class="home-message-body" data-testid="home-page-description">{homeMessageBody}</p>
           <div class="home-message-actions">
             <p class="home-page-links">
-              <A href={PAGE_PATHS.mergeTwoSavesPath} class="button-link" data-testid="home-merge-two-saves-page-link">{mergeTwoSavesPageTitle}</A>
-              <A href={PAGE_PATHS.loadSavePath} class="button-link" data-testid="home-load-save-page-link">{resolveLoadSavePageTitle(loadedSave.isSaveLoaded())}</A>
+              <a href={PAGE_PATHS.mergeTwoSavesPath} class="button-link" data-testid="home-merge-two-saves-page-link">{mergeTwoSavesPageTitle}</a>
+              <a href={PAGE_PATHS.loadSavePath} class="button-link" data-testid="home-load-save-page-link">{resolveLoadSavePageTitle(loadedSave.isSaveLoaded())}</a>
             </p>
-            <Show when={loadedSave.isSaveLoaded() && loadedSave.viewModels.saveIdentity()}>
-              {(saveIdentity) => (
-                <SaveIdentity saveIdentity={saveIdentity()} testId="home-loaded-save">
-                  <IconButton class="home-unload-save" icon={crossIcon} label={unloadSaveButtonLabel} testId="unload-save"
-                              onClick={loadedSave.unloadSave} disabled={false}/>
-                  <A href={PAGE_PATHS.overviewPath} class="button-link button-link-neon-pink" data-testid="home-overview-link">{openOverviewLinkLabel}</A>
-                </SaveIdentity>
-              )}
+            <Show when={loadedSave.isSaveLoaded()}>
+              <SaveIdentity load={loadedSave.viewModels.saveIdentity} testId="home-loaded-save">
+                <IconButton class="home-unload-save" icon={crossIcon} label={unloadSaveButtonLabel} testId="unload-save"
+                            onClick={loadedSave.unloadSave} disabled={false}/>
+                <a href={PAGE_PATHS.overviewPath} class="button-link button-link-neon-pink" data-testid="home-overview-link">{openOverviewLinkLabel}</a>
+              </SaveIdentity>
             </Show>
           </div>
           <p class="home-message-body" data-testid="home-message-closing">{homeMessageClosing}</p>

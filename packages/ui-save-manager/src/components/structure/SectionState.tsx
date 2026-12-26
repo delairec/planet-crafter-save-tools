@@ -1,9 +1,12 @@
-import {Accessor, createEffect, JSX, Resource, Show} from "solid-js";
+import {Accessor, Loading, Show} from "solid-js";
+import {type JSX} from "@solidjs/web";
 import {SaveValidationMessageViewModel} from "core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel";
+import {LoadOutcome} from "~/lib/settleLoad";
+import LoadedContent from "~/components/structure/LoadedContent";
 import Spinner from "~/components/structure/Spinner";
 import SectionTitle from "~/components/structure/SectionTitle";
 import ValidationMessagesList from "~/components/validation/ValidationMessagesList";
-import {sectionLoadingErrorMessage, sectionUnreadableLinesTitle} from "~/messages/sectionStateMessages";
+import {sectionUnreadableLinesTitle} from "~/messages/sectionStateMessages";
 
 interface SectionViewModel {
   unreadableLines?: SaveValidationMessageViewModel[];
@@ -11,7 +14,7 @@ interface SectionViewModel {
 
 interface SectionStateProps<ViewModel extends SectionViewModel> {
   title: string;
-  resource: Resource<ViewModel>;
+  load: Accessor<LoadOutcome<ViewModel> | undefined>;
   children: (viewModel: Accessor<ViewModel>) => JSX.Element;
 }
 
@@ -20,29 +23,21 @@ function findUnreadableLines(viewModel: SectionViewModel): SaveValidationMessage
 }
 
 export default function SectionState<ViewModel extends SectionViewModel>(props: SectionStateProps<ViewModel>) {
-  createEffect(() => {
-    if (props.resource.error) {
-      console.error(props.resource.error);
-    }
-  });
-
   return (
-    <Show when={!props.resource.loading} fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><Spinner/></>}>
-      <Show when={!props.resource.error}
-            fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><p class="message-group-title text-color-danger">{sectionLoadingErrorMessage}</p></>}>
-        <Show when={props.resource()}>
-          {(viewModel) => (
-            <Show when={findUnreadableLines(viewModel())}
-                  fallback={props.children(viewModel)}>
-              {(unreadableLines) => <>
-                <SectionTitle testId="section-state-title">{props.title}</SectionTitle>
-                <ValidationMessagesList title={sectionUnreadableLinesTitle} severity="danger"
-                                        messages={unreadableLines()} testId="section-unreadable-lines"/>
-              </>}
-            </Show>
-          )}
-        </Show>
-      </Show>
-    </Show>
+    <Loading fallback={<><SectionTitle testId="section-state-title">{props.title}</SectionTitle><Spinner/></>}>
+      <LoadedContent load={props.load} failureTestId="section-failure"
+                     heading={<SectionTitle testId="section-state-title">{props.title}</SectionTitle>}>
+        {(viewModel) => (
+          <Show when={findUnreadableLines(viewModel())}
+                fallback={props.children(viewModel)}>
+            {(unreadableLines) => <>
+              <SectionTitle testId="section-state-title">{props.title}</SectionTitle>
+              <ValidationMessagesList title={sectionUnreadableLinesTitle} severity="danger"
+                                      messages={unreadableLines()} testId="section-unreadable-lines"/>
+            </>}
+          </Show>
+        )}
+      </LoadedContent>
+    </Loading>
   );
 }

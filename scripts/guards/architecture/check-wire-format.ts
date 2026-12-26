@@ -2,7 +2,7 @@ import {runAsEntryPoint, type ScriptIo} from '../../common/scriptIo.ts';
 import {reportViolations} from '../common/specSources.ts';
 
 const SOURCE_FILES_PATTERN = 'packages/*/**/*.{js,ts,tsx}';
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 const DOMAIN_FILE = /^packages\/core-[^/]+\/(?:.*\/)?domain\//;
 
 const WIRE_ABBREVIATIONS = ['gId', 'liId', 'woIds', 'siIds', 'linkedWo'];

@@ -3,7 +3,7 @@ import {reportViolations} from '../common/specSources.ts';
 
 const MANIFEST_FILES_PATTERN = 'packages/*/package.json';
 const SOURCE_FILES_PATTERN = 'packages/*/**/*.{js,ts,tsx}';
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 
 const FROM_SPECIFIER_PATTERN = /\bfrom\s+['"]([^'"]+)['"]/g;
 const DYNAMIC_IMPORT_SPECIFIER_PATTERN = /\bimport\(\s*['"]([^'"]+)['"]\s*\)/g;

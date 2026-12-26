@@ -1,4 +1,5 @@
-import {Accessor, createContext, createSignal, JSX} from "solid-js";
+import {Accessor, createContext, createSignal} from "solid-js";
+import {type JSX} from "@solidjs/web";
 
 export type PowerDisplayForm = 'bars' | 'share' | 'table';
 
@@ -21,5 +22,5 @@ export function PowerDisplayFormProvider(props: PowerDisplayFormProviderProps) {
     chooseForm: (chosenForm) => setForm(chosenForm)
   };
 
-  return <PowerDisplayFormContext.Provider value={displayFormChoice}>{props.children}</PowerDisplayFormContext.Provider>;
+  return <PowerDisplayFormContext value={displayFormChoice}>{props.children}</PowerDisplayFormContext>;
 }

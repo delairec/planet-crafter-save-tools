@@ -6,7 +6,7 @@ const PACKAGE_FILE = /^packages\/[^/]+\//;
 const SCRIPT_EXTENSION = /\.(?:jsx?|tsx?|[cm][jt]s)$/;
 const SPEC_OR_TEST_FILE = /\.(?:spec|test)\.[^/]+$/;
 const TEST_SUPPORT_DIRECTORY = /(?:^|\/)(?:e2e|testing)\//;
-const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output|\.vinxi)\//;
+const GENERATED_DIRECTORY = /(?:^|\/)(?:node_modules|dist|build|coverage|\.output)\//;
 
 const COMMENT_OR_STRING_LITERAL = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\[\s\S]|[^`\\])*`/g;
 const MASKED_CHARACTER = /[^\n]/g;
