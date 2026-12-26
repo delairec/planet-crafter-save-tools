@@ -2045,6 +2045,8 @@ DECISION ATaskBranchRunsTheAcceptanceListOfTheWorktreeInstructions
 	SOURCE "Owner ruling of 2026-09-30 while T91 was delivered: the UI tests and fallow are left to"
 		+ "the CI, the general rule going to the instructions corpus"
 		PR 237
+	SOURCE "Extended to the recipes brigade runs, on delivery of T198"
+		PR 312
 
 DECISION ACallerReachesASaveSectionThroughASharedFunction
 	REJECTED "A read-only accessor plus a caller-side split/join to write a section back: every"
@@ -2369,6 +2371,7 @@ DECISION AMilestoneIsPlannedOnMasterAndReachedOnceMerged
 		PR 222
 	SOURCE "Owner rulings, 2026-12-21, refining T198: MILESTONE replaces WAVE, and the corpus"
 		+ "adapts to brigade"
+		PR 312
 		REF @TASK.T198
 
 DECISION AChangelogEntryListsOnlyUserFacingCommits

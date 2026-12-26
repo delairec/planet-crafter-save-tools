@@ -6,11 +6,11 @@ copie ici : ce fichier ne dit que ce qui est propre à ce projet.
 
 ## Ce que brigade porte, ce qui reste à une session
 
-| brigade porte                                                                          | Une session porte                                                                       |
-|----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|
-| la branche et le worktree d'une tâche `todo`, sa pull request, sa promotion            | écrire et raffiner une tâche, la passer `todo` par une pull request que tu fusionnes    |
-| la branche d'un milestone `active`, la fusion des pull requests de ses tâches dans elle | planifier un milestone, le passer `planned` → `active` par une pull request             |
-| la revue de ces pull requests, leurs corrections, leur rebase                          | `/awawa-pr-review` et `/awawa-usage-report` sur une pull request que tu nommes          |
+| brigade porte                                                                           | Une session porte                                                                                |
+|-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| la branche et le worktree d'une tâche `todo`, sa pull request, sa promotion             | écrire et raffiner une tâche, la passer `todo` par une pull request que tu fusionnes             |
+| la branche d'un milestone `active`, la fusion des pull requests de ses tâches dans elle | planifier un milestone, le passer `planned` → `active` par une pull request                      |
+| la revue de ces pull requests, leurs corrections, leur rebase                           | `/awawa-pr-review` et `/awawa-usage-report` sur une pull request que tu nommes                   |
 | la pull request d'un milestone vers `master`, dont le commit `STATUS reached`           | la passe de nettoyage, une release, une pull request de Dependabot, tout ce qui n'a pas de tâche |
 
 La fusion dans `master` reste au propriétaire dans tous les cas. Une session ne livre une tâche `todo` que si brigade ne
@@ -26,9 +26,9 @@ suit sa fusion. Avant de la passer `todo` :
 
 ## Enregistrer le projet
 
-**D'abord, verrouiller les worktrees à garder** (`git worktree lock <chemin>`) : même projet en pause, chaque tick retire
-les branches locales dont la pull request est fusionnée ou fermée, avec leur worktree propre, fichiers ignorés par git
-compris.
+**D'abord, verrouiller les worktrees à garder** (`git worktree lock <chemin>`) : même projet en pause, chaque tick
+retire les branches locales dont la pull request est fusionnée ou fermée, avec leur worktree propre, fichiers ignorés
+par git compris.
 
 Puis, une fois, par le propriétaire, depuis le checkout principal, à jour de `master` :
 
