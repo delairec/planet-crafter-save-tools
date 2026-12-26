@@ -3333,32 +3333,81 @@ TASK CHORE201
 	DELIVERED_BY 300
 
 TASK REFACTOR202
-	TITLE "Migrate the save manager to Solid 2, without SolidStart"
-	STATUS draft
-	DESC "refine with the owner first: the server rendering kept or dropped, what replaces nitro on"
-		+ "Netlify, one pull request or several"
-	SPEC "ui-save-manager resolves solid-js and @solidjs/router to version 2, and neither its"
-		+ "manifest nor bun.lock holds @solidjs/start"
-	SPEC "every page of the save manager keeps its address, its content and its behaviour: the UI"
-		+ "scenarios pass with no expectation changed"
+	TITLE "Migrate the save manager to Solid 2, without SolidStart, server rendering kept"
+	STATUS todo
+	SPEC "ui-save-manager resolves solid-js, @solidjs/web and @solidjs/router to version 2, and"
+		+ "neither its manifest nor bun.lock holds @solidjs/start"
+	SPEC "the server still renders the pages: each address answers the status, the redirect and the"
+		+ "text it answers before the migration, compared on the Netlify preview with the live site"
+	SPEC "every UI scenario passes on the three engines with no scenario file changed"
 	SPEC "the document keeps the content security policy and the headers of the site, its inline"
 		+ "scripts allowed by a nonce drawn for that document alone"
 		REF @DECISION.TheSiteHeadersReachTheDocumentThroughTheServer
-	SPEC "the Netlify deployment serves the migrated save manager, version.json included"
+	SPEC "a save identity or a players menu that fails to load shows the fixed sentence of the"
+		+ "package messages in its own place, the rest of the page staying usable, and logs the"
+		+ "technical detail"
+		REF @DECISION.UiSaveManagerHasOneUiErrorIdiom
+	SPEC "a page the server fails to render answers 500 and its cause is written to the server log"
+	SPEC "Netlify deploys the migrated save manager with no change of its dashboard, version.json"
+		+ "included"
 	SPEC "dependabot.yml ignores no version of solid-js nor of @solidjs/router"
+	SPEC "an override of package.json or an advisory the audit ignores that the migrated tree no"
+		+ "longer needs is removed"
+		REF @LIMITATION.TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
 	SPEC "every entity, guard and document naming SolidStart states what replaces it, or is"
 		+ "archived where nothing does"
 		REF @DECISION.TheDevelopmentServerPreBundlesTheToolbarSourceMapReader
-		REF @LIMITATION.TheDependencyAuditIgnoresTheBracesStackExhaustionAdvisory
+		REF @DECISION.EachPageOfTheSaveManagerIsARoute
+		REF @DECISION.OneLoadSavePageLoadsTheFirstAndEveryNextSave
+		REF @DECISION.ACoverageGapExemptionIsATestRootDeclaredInOneFile
+		REF @LIMITATION.TheHydrationFallbackHasNoScenario
+		REF @LIMITATION.ARuntimeReachedModuleEscapesTheStaticCoverageGate
+		REF @PACKAGE.ui_save_manager
 	PRIORITY high
 	RATIONALE "Solid 2 takes over what SolidStart did, and @solidjs/start 2.2.5, its latest version"
-		+ "on 2026-12-26, requires solid-js ^1.9.15 and @solidjs/router below 2: the migration"
-		+ "replaces the framework, its file routes, its server entry and its build, not only the"
-		+ "APIs of the components. Upgrading the versions alone fails the build, the type check and"
-		+ "the UI scenarios, measured on pull request 302"
+		+ "on 2026-12-26, requires solid-js ^1.9.15 and @solidjs/router below 2. The throwaway"
+		+ "prototype of pull request 306 proved the migration with server rendering: 740 scenarios"
+		+ "pass and 4 are skipped, as on master, and the addresses, the security headers and the"
+		+ "nonce match the live site. It found the two failure cases the task corrects: a failed"
+		+ "identity or players menu replaces the whole page by a technical error, and the cause of"
+		+ "a failed server render is no longer logged. The scripts weigh 19 % more compressed, 18"
+		+ "kB, nearly all of it the runtime of the framework: accepted. Turned down: a static site,"
+		+ "whose mode the plugin calls experimental, which loses the redirect the server answers"
+		+ "and leaves the page empty until the scripts run"
 		REF @URL.Solid2MigrationGuide
 		REF @URL.Solid2FullstackTemplate
-	SOURCE "Owner ruling of 2026-12-26: Solid 2 is held back from the Dependabot group and migrated"
-		+ "right after, ahead of the other tasks"
+	SOURCE "Owner rulings of 2026-12-26: Solid 2 is migrated ahead of the other tasks, with server"
+		+ "rendering kept; the two failure cases are corrected and the weight accepted, after the"
+		+ "owner tried the prototype"
 		PR 302
+		PR 306
 		REF @URL.SolidStartIsBuiltIntoSolid2
+
+TASK FIX203
+	TITLE "Match the power of a planet with the one the game shows in release 2.210"
+	STATUS draft
+	DESC "refine with the owner first: needs one save of 2.210 and, for the same planet, the energy"
+		+ "window of the game, which lists the machines, their number and their kW"
+	SPEC "on that save, the production and the consumption of the planet equal those the game"
+		+ "shows, or each gap is a machine named with its cause"
+	SPEC "a machine the game stops under water counts for nothing in the power of its planet, or"
+		+ "the limitation says what of the game files leaves it undecided"
+		REF @LIMITATION.SubmergedMachinesAreCountedAsDrawingPower
+	RATIONALE "The base levels are not the first suspect: FIX197 read those of 2.210 in the game"
+		+ "assets and found every earlier row unchanged. The save still carries no sign of a"
+		+ "machine under water, but the game decides it from facts a tool can have: the position of"
+		+ "the machine, which the save holds, raised by 2 meters, tested against the water volumes"
+		+ "of the planet, once its terraformation passes the stage where its water starts to rise."
+		+ "A machine may also be built to work under water. The volumes, their rise and that flag"
+		+ "are data of the game assets, which are not read yet. The game stops such a machine only"
+		+ "while the player is on its planet, so its own total can depend on a visit"
+		REF @TASK.FIX197
+		REF @TASK.DOCS193
+		REF @RULE.APlanetConsumesTheSumOfTheBaseLevelsOfItsMachines
+	SOURCE "Owner's observation of 2026-12-26: since the Skeo update, the count of the application"
+		+ "no longer matches the one in game"
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-26: RequireEnergy.CheckEnergyStatus sets the energy of a world object to 0 when"
+		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
+		+ "JsonableWorldObject saves no energy"
+		REF @GAME_RELEASE.2.210
