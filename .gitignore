@@ -22,6 +22,8 @@ input
 
 # other
 .claude/
+# the worktrees brigade cuts in the main checkout: the line it looks for, slashes included, and adds itself when absent
+.brigade/worktrees/
 .github/agents
 next-steps.txt
 

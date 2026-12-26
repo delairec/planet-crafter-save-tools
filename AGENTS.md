@@ -16,7 +16,8 @@ modification ou réponse qu'il gouverne. Ne charger rien d'autre.
 |----------------------------------------------------------------------------------------------|--------------------------------|
 | Créer ou modifier une entité du corpus (décision, tâche, règle, section, source…)            | `agents/corpus-ecrire.md`      |
 | Supprimer ou renommer un document de `docs/`, toucher l'index des règles du `README.md`      | `agents/document-supprimer.md` |
-| Travailler dans un worktree lié, lancer un agent de fond ou une vague                        | `agents/worktree.md`           |
+| Travailler dans un worktree lié, lancer un agent de fond                                     | `agents/worktree.md`           |
+| Ratifier une tâche, planifier ou activer un milestone, enregistrer ou suspendre brigade      | `agents/brigade.md`            |
 | Lire une save de référence, un plan ou une ressource du dépôt privé `.do-not-commit/`        | `agents/contexte-prive.md`     |
 | Créer, renommer ou supprimer un package, ajouter une dépendance entre packages               | `agents/packages.md`           |
 | Ouvrir, rebaser, mettre à jour ou relire une pull request ; travailler sur une branche poussée | `agents/pull-request.md`       |
@@ -27,9 +28,9 @@ modification ou réponse qu'il gouverne. Ne charger rien d'autre.
 La spécification du projet est le corpus awawa de `docs/`, rédigé en anglais, noms
 d'entités compris, rangé comme le dit @DECISION.TheSchemaGovernsEveryAreaFromTheDocsRoot :
 `docs/awawa-project-methodology/` pour la méthodologie (`decisions.awawa`,
-`processes.awawa`, `limitations.awawa`, `tasks.awawa`, `waves.awawa`, `packages.awawa`, `open_questions.awawa` quand
-une question existe) et `sources.awawa` pour les sources ; `docs/awawa-project-specification/` pour la
-spécification produit (`sections.awawa`, `rules.awawa`, `commands.awawa`, `hypotheses.awawa`,
+`processes.awawa`, `limitations.awawa`, `tasks.awawa`, `milestones.awawa`, `recipes.awawa`, `packages.awawa`,
+`open_questions.awawa` quand une question existe) et `sources.awawa` pour les sources ;
+`docs/awawa-project-specification/` pour la spécification produit (`sections.awawa`, `rules.awawa`, `commands.awawa`, `hypotheses.awawa`,
 `datatables.awawa`). Une entité nouvelle s'ajoute **à la fin** du fichier de son
 type (@DECISION.TheCorpusLivesInThePublicRepository). **La racine de workspace est la racine du dépôt** — c'est de là
 que les ancres résolvent, `..` y est refusé, et c'est elle que prend le dernier argument de chaque commande. Ne jamais
@@ -126,10 +127,16 @@ déjà poussé n'est pas réécrit — le coût est hors de proportion, et la br
 
 ## Branches
 
-**Une wave se prépare sur `master` et s'implémente sur sa branche d'intégration**
-(@DECISION.AWaveIsPlannedOnMasterAndDeletedOnceDelivered).
+**Un milestone se planifie sur `master` et se livre sur la branche que brigade nomme d'après son `TITLE`**
+(@DECISION.AMilestoneIsPlannedOnMasterAndReachedOnceMerged) : `integration/<TITLE>`.
+Il est atteint quand le propriétaire fusionne la pull request de cette branche ; la passe de nettoyage le supprime
+ensuite avec ses tâches.
 
-**La base d'une tâche est le `BRANCH` de sa wave, `master` pour une tâche sans wave.** La `WAVE` porte aussi le
-`MILESTONE` à poser sur chaque pull request de la wave : `awawa show @TASK.<id> .` donne la wave d'une tâche,
-`awawa show @WAVE.<n> .` sa base et son milestone, `awawa status WAVE .` la liste des waves. Un numéro de tâche se
-lit sur toutes les branches ouvertes, pas seulement sur la base.
+**La base d'une tâche est la branche de son `MILESTONE`, `master` pour une tâche qui n'en nomme aucun.** Le `TITLE` du
+`MILESTONE` est aussi le titre du milestone GitHub à poser sur chacune de ses pull requests :
+`awawa show @TASK.T<n> .` donne le milestone d'une tâche, `awawa show @MILESTONE.M<n> .` son titre et son état,
+`awawa status MILESTONE .` la liste des milestones. Un numéro de tâche se lit sur toutes les branches ouvertes, pas
+seulement sur la base.
+
+**brigade livre les tâches `todo` sans qu'une session les lance**, une fois le projet enregistré : ce qu'il porte et ce
+qui reste à une session est dans `agents/brigade.md`.

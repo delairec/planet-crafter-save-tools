@@ -606,7 +606,7 @@ RULE APlanetConsumesTheSumOfTheBaseLevelsOfItsMachines
 		PR 178
 		REF @GAME_RELEASE.2.103
 		REF @PROJECT.DNC
-	SOURCE "Owner's answer of 2026-09-26 while promoting TEST125: fuses have never changed the"
+	SOURCE "Owner's answer of 2026-09-26 while promoting T125: fuses have never changed the"
 		+ "consumption, in any game release"
 		PR 191
 	SOURCE "Game assembly Assembly-CSharp.dll of release 2.103, Steam build 25296421, decompiled on"
@@ -731,8 +731,8 @@ RULE ASaveDesignatesExactlyOneHostPlayer
 		ATTESTED_BY "packages/core-mapping/src/save/domain/rules/validateUniqueHost.spec.ts::When"
 			+ "there are no players"
 	APPLIES_TO_SECTION @SECTION.Players
-	SOURCE "Owner ruling during the refinement of REFACTOR160: the unique host check the validator"
-		+ "carried is a statement about the save, recorded in the specification area"
+	SOURCE "Owner ruling during the refinement of T160: the unique host check the validator carried"
+		+ "is a statement about the save, recorded in the specification area"
 		PR 231
 	SOURCE "Game assembly Assembly-CSharp.dll of release 2.103, Steam build 25296421, decompiled on"
 		+ "2026-10-04: SavedDataHandler.InitSavedData loads the planet of the first player entry"
@@ -832,10 +832,10 @@ RULE APlanetPowerBalanceIsTightBelowATenthOfItsProduction
 	RATIONALE "The game shows no status for the power of a planet, only its figures; the balance"
 		+ "reads them as the owner does, a tenth of the production left being the margin under"
 		+ "which a new machine may tip the planet into deficit"
-	SOURCE "Owner ruling at the launch of FEAT139 on 2026-10-03: the threshold between a tight and"
-		+ "a surplus balance is a tenth of the production"
+	SOURCE "Owner ruling at the launch of T139 on 2026-10-03: the threshold between a tight and a"
+		+ "surplus balance is a tenth of the production"
 		PR 269
-		REF @TASK.FEAT139
+		REF @TASK.T139
 	SOURCE "Game assembly Assembly-CSharp.dll of release 2.103, Steam build 25296421, decompiled on"
 		+ "2026-10-04: searched for a power status or threshold: none exists; RequireEnergyHandler"
 		+ "only asks whether the energy unit of a planet is increasing, so the tenth stays the"

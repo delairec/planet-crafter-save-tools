@@ -1,25 +1,25 @@
-WAVE 6
-	MILESTONE "save-edition"
-	BRANCH "integration/save-edition"
+MILESTONE M6
+	TITLE "save-edition"
+	STATUS planned
 
-WAVE 7
-	MILESTONE "fix-corrupted-save"
-	BRANCH "integration/fix-corrupted-save"
+MILESTONE M7
+	TITLE "fix-corrupted-save"
+	STATUS planned
 
-WAVE 13
-	MILESTONE "save-manager-history"
-	BRANCH "integration/save-manager-history"
+MILESTONE M13
+	TITLE "save-manager-history"
+	STATUS planned
 	DESC "the save manager keeps the saves loaded in the browser once the reader asks for it, lists"
 		+ "them on the Load save page to load them again or remove them, and lets the reader clear"
 		+ "them and bound how long they stay; the loaded save and the merge result survive an"
 		+ "address entered by hand"
-	SOURCE "Owner ruling of 2026-09-28 when FEAT151 was refined: the saves loaded before are kept"
-		+ "in a wave of their own, not in wave 10"
+	SOURCE "Owner ruling of 2026-09-28 when T151 was refined: the saves loaded before are kept in a"
+		+ "wave of their own, not in wave 10"
 		PR 211
 
-WAVE 14
-	MILESTONE "fix-clean-architecture-violations"
-	BRANCH "integration/fix-clean-architecture-violations"
+MILESTONE M14
+	TITLE "fix-clean-architecture-violations"
+	STATUS reached
 	DESC "core-mapping keeps the meaning of Clean Architecture, not only its layer structure: the"
 		+ "domain handles business names instead of the save format, the presenters receive"
 		+ "application responses, the adapters take no business decision, and guards keep it so"
@@ -31,9 +31,9 @@ WAVE 14
 	SOURCE "Owner ruling on the Clean Architecture audit of 2026-09-28"
 		PR 222
 
-WAVE 15
-	MILESTONE "save-manager-redesign"
-	BRANCH "integration/save-manager-redesign"
+MILESTONE M15
+	TITLE "save-manager-redesign"
+	STATUS reached
 	DESC "the save manager wears page F, page by page, each page reading a view model of its own:"
 		+ "the Overview first, then Power, its tables before its charts, Terraformation, the"
 		+ "Details button of each planet card disabled until a planet page shows what no other page"
@@ -48,7 +48,7 @@ WAVE 15
 		+ "Players, and the Merge two saves page with the last adjustments; the pages first planned"
 		+ "as six waves are one wave, their tasks being few"
 		REF @URL.SaveManagerRedesignMockup
-	SOURCE "Owner ruling of 2026-10-04 on the planet page of FEAT143: the Details button is"
-		+ "disabled with a tooltip, the planet page waits for content no other page shows"
+	SOURCE "Owner ruling of 2026-10-04 on the planet page of T143: the Details button is disabled"
+		+ "with a tooltip, the planet page waits for content no other page shows"
 		PR 280
-		REF @TASK.FEAT196
+		REF @TASK.T196

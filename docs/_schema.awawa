@@ -43,9 +43,8 @@ SHAPE pascal
 	MATCH "[A-Z][A-Za-z0-9]*"
 
 SHAPE task_id
-	DESC "the Conventional Commits type of the task, upper case, then its number in the global"
-		+ "sequence"
-	MATCH "(BUILD|CHORE|CI|DOCS|FEAT|FIX|PERF|REFACTOR|REVERT|STYLE|TEST)[0-9]+"
+	DESC "T, then the number of the task in the global sequence"
+	MATCH "T[0-9]+"
 
 SHAPE package_name
 	DESC "the manifest name of the package, underscore where the manifest has a hyphen"
@@ -79,9 +78,14 @@ SHAPE json_key
 	DESC "a property name of a JSON row, camelCase"
 	MATCH "[a-z][A-Za-z0-9]*"
 
-SHAPE wave_number
-	DESC "the number of a wave of the plan, digits only"
-	MATCH "[0-9]+"
+SHAPE milestone_id
+	DESC "M, then the number of the milestone in the sequence of the plan"
+	MATCH "M[0-9]+"
+
+SHAPE brigade_name
+	DESC "the name brigade resolves a recipe or a preflight by, lower case, its hyphens as"
+		+ "underscores"
+	MATCH "[a-z0-9]+(_[a-z0-9]+)*"
 
 FIELDSET Ruling
 	DESC "the fields shared by the ruling types"
@@ -191,7 +195,8 @@ SCHEMA OPEN_QUESTION
 		DESC "the task that cannot proceed until the question is ruled"
 
 SCHEMA TASK
-	DESC "a unit of work delivered by one pull request"
+	DESC "a unit of work delivered by one pull request, named T then the next number of the global"
+		+ "sequence"
 	NAME task_id
 	FIELD TITLE string
 		REQUIRED
@@ -200,6 +205,8 @@ SCHEMA TASK
 		REQUIRED
 		DESC "draft: not ratified by the user, no finding reported until ratified; todo: ratified;"
 			+ "implemented: merged; archived by the cleanup pass"
+	FIELD TYPE build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test
+		DESC "the Conventional Commits type of the pull request that delivers it"
 	FIELD SPEC string
 		REQUIRED
 		REPEATABLE
@@ -210,16 +217,34 @@ SCHEMA TASK
 		FIELD REF reference
 			REPEATABLE
 			DESC "an entity the prose names, so that it is indexed"
+	FIELD REFERENCE string
+		REPEATABLE
+		DESC "the repository path of what the task is drawn from, its acceptance contract; never a"
+			+ "url"
+		FIELD COVERS string
+			REQUIRED
+			DESC "the id of the section of the reference the task delivers, its page"
+		FIELD REVISES string
+			DESC "why the task changes the file it cites: it delivers the reference itself"
+		FIELD READ string
+			DESC "the repository path of the file a section no page renders is judged by reading,"
+				+ "in place of a capture"
 	FIELD AFTER @TASK
 		REPEATABLE
 		CONVERSE BEFORE
 		DESC "the task that must merge before this one"
-	FIELD WAVE @WAVE
+	FIELD MILESTONE @MILESTONE
 		CONVERSE COMPRISES
-		DESC "the wave of the plan the task belongs to"
+		DESC "the milestone the task is delivered in; absent: its pull request goes to master"
+	FIELD COMPONENT string
+		DESC "the part of the project the task touches, the scope of its pull request title"
 	FIELD DELIVERED_BY uint
 		DESC "the number of the pull request that delivers it, in @PROJECT.PCST"
 			REF @PROJECT.PCST
+	FIELD CORRECTS uint
+		REPEATABLE
+		DESC "the number of a pull request the task corrects; written on a task of TYPE fix before"
+			+ "it is ratified"
 	FIELD PURGE true|false
 		DEFAULT true
 		DESC "whether the cleanup pass deletes the task once archived; false keeps it"
@@ -231,8 +256,12 @@ SCHEMA TASK
 		GATE suppressed
 	WHEN STATUS todo
 		GATE error
+		FIELD TYPE
+			REQUIRED
 	WHEN STATUS implemented
 		GATE error
+		FIELD TYPE
+			REQUIRED
 		FIELD SPEC
 			REQUIRED
 			REPEATABLE
@@ -401,12 +430,82 @@ SCHEMA DATATABLE
 		REQUIRED
 		DESC "the JSON Schema the rows of the table validate against"
 
-SCHEMA WAVE
-	DESC "a wave of the plan, one entity per wave, named by its number"
-	NAME wave_number
-	FIELD MILESTONE string
+SCHEMA MILESTONE
+	DESC "a delivery the tasks are planned against, named M then the next number of the plan"
+	NAME milestone_id
+	FIELD TITLE string
 		REQUIRED
-		DESC "the title of the GitHub milestone every pull request of the wave carries"
-	FIELD BRANCH string
+		DESC "the title of its GitHub milestone, from which brigade names its branch"
+	FIELD SUBJECT string
+		DESC "the subject of its pull request, opening on a verb in the imperative"
+	FIELD STATUS planned|active|reached
 		REQUIRED
-		DESC "the integration branch every task pull request of the wave targets"
+		DESC "planned: none of its tasks starts; active: brigade delivers its todo tasks; reached:"
+			+ "the pull request of its branch is merged"
+	WHEN STATUS planned
+		GATE error
+	WHEN STATUS reached
+		GATE error
+
+SCHEMA PREFLIGHT
+	DESC "a preflight of the project, a named set of collectors and checks brigade runs"
+	NAME brigade_name
+	FIELD TITLE string
+		REQUIRED
+		DESC "what the preflight checks, in one line"
+	FIELD COLLECTOR string
+		REPEATABLE
+		DESC "a collector the preflight runs first, by name"
+		FIELD PARAMETER string
+			REPEATABLE
+			DESC "a parameter of the collector, key=value"
+	FIELD CHECK string
+		REPEATABLE
+		DESC "a check the preflight runs on the documents of its collectors, by name"
+		FIELD PARAMETER string
+			REPEATABLE
+			DESC "a parameter of the check, key=value"
+
+SCHEMA RECIPE
+	DESC "a kind of work brigade runs as ordered steps; setup, acceptance and heavy hold the"
+		+ "commands of the project"
+	NAME brigade_name
+	FIELD SCHEMA_VERSION uint
+		REQUIRED
+		DESC "the version of the recipe format brigade reads"
+	FIELD PARAM string
+		REPEATABLE
+		DESC "a parameter the order gives, substituted where a value holds {name}"
+	FIELD MAX_WALL uint
+		REQUIRED
+		DESC "the minutes a run of the recipe may last"
+	FIELD STEP collect|command|gate|judge|output|order|corpus|op
+		REQUIRED
+		REPEATABLE
+		DESC "one step, in the order the recipe runs them"
+		FIELD COLLECTOR string
+			DESC "the collector of a collect step, by name"
+		FIELD PARAMETER string
+			REPEATABLE
+			DESC "key=value, a parameter of the collector or of the order"
+		FIELD ARGV string
+			REPEATABLE
+			DESC "one argument of the command, in order; run without a shell"
+		FIELD PREFLIGHT string
+			DESC "the preflight of a gate step, by name"
+		FIELD SLOT string
+			DESC "the slot of brigade a judge step runs as"
+		FIELD PROCEDURE string
+			DESC "the procedure a judge step runs"
+		FIELD ANSWER string
+			DESC "the schema of the answer of a judge step, the entity it fills"
+		FIELD OUTPUT string
+			DESC "where an output step publishes the answer of the judge step"
+		FIELD RECIPE string
+			DESC "the recipe an order step runs, by name"
+		FIELD ENTITY string
+			DESC "the corpus entity a corpus step names"
+		FIELD OP worktree|commit|pull-request|merge
+			DESC "the git or forge operation of an op step"
+		FIELD ON_FAIL string
+			DESC "park by default, else skip, stop or retry:N"

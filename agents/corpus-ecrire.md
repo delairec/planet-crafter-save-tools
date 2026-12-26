@@ -43,7 +43,7 @@ ne s'y anticipe pas : elle se nomme depuis une `TASK`, par un `REF @GAME_RELEASE
 - **Avant `awawa new`, lire une entité modèle du type avec `awawa show`** plutôt que les fichiers du corpus :
   `@DECISION.AMergeProducesAnOrdinarySave` (décision), `@PROCESS.ATaskBranchIsRebasedNeverMerged` (règle de
   conduite), `@LIMITATION.AnAtSignInAFolderNameCorruptsTheMergedSave` (limitation),
-  `@TASK.DOCS1` (tâche), `@SECTION.Players` (section de la save), `@RULE.PlayersAreDeduplicatedByName` (règle),
+  `@TASK.T1` (tâche), `@SECTION.Players` (section de la save), `@RULE.PlayersAreDeduplicatedByName` (règle),
   `@COMMAND.MergeSaves` (commande), `@HYPOTHESIS.ALinkedInventoryPlanetIsCarriedOnlyByAnExchangePlatform` (hypothèse). Pas de fichier d'exemple : la
   marche le chargerait et `status` le compterait (@DECISION.AgentsMdNamesOneModelEntityPerType).
 - **Les commentaires `//` ne sont lus par aucune commande.** Un fait écrit là n'atteint pas la session suivante ; ce
@@ -75,8 +75,14 @@ ne s'y anticipe pas : elle se nomme depuis une `TASK`, par un `REF @GAME_RELEASE
 
 ## Décisions et tâches
 
-Une décision suit @RULE.decisions_recorded de `~/.ai`. **Le nom d'une tâche est son type
-Conventional Commits en majuscules suivi de son numéro** : `awawa new TASK FEAT46 .`. La numérotation est une séquence
-unique, tous types confondus (lire le dernier numéro dans `awawa status TASK .`), et le type est celui du titre de la
-pull request qui la livrera ; `TITLE` porte le nom lisible. Une tâche passe `todo` quand tu la ratifies, `draft`
-avant.
+Une décision suit @RULE.decisions_recorded de `~/.ai`. **Le nom d'une tâche est `T` suivi de son numéro** :
+`awawa new TASK T46 .`. La numérotation est une séquence unique (lire le dernier numéro dans `awawa status TASK .`) ;
+`TITLE` porte le nom lisible, et `TYPE` le type Conventional Commits de la pull request qui la livrera. Une tâche passe
+`todo` quand tu la ratifies, `draft` avant ; sans `TYPE`, une tâche `todo` échoue au lint. **Une tâche de `TYPE fix`
+nomme dans `CORRECTS` le numéro de la pull request qu'elle corrige, avant sa ratification** : rien au lint ne le
+rappelle, et brigade refuse d'ouvrir sa pull request sans lui.
+
+**Le nom d'un milestone est `M` suivi de son numéro**, dans la séquence qui numérotait les waves.
+
+Un document daté, un commit ou une pull request antérieurs au renommage nomment une tâche par son type : `FEAT151` y
+est `T151`, et la wave 14 est `M14`.

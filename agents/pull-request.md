@@ -25,8 +25,5 @@ Une PR par tâche porte le code, les changements du corpus, les arbitrages et le
 
 @RULE.pull_request_body_describes_head de `~/.ai`.
 
-**Le corps de la PR d'intégration d'une wave liste, pour la tête de sa branche, chaque PR de tâche fusionnée dedans
-avec la tâche qu'elle a livrée.** La session qui fusionne une PR de tâche dans la branche d'intégration réécrit ce
-corps dans la foulée, et la PR d'intégration reçoit son commentaire de disponibilité avant que tu la fusionnes.
-Constaté sur la PR #176 (wave 9) : son corps décrivait le premier de ses 12 commits, son titre seul avait été
-réécrit, et aucun commentaire de disponibilité n'avait été posté.
+**La PR d'un milestone est ouverte par brigade, son corps est le rapport du milestone** : une session ne le réécrit pas
+(`agents/brigade.md`).
