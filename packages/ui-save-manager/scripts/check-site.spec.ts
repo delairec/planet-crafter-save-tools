@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 
 const CHECK_SITE_PATH = fileURLToPath(new URL('./check-site.ts', import.meta.url));
 
-function runCheckSite(urlArgument: string): {exitCode: number, stdout: string, stderr: string} {
+function runCheckSite(urlArgument: string): {exitCode: number | null, stdout: string, stderr: string} {
   const result = Bun.spawnSync(['bun', CHECK_SITE_PATH, urlArgument], {stdout: 'pipe', stderr: 'pipe'});
 
   return {exitCode: result.exitCode, stdout: result.stdout.toString(), stderr: result.stderr.toString()};
