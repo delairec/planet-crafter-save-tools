@@ -532,7 +532,7 @@ DECISION NodeCommandsRunSourcesThroughModuleHooks
 DECISION NpmIsSupportedForUsersNotForTheProject
 	SPEC "The workspace declares explicit version ranges rather than catalog references, a shared"
 		+ "version going through a root override"
-		IMPL "package.json::\"overrides\""
+		IMPL "package.json::\"typescript\": \"^"
 	SPEC "Bun's lockfile is the only lockfile; npm's is ignored by git"
 		IMPL ".gitignore::package-lock.json"
 	REJECTED "Catalog references: npm rejects them, and Dependabot never bumps a catalog dependency"

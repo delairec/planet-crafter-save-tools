@@ -8,7 +8,7 @@ const COPIED_SCRIPTS_DIRECTORY = 'scripts/release';
 const ROOT_MANIFEST = JSON.stringify({name: 'release-fixture', private: true, workspaces: ['packages/*']}, null, 2);
 
 export interface ScriptRun {
-  exitCode: number;
+  exitCode: number | null;
   stdout: string;
   stderr: string;
 }
