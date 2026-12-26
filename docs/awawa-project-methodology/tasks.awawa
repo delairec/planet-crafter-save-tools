@@ -3345,9 +3345,9 @@ TASK REFACTOR202
 	DELIVERED_BY 309
 	SPEC "ui-save-manager resolves solid-js, @solidjs/web and @solidjs/router to version 2, and"
 		+ "neither its manifest nor bun.lock holds @solidjs/start"
-		IMPL "packages/ui-save-manager/package.json::\"solid-js\": \"^2.0.5\""
-		IMPL "packages/ui-save-manager/package.json::\"@solidjs/web\": \"^2.0.5\""
-		IMPL "packages/ui-save-manager/package.json::\"@solidjs/router\": \"^2.0.1\""
+		IMPL "packages/ui-save-manager/package.json::\"solid-js\": \"^2."
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/web\": \"^2."
+		IMPL "packages/ui-save-manager/package.json::\"@solidjs/router\": \"^2."
 	SPEC "the server still renders the pages: each address answers the status, the redirect and the"
 		+ "text it answers before the migration, compared on the Netlify preview with the live site"
 		IMPL "packages/ui-save-manager/vite.config.ts::ssr: true"
