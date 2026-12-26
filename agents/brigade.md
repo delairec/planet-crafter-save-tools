@@ -26,15 +26,19 @@ suit sa fusion. Avant de la passer `todo` :
 
 ## Enregistrer le projet
 
-Une fois, par le propriétaire, depuis le checkout principal, à jour de `master` :
+**D'abord, verrouiller les worktrees à garder** (`git worktree lock <chemin>`) : même projet en pause, chaque tick retire
+les branches locales dont la pull request est fusionnée ou fermée, avec leur worktree propre, fichiers ignorés par git
+compris.
+
+Puis, une fois, par le propriétaire, depuis le checkout principal, à jour de `master` :
 
 ```
 brigade project add . --name planet_crafter_save_tools --corpus-mode control --corpus docs \
   && brigade project pause planet_crafter_save_tools
 ```
 
-La pause tient les ticks à l'écart tant que les deux réglages suivants, qu'aucune commande de brigade n'écrit, ne sont
-pas posés dans `projects.awawa` du registre (`~/.config/brigade/` par défaut). Dans l'entité `PROJECT`, le scan de
+La pause empêche tout lancement tant que les deux réglages suivants, qu'aucune commande de brigade n'écrit, ne sont pas
+posés dans `projects.awawa` du registre (`~/.config/brigade/` par défaut). Dans l'entité `PROJECT`, le scan de
 confidentialité refuse tout identifiant de compte Steam sauf ceux de la famille synthétique
 (@DECISION.SteamIdentifiersAreAnonymisedLikeNames) ; la `POLICY` laisse au propriétaire la fusion d'un plan :
 
