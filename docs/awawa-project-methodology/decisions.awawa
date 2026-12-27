@@ -5092,3 +5092,33 @@ DECISION AMergedEntryCarriesTheFieldsOfTheFormatWritten
 	SOURCE "Ruled while delivering T197 on 2026-12-21, from the assembly of release 2.210"
 		PR 294
 		REF @GAME_RELEASE.2.210
+
+DECISION TheGameReleaseDetectionPrintsNothingButFindingsOnStandardOutput
+	SPEC "The standard output of detect:game-release holds findings alone, one per line opening on"
+		+ "a key without space; what is no finding, a game not installed included, goes to the"
+		+ "standard error"
+		IMPL "scripts/game-release/detect-game-release.ts::async function reportFindings"
+		ENFORCED_BY "scripts/game-release/detect-game-release.spec.ts::should say so outside of the"
+			+ "findings, and succeed"
+	SPEC "The command exits with zero with or without a finding, and with one only when it could"
+		+ "not conclude, printing no finding then"
+		IMPL "scripts/game-release/detect-game-release.ts::export async function detectGameRelease"
+		ENFORCED_BY "scripts/game-release/detect-game-release.spec.ts::should fail naming %s,"
+			+ "printing no finding"
+	SPEC "A rejected save is described from the code of each validation issue, never from a message"
+		+ "of the validator, and without the name of an unexpected field"
+		IMPL "scripts/game-release/describeRejectionReason.ts::export function"
+			+ "describeRejectionReason"
+		ENFORCED_BY "scripts/game-release/describeRejectionReason.spec.ts::should leave out %s"
+	REJECTED "A non-zero exit code when there is a finding: the recipe that runs the command could"
+		+ "not tell it from a failure"
+	REJECTED "The view model of the validation controller: its messages quote the text of an"
+		+ "invalid line and the value of a number"
+	REJECTED "Naming the save types by the prefix of their name: a type the game adds under another"
+		+ "name would be missed"
+	APPLIES_TO_TASK @TASK.T199
+	APPLIES_TO_TASK @TASK.T200
+	RATIONALE "A recipe reads the output and the exit code to decide whether an agent runs, and the"
+		+ "findings end in a public pull request"
+	SOURCE "Agent ruling while implementing T199"
+		PR 313

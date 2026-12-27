@@ -51,6 +51,7 @@
     "check:audit-ignores": "bun scripts/guards/repository/check-audit-ignores.ts",
     "check:action-pins": "bun scripts/guards/repository/check-action-pins.ts",
     "check:package-scripts": "bun scripts/guards/repository/check-package-scripts.ts",
+    "detect:game-release": "bun scripts/game-release/detect-game-release.ts",
     "generate:scenario-fixtures": "bun scripts/fixtures/generate-scenario-fixtures.ts",
     "generate:merge-cli-fixtures": "bun scripts/fixtures/generate-merge-cli-fixtures.ts",
     "generate:validate-cli-fixtures": "bun scripts/fixtures/generate-validate-cli-fixtures.ts",

@@ -1,0 +1,120 @@
+{
+  "JsonableWorldState": {
+    "terraTokens": "ulong",
+    "allTimeTerraTokens": "ulong",
+    "unlockedGroups": "string",
+    "openedInstanceSeed": "int",
+    "openedInstanceTimeLeft": "int",
+    "logisticsPaused": "bool"
+  },
+  "JsonablePlanetState": {
+    "planetId": "string",
+    "unitOxygenLevel": "double",
+    "unitHeatLevel": "double",
+    "unitPressureLevel": "double",
+    "unitPlantsLevel": "double",
+    "unitInsectsLevel": "double",
+    "unitAnimalsLevel": "double",
+    "unitPurificationLevel": "double",
+    "unitMagneticStabilizationLevel": "double",
+    "specificUnlocks": "bool"
+  },
+  "JsonablePlayerState": {
+    "id": "ulong",
+    "name": "string",
+    "inventoryId": "int",
+    "equipmentId": "int",
+    "playerPosition": "string",
+    "playerRotation": "string",
+    "playerGaugeOxygen": "float",
+    "playerGaugeThirst": "float",
+    "playerGaugeHealth": "float",
+    "playerGaugeDamages": "float",
+    "host": "bool",
+    "planetId": "string",
+    "totalCraftedObjects": "uint",
+    "totalTerraTokenEarned": "ulong",
+    "cameraView": "int"
+  },
+  "JsonablePlayerStats": {
+    "craftedObjects": "uint",
+    "totalSaveFileLoad": "int",
+    "totalSaveFileTime": "int"
+  },
+  "JsonableGameState": {
+    "saveDisplayName": "string",
+    "planetId": "string",
+    "unlockedSpaceTrading": "bool",
+    "unlockedOreExtrators": "bool",
+    "unlockedTeleporters": "bool",
+    "unlockedDrones": "bool",
+    "unlockedAutocrafter": "bool",
+    "unlockedEverything": "bool",
+    "freeCraft": "bool",
+    "preInterplanetarySave": "bool",
+    "randomizeMineables": "bool",
+    "modifierTerraformationPace": "double",
+    "modifierPowerConsumption": "double",
+    "modifierGaugeDrain": "double",
+    "modifierMeteoOccurence": "double",
+    "modifierMultiplayerTerraformationFactor": "double",
+    "modded": "bool",
+    "version": "string",
+    "mode": "string",
+    "dyingConsequencesLabel": "string",
+    "startLocationLabel": "string",
+    "worldSeed": "uint",
+    "hasPlayedIntro": "bool",
+    "gameMode": "DataConfig.GameSettingMode",
+    "gameDyingConsequences": "DataConfig.GameSettingDyingConsequences",
+    "gameStartLocation": "string"
+  },
+  "JsonableWorldObject": {
+    "id": "int",
+    "gId": "string",
+    "liId": "int",
+    "siIds": "string",
+    "liGrps": "string",
+    "pos": "string",
+    "rot": "string",
+    "planet": "int",
+    "liPlanet": "int",
+    "pnls": "string",
+    "color": "string",
+    "text": "string",
+    "grwth": "int",
+    "set": "int",
+    "trtInd": "int",
+    "trtVal": "int",
+    "hunger": "float",
+    "count": "string",
+    "linkedWo": "int"
+  },
+  "JsonableInventory": {
+    "id": "int",
+    "woIds": "string",
+    "size": "int",
+    "demandGrps": "string",
+    "supplyGrps": "string",
+    "priority": "int"
+  },
+  "JsonableMessage": {
+    "stringId": "string",
+    "isRead": "bool"
+  },
+  "JsonableStoryEvent": {
+    "stringId": "string"
+  },
+  "JsonableProceduralInstance": {
+    "owner": "int",
+    "planet": "int",
+    "index": "int",
+    "seed": "int",
+    "pos": "string",
+    "rot": "string",
+    "wrecksWOGenerated": "bool",
+    "woIdsGenerated": "string",
+    "woIdsDropped": "string",
+    "version": "int"
+  }
+}

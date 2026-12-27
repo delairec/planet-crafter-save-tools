@@ -101,6 +101,7 @@ The scripts of the repository root live in `scripts/`, one folder per role:
 | `scripts/guards/validate-tables/` | the check of the value tables against their JSON Schemas                                              |
 | `scripts/guards/common/`          | what several guards share: import reading, workspace package names, spec sources                      |
 | `scripts/fixtures/`               | the save fixture generators, one for the UI scenarios and one per CLI, and what they share            |
+| `scripts/game-release/`           | the detection of a game release the code must follow, and the versioned fields of the save types      |
 | `scripts/release/`                | the release and tagging scripts                                                                       |
 | `scripts/node/`                   | the loader running the CLIs under Node                                                                |
 | `scripts/common/`                 | the entry point and input/output wiring every script uses, and its fake for specs                     |
@@ -318,6 +319,42 @@ a `cli-` package that names the entry point its manifest declares under `main`. 
 a command: `bun merge`, `bun validate` and their `node:` forms run the entry point from the repository root, so a
 package script doing the same would duplicate them, and a path written relative to another directory than the one
 the script runs from breaks as soon as it is run from its own.
+
+## Detecting a game release
+
+```
+bun run --silent detect:game-release
+```
+
+Tells whether the game installed on this machine moved ahead of the code. It reads the Steam install under Linux, where
+the game runs through Proton, needs `ilspycmd` (`dotnet tool install -g ilspycmd`) and never writes to the game or to
+its saves. Each line of the standard output is one finding: a key, a colon, then what was found, the installed release
+and the Steam build.
+
+| Key                                            | Finding                                                                           |
+|------------------------------------------------|-----------------------------------------------------------------------------------|
+| `undeclared-release/<release>`                 | the corpus declares no `GAME_RELEASE` for the installed release                   |
+| `save-field-added/<type>.<field>/<field type>` | the game writes a field that `scripts/game-release/saveFields.json` does not hold |
+| `save-field-removed/<type>.<field>`            | the game no longer writes a field that file holds                                 |
+| `save-field-retyped/<type>.<field>/<new type>` | the game writes a field of that file with another type                            |
+| `rejected-saves/<release>/<digest>`            | the validator rejects saves of that release, all for the same errors              |
+
+A key stays the same from one run to the next while its cause stands; the digest is that of the errors. A finding
+quotes neither a value nor a name read in a save, nor the name of an unexpected field: `bun validate` on the save gives
+the detail. The save types are the serializable types the save method of the game takes, and those their fields hold;
+their fields are compared, not their properties, which the game writes into no save today.
+
+The command exits with `0` with or without a finding, and prints nothing on the standard output when there is none. It
+exits with `1` when it could not conclude, the cause on the standard error: no decompiler, an unreadable release or
+build, an assembly in which it finds no save type. Without the game installed, or with no save to validate, it says so
+on the standard error and exits with `0`.
+
+```
+bun run detect:game-release --update-fingerprint
+```
+
+Rewrites `scripts/game-release/saveFields.json` from the installed game. Run it in the pull request that adapts the code
+to a release, once the code reads and writes the fields the findings named.
 
 ## Save Manager UI
 

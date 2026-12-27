@@ -11,12 +11,14 @@ export interface FakeScriptIo {
   io: ScriptIo;
   printed: string[];
   printedErrors: string[];
+  writtenFiles: Record<string, string>;
   exitCodes: number[];
 }
 
 export function createFakeScriptIo({files = {}, trackedFiles = [], commandLineArguments = []}: FakeScriptIoOptions = {}): FakeScriptIo {
   const printed: string[] = [];
   const printedErrors: string[] = [];
+  const writtenFiles: Record<string, string> = {};
   const exitCodes: number[] = [];
 
   async function* scanFiles(pattern: string): AsyncGenerator<string> {
@@ -29,6 +31,9 @@ export function createFakeScriptIo({files = {}, trackedFiles = [], commandLineAr
       commandLineArguments,
       scanFiles,
       readText: async filePath => files[filePath],
+      writeText: async (filePath, text) => {
+        writtenFiles[filePath] = text;
+      },
       listTrackedFiles: () => trackedFiles,
       print: line => printed.push(line),
       printError: line => printedErrors.push(line),
@@ -36,6 +41,7 @@ export function createFakeScriptIo({files = {}, trackedFiles = [], commandLineAr
     },
     printed,
     printedErrors,
+    writtenFiles,
     exitCodes
   };
 }
