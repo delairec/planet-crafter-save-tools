@@ -1,3 +1,4 @@
+import {httpStatus} from "@solidjs/web";
 import {
   notFoundRouteBackHomeIcon,
   notFoundRouteBackHomeLabel,
@@ -8,6 +9,8 @@ import Icon from "~/components/Icon";
 import {PAGE_PATHS} from "~/lib/pagePaths";
 
 export default function NotFound() {
+  httpStatus(404);
+
   return (
     <div class="py-4 text-center text-xl">
       <p class="text-6xl">

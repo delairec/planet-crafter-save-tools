@@ -44,6 +44,7 @@ export default defineConfig(({ command }) => ({
     }),
     fileRoutes(),
     nitro({
+      plugins: ["./src/forbidKeepingANotFoundResponse.ts"],
       routeRules: {
         "/**": { headers: otherSiteHeaders }
       }
