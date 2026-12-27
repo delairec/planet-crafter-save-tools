@@ -3,7 +3,7 @@ import {createFakeScriptIo} from '../common/testing/createFakeScriptIo.ts';
 import {createFakeWatchMachine, type FakeWatchMachineOptions} from './testing/createFakeWatchMachine.ts';
 import {watchGameRelease} from './watch-game-release.ts';
 
-const DETECTION = ['bun', 'run', '--silent', 'detect:game-release'];
+const DETECTION = [process.execPath, 'scripts/game-release/detect-game-release.ts'];
 const UNDECLARED_RELEASE = 'undeclared-release/2.300: the corpus declares no GAME_RELEASE 2.300 (installed release 2.300, Steam build 30000001)';
 const ADDED_FIELD = 'save-field-added/SavedWorld.routes/int: SavedWorld gains the field routes of type int (installed release 2.300, Steam build 30000001)';
 
@@ -56,7 +56,7 @@ describe('watchGameRelease', () => {
         commandLines: [
           DETECTION,
           ['brigade', 'request', 'list', '--project', 'shop', '--json'],
-          ['brigade', 'request', 'new', 'shop', expect.stringContaining(`\n${UNDECLARED_RELEASE}\n${ADDED_FIELD}\n`), '--json']
+          ['brigade', 'request', 'new', 'shop', expect.stringContaining(`\`${UNDECLARED_RELEASE}\`; \`${ADDED_FIELD}\``), '--json']
         ]
       });
     });
@@ -67,7 +67,7 @@ describe('watchGameRelease', () => {
       // Act
       const run = await runWatch({
         detection: {stdout: `${UNDECLARED_RELEASE}\n`},
-        requestTexts: {shop_r1: `Adapt the code to release 2.300 of the game.\n\n${UNDECLARED_RELEASE}`}
+        requestTexts: {shop_r1: `Adapt the code to release 2.300 of the game: \`${UNDECLARED_RELEASE}\`.`}
       });
 
       // Assert

@@ -57,7 +57,7 @@ esac
       // Assert
       expect(run.exitCode).toBe(0);
       expect(run.stdout).toStartWith('watch:game-release: shop_r1 recorded for undeclared-release/9.999');
-      expect(await Bun.file(recordedRequestPath).text()).toContain('\nundeclared-release/9.999: the corpus declares no GAME_RELEASE 9.999 (installed release 9.999, Steam build 30000001)\n');
+      expect(await Bun.file(recordedRequestPath).text()).toContain('`undeclared-release/9.999: the corpus declares no GAME_RELEASE 9.999 (installed release 9.999, Steam build 30000001)`');
     });
   });
 });

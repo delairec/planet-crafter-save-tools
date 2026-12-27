@@ -5,7 +5,7 @@ import {composeAdaptationRequest} from './composeAdaptationRequest.ts';
 import {parseReportedFinding, type ReportedFinding} from './parseReportedFinding.ts';
 
 const COMMAND_NAME = 'watch:game-release';
-const DETECTION_COMMAND_LINE = ['bun', 'run', '--silent', 'detect:game-release'];
+const DETECTION_COMMAND_LINE = [process.execPath, 'scripts/game-release/detect-game-release.ts'];
 
 function readProject(commandLineArguments: string[]): string {
   if (commandLineArguments.length !== 1) {
@@ -27,7 +27,7 @@ function detectFindings(io: ScriptIo, runCommand: CommandRunner): ReportedFindin
 }
 
 function selectUncarriedFindings(findings: ReportedFinding[], requestTexts: string[]): ReportedFinding[] {
-  const carriedWords = new Set(requestTexts.flatMap(text => text.split(/\s+/)));
+  const carriedWords = new Set(requestTexts.flatMap(text => text.split(/[\s`]+/)));
   return findings.filter(({key}) => !carriedWords.has(`${key}:`));
 }
 

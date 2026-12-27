@@ -1,6 +1,6 @@
 import type {CommandOutcome, CommandRunner} from '../../common/runCommand.ts';
 
-const DETECTION = 'bun run --silent detect:game-release';
+const DETECTION = `${process.execPath} scripts/game-release/detect-game-release.ts`;
 const NO_OUTPUT: CommandOutcome = {exitCode: 0, stdout: '', stderr: ''};
 
 export interface FakeWatchMachineOptions {
@@ -17,8 +17,8 @@ export interface FakeWatchMachine {
 export function createFakeWatchMachine({detection = {}, requestTexts = {}, brigadeRefusals = {}}: FakeWatchMachineOptions = {}): FakeWatchMachine {
   const commandLines: string[][] = [];
 
-  function answerForBrigade(action: string, argument: string): CommandOutcome {
-    const refusal = brigadeRefusals[action];
+  function answerForBrigade(action: string, argument: string, text: string): CommandOutcome {
+    const refusal = brigadeRefusals[action] ?? (text.includes('\n') ? 'awawa lint --strict refused the change' : undefined);
     if (refusal !== undefined) {
       return {exitCode: 1, stdout: '', stderr: `brigade: error: ${refusal}\n`};
     }
@@ -36,8 +36,8 @@ export function createFakeWatchMachine({detection = {}, requestTexts = {}, briga
       if (commandLine.join(' ') === DETECTION) {
         return {...NO_OUTPUT, ...detection};
       }
-      const [, , action, argument] = commandLine;
-      return answerForBrigade(action, argument);
+      const [, , action, argument, text] = commandLine;
+      return answerForBrigade(action, argument, text);
     },
     commandLines
   };
