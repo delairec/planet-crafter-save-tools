@@ -10,6 +10,11 @@ const saveBFixturePath = locateTheFixture('other-player_valid.json');
 /** The headers the server must send on the document, as `public/_headers` declares them. */
 const policyHeaderNames = ['Content-Security-Policy', 'Referrer-Policy', 'Permissions-Policy'];
 
+const documentRequests = [
+  {request: 'a page of the site', address: '/'},
+  {request: 'an address the site does not serve', address: '/no-such-page'}
+];
+
 declare global {
   interface Window {
     reportedPolicyViolations: string[];
@@ -46,21 +51,23 @@ async function loadViewAndMergeASave(page: Page): Promise<void> {
 }
 
 test.describe('Site security', () => {
-  test.describe('When the page is requested', () => {
-    test('should send on the document the policy headers public/_headers declares, its script nonce aside', async ({page}) => {
-      // Arrange
-      const siteHeaders = readSiteHeaders();
+  for (const {request, address} of documentRequests) {
+    test.describe(`When ${request} is requested`, () => {
+      test('should send on the document the policy headers public/_headers declares, its script nonce aside', async ({page}) => {
+        // Arrange
+        const siteHeaders = readSiteHeaders();
 
-      // Act
-      const response = await page.goto('/');
+        // Act
+        const response = await page.goto(address);
 
-      // Assert
-      const documentHeaders = await response?.allHeaders();
-      for (const headerName of policyHeaderNames) {
-        expect(removeScriptNonces(documentHeaders?.[headerName.toLowerCase()] ?? ''), headerName).toBe(siteHeaders[headerName]);
-      }
+        // Assert
+        const documentHeaders = await response?.allHeaders();
+        for (const headerName of policyHeaderNames) {
+          expect(removeScriptNonces(documentHeaders?.[headerName.toLowerCase()] ?? ''), headerName).toBe(siteHeaders[headerName]);
+        }
+      });
     });
-  });
+  }
 
   test.describe('When a save is loaded, viewed and merged', () => {
     test('should send no request outside the origin of the page', async ({page}) => {

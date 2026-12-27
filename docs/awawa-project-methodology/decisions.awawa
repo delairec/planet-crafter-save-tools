@@ -2193,12 +2193,15 @@ DECISION BothCliEntryFilesRunThroughOneSharedFunction
 DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 	SPEC "public/_headers is the single source of the site headers: the build reads its /* block"
 		IMPL "packages/ui-save-manager/siteHeaders.ts::readSiteHeaders"
-	SPEC "the server route rule sends every header of public/_headers but the"
-		+ "Content-Security-Policy on each response it renders"
-		IMPL "packages/ui-save-manager/vite.config.ts::routeRules"
+	SPEC "the middleware sends every header of public/_headers on each response the server renders,"
+		+ "whatever its status, the Not Found page and the redirects included"
+		IMPL "packages/ui-save-manager/src/middleware.ts::import.meta.env.OTHER_SITE_HEADERS"
+		IMPL "packages/ui-save-manager/vite.config.ts::import.meta.env.OTHER_SITE_HEADERS"
+		ENFORCED_BY "packages/ui-save-manager/e2e/security.e2e.ts::an address the site does not"
+			+ "serve"
 	SPEC "the rendered document carries the Content-Security-Policy of public/_headers with a nonce"
 		+ "drawn for that response in script-src, and Solid writes it on its inline scripts"
-		IMPL "packages/ui-save-manager/src/middleware.ts::allowTheInlineScripts"
+		IMPL "packages/ui-save-manager/src/middleware.ts::allowScriptsCarryingNonce"
 		IMPL "packages/ui-save-manager/e2e/security.e2e.ts"
 	SPEC "the development server policy is derived in the Vite config alone: 'unsafe-inline' added"
 		+ "to style-src under the serve command, public/_headers verbatim under the build; the"
@@ -2210,6 +2213,9 @@ DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 		+ "second script"
 	REJECTED "headers declared in netlify.toml: Netlify applies them to static files only, like"
 		+ "_headers, never to the responses of the rendering function"
+	REJECTED "a nitro route rule for the headers other than the Content-Security-Policy: h3 merges"
+		+ "the headers of a route rule into a 2xx response only, so the Not Found page and the"
+		+ "redirects go without them"
 	REJECTED "the middleware reading back or overriding the Content-Security-Policy of the route"
 		+ "rule: measured, the middleware does not see the header of the route rule, which replaces"
 		+ "the one the middleware sets, and the nonce never reaches the response"
@@ -2226,6 +2232,9 @@ DECISION TheSiteHeadersReachTheDocumentThroughTheServer
 	SOURCE "Measured again on the production build under Solid 2 on 2026-12-26: a policy set by the"
 		+ "route rule replaces the one the middleware sets"
 		PR 309
+	SOURCE "Measured on the Netlify preview on 2026-12-27: Referrer-Policy and Permissions-Policy,"
+		+ "sent by the route rule, are missing from a 404 and from a 302"
+		PR 316
 
 DECISION TheSiteCheckFetchesOnlyTheProductionSiteOrItsDeployPreviews
 	SPEC "check:site fetches a URL rebuilt from constants, never the --url= argument itself: the"
