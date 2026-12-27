@@ -69,7 +69,8 @@ La preuve se lit projet en pause, avant de le lancer :
 brigade project show planet_crafter_save_tools
 brigade corpus planet_crafter_save_tools -- lint --strict .
 brigade corpus planet_crafter_save_tools -- status TASK --where STATUS==todo .
-brigade recipe lint setup && brigade recipe lint acceptance && brigade recipe lint heavy
+brigade recipe lint setup && brigade recipe lint acceptance && brigade recipe lint heavy \
+  && brigade recipe lint watch_game_release
 ```
 
 La première rend `CORPUS docs`, les deux motifs et `STATUS paused` ; un `MODE` absent vaut `control`. La deuxième sort
@@ -98,6 +99,7 @@ brigade order pause <ordre>         # suspend la surveillance
 brigade order resume <ordre>        # la reprend
 ```
 
+- **Le premier passage part au tick qui suit la programmation**, les suivants à l'heure dite.
 - **Un échec gare l'ordre**, avec sa cause dans `brigade inbox list`, et un ordre garé n'est plus lancé par les ticks :
   la cause levée, `brigade order run <ordre>` le relance et le remet à son horaire.
 - Mettre le projet en pause ne suspend pas l'ordre : brigade refuse alors la demande, et un écart nouveau gare l'ordre.
