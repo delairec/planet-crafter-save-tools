@@ -3582,18 +3582,28 @@ TASK T203
 
 TASK T204
 	TITLE "Answer 404, uncached, for every unknown address of the site"
-	STATUS todo
+	STATUS implemented
 	TYPE fix
+	DELIVERED_BY 316
 	CORRECTS 309
 	SPEC "on the Netlify preview, an address under /assets/ that names no file of the build answers"
 		+ "404, with no Cache-Control that lets a browser or a proxy keep it"
+		IMPL "packages/ui-save-manager/e2e/unknown-address.e2e.ts::/assets/no-such-script.js"
+		IMPL "packages/ui-save-manager/src/routes/[...404].tsx::httpHeader(\"Cache-Control\","
+			+ "\"no-store\")"
 	SPEC "on the Netlify preview, any other address that is neither a page nor a file of the site"
 		+ "answers 404 and shows the Not Found page, with no Cache-Control that lets a browser or a"
 		+ "proxy keep it"
+		IMPL "packages/ui-save-manager/e2e/unknown-address.e2e.ts::/no-such-page/deeper"
+		IMPL "packages/ui-save-manager/src/routes/[...404].tsx::httpStatus(404)"
 	SPEC "each page of the site opened by its address keeps the status it answers today, a"
 		+ "redirection included"
+		IMPL "packages/ui-save-manager/e2e/unknown-address.e2e.ts::toolsPageAddresses"
+		IMPL "packages/ui-save-manager/e2e/unknown-address.e2e.ts::savePageAddresses"
 	SPEC "a file of the build under /assets/ keeps the status, the type and the one-year immutable"
 		+ "cache it has today"
+		IMPL "packages/ui-save-manager/e2e/unknown-address.e2e.ts::should let the browser keep the"
+			+ "script for a year"
 	RATIONALE "The server renders the Not Found page for such an address and answers it with the"
 		+ "status and the cache of a real asset. A browser that asks for a script an earlier"
 		+ "deployment served receives a page instead, and may keep it for a year under that"

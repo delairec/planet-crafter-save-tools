@@ -31,7 +31,8 @@ export default defineConfig(({ command }) => ({
   define: {
     "import.meta.env.SITE_CONTENT_SECURITY_POLICY": JSON.stringify(
       command === "serve" ? allowInlineStyles(siteContentSecurityPolicy) : siteContentSecurityPolicy
-    )
+    ),
+    "import.meta.env.OTHER_SITE_HEADERS": JSON.stringify(otherSiteHeaders)
   },
   resolve: {
     alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) }
@@ -43,12 +44,7 @@ export default defineConfig(({ command }) => ({
       extensions: [".jsx", ".tsx"]
     }),
     fileRoutes(),
-    nitro({
-      plugins: ["./src/forbidKeepingANotFoundResponse.ts"],
-      routeRules: {
-        "/**": { headers: otherSiteHeaders }
-      }
-    }),
+    nitro(),
     emitVersionDocument()
   ]
 }));

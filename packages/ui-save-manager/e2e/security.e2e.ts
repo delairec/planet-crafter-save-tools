@@ -62,6 +62,22 @@ test.describe('Site security', () => {
     });
   });
 
+  test.describe('When an address the site does not serve is requested', () => {
+    test('should send on the Not Found page the policy headers public/_headers declares, its script nonce aside', async ({page}) => {
+      // Arrange
+      const siteHeaders = readSiteHeaders();
+
+      // Act
+      const response = await page.goto('/no-such-page');
+
+      // Assert
+      const documentHeaders = await response?.allHeaders();
+      for (const headerName of policyHeaderNames) {
+        expect(removeScriptNonces(documentHeaders?.[headerName.toLowerCase()] ?? ''), headerName).toBe(siteHeaders[headerName]);
+      }
+    });
+  });
+
   test.describe('When a save is loaded, viewed and merged', () => {
     test('should send no request outside the origin of the page', async ({page}) => {
       // Arrange
