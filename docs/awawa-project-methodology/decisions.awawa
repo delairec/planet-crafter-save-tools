@@ -5122,3 +5122,34 @@ DECISION TheGameReleaseDetectionPrintsNothingButFindingsOnStandardOutput
 		+ "findings end in a public pull request"
 	SOURCE "Agent ruling while implementing T199"
 		PR 313
+
+DECISION TheGameReleaseWatchHandsItsFindingsToBrigadeInOneStep
+	SPEC "The recipe watch_game_release holds one command step, whose script runs the detection and"
+		+ "records the request"
+		IMPL "docs/awawa-project-methodology/recipes.awawa::RECIPE watch_game_release"
+		REF @RECIPE.watch_game_release
+	SPEC "The requests of the project in brigade are the only record of the findings handed over: a"
+		+ "finding is carried once the text of a request, whatever its status, holds its key as a"
+		+ "whole word"
+		IMPL "scripts/game-release/watch-game-release.ts::function selectUncarriedFindings"
+		ENFORCED_BY "scripts/game-release/watch-game-release.spec.ts::should record none, even"
+			+ "though the request was cancelled"
+		ENFORCED_BY "scripts/game-release/watch-game-release.spec.ts::should not take the one for"
+			+ "the other"
+	SPEC "The text of a request holds no line break and is fit for a public pull request"
+		IMPL "scripts/game-release/composeAdaptationRequest.ts::export function"
+			+ "composeAdaptationRequest"
+		ENFORCED_BY "scripts/game-release/composeAdaptationRequest.spec.ts::on the single line"
+			+ "brigade takes"
+	REJECTED "A step for the detection and another for the request: brigade hands the output of a"
+		+ "step to no command step after it"
+	REJECTED "A file listing the findings already handed over: a second record beside the requests,"
+		+ "and a file the run would write in the main checkout"
+	REJECTED "Running the detection in a worktree of master: dependencies to install every day,"
+		+ "when a checkout behind master can only ask once for an adaptation already made"
+	APPLIES_TO_TASK @TASK.T200
+	RATIONALE "brigade writes the text of a request in its registry, whose lint refuses a line"
+		+ "break, and makes it the body of the pull request of the plan"
+	SOURCE "Agent ruling while implementing T200, from the sources of brigade and a run on a"
+		+ "registry of its own"
+		PR 314

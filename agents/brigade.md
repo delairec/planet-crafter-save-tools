@@ -69,7 +69,8 @@ La preuve se lit projet en pause, avant de le lancer :
 brigade project show planet_crafter_save_tools
 brigade corpus planet_crafter_save_tools -- lint --strict .
 brigade corpus planet_crafter_save_tools -- status TASK --where STATUS==todo .
-brigade recipe lint setup && brigade recipe lint acceptance && brigade recipe lint heavy
+brigade recipe lint setup && brigade recipe lint acceptance && brigade recipe lint heavy \
+  && brigade recipe lint watch_game_release
 ```
 
 La première rend `CORPUS docs`, les deux motifs et `STATUS paused` ; un `MODE` absent vaut `control`. La deuxième sort
@@ -80,3 +81,27 @@ d'un milestone `planned`. La quatrième se lance depuis le checkout.
 brigade project resume planet_crafter_save_tools    # le tick suivant lance ce qui peut partir
 brigade project pause planet_crafter_save_tools     # aucune vague ne démarre plus ; une vague ouverte va à son terme
 ```
+
+## Surveiller les releases du jeu
+
+La `RECIPE` `watch_game_release` lance `detect:game-release` (`agents/jeu-lire.md`) et, pour les écarts qu'aucune
+demande du projet ne porte déjà, enregistre une demande : brigade en écrit le plan et ouvre sa pull request, où tu
+tranches les choix ouverts ; la fusionner ratifie les tâches. Une demande annulée porte toujours ses écarts : l'annuler
+suffit à ne plus en entendre parler.
+
+Une fois le projet enregistré et en marche :
+
+```
+brigade order new watch_game_release --project planet_crafter_save_tools --every daily@09:00   # programme, une fois par jour
+brigade order list                  # rend le nom de l'ordre, watch_game_release_<instant>
+brigade order run <ordre>           # lance une fois, tout de suite
+brigade order pause <ordre>         # suspend la surveillance
+brigade order resume <ordre>        # la reprend
+```
+
+- **Le premier passage part au tick qui suit la programmation**, les suivants à l'heure dite.
+- **Un échec gare l'ordre**, avec sa cause dans `brigade inbox list`, et un ordre garé n'est plus lancé par les ticks :
+  la cause levée, `brigade order run <ordre>` le relance et le remet à son horaire.
+- Mettre le projet en pause ne suspend pas l'ordre : brigade refuse alors la demande, et un écart nouveau gare l'ordre.
+- brigade lit la recette et lance la commande dans le checkout principal, tel qu'il est, sans rien y changer : le
+  garder à jour de `master`, sinon la comparaison se fait avec un corpus et une empreinte périmés.

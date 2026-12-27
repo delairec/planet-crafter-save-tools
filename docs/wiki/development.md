@@ -356,6 +356,17 @@ bun run detect:game-release --update-fingerprint
 Rewrites `scripts/game-release/saveFields.json` from the installed game. Run it in the pull request that adapts the code
 to a release, once the code reads and writes the fields the findings named.
 
+```
+bun run --silent watch:game-release <project>
+```
+
+Runs the detection and hands its findings to [brigade](https://github.com/delairec/brigade/wiki), the tool that plans
+and delivers the tasks of this repository on its owner's machine: one request asking for the plan of the adaptation,
+under the name `<project>` has in brigade. A finding whose key stands in a request of the project, a cancelled one
+included, is not asked for again. Without a finding, brigade is not called. The command exits with `1`, the cause on the
+standard error, when the detection could not conclude or when brigade refused. The `RECIPE` `watch_game_release` of the
+corpus is what brigade runs on a schedule.
+
 ## Save Manager UI
 
 ```
