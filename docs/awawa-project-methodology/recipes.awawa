@@ -45,3 +45,15 @@ RECIPE heavy
 		ARGV "bun"
 		ARGV "run"
 		ARGV "test:ui"
+
+RECIPE watch_game_release
+	DESC "asks brigade for the plan of the adaptation when the installed game moved ahead of the"
+		+ "code"
+	SCHEMA_VERSION 1
+	MAX_WALL 10
+	STEP command
+		ARGV "bun"
+		ARGV "run"
+		ARGV "--silent"
+		ARGV "watch:game-release"
+		ARGV "{project}"
