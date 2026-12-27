@@ -155,7 +155,11 @@ LIMITATION SubmergedMachinesAreCountedAsDrawingPower
 		+ "the machine runs. The water level differs from lake to lake and rises with the"
 		+ "terraformation, so no rule on the height tells a submerged machine from one on dry"
 		+ "ground: on Prime, machines standing 14 to 20 meters high on dry ground draw their full"
-		+ "level while the submerged drills stand at 13"
+		+ "level while the submerged drills stand at 13. The game decides it from the position of"
+		+ "the machine raised by 2 meters, tested against the water volumes of the planet, unless"
+		+ "the machine is built to work under water. The volumes, their rise and that flag are data"
+		+ "of the game assets; reading them was turned down on 2026-12-27 for the size of the gap,"
+		+ "under 1 % of the consumption in the one case measured"
 	SOURCE "Owner's reading in game on 2026-09-25 of the private save Custom-2-max-data: on Prime"
 		+ "the HUD prints a consumption of 19146.3 kW where the tool computes 19311.8 kW, and the"
 		+ "165.5 kW gap is exactly one OreExtractor2 and three Drill0 placed under a lake, which"
@@ -163,6 +167,11 @@ LIMITATION SubmergedMachinesAreCountedAsDrawingPower
 		PR 178
 		REF @GAME_RELEASE.2.103
 		REF @PROJECT.DNC
+	SOURCE "Game assembly Assembly-CSharp.dll of release 2.210, Steam build 27444506, decompiled on"
+		+ "2026-12-26: RequireEnergy.CheckEnergyStatus sets the energy of a world object to 0 when"
+		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
+		+ "JsonableWorldObject saves no energy"
+		REF @GAME_RELEASE.2.210
 
 LIMITATION ARuntimeReachedModuleEscapesTheStaticCoverageGate
 	SYMPTOM "A module a test reaches only at run time, as a process the test spawns or as the"

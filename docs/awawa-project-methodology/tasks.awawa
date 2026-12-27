@@ -3546,10 +3546,12 @@ TASK T202
 
 TASK T203
 	TITLE "Match the power of a planet with the one the game shows in release 2.210"
-	STATUS draft
+	STATUS archived
+	ARCHIVED_ON 2026-12-27
 	TYPE fix
-	DESC "refine with the owner first: needs one save of 2.210 and, for the same planet, the energy"
-		+ "window of the game, which lists the machines, their number and their kW"
+	DESC "archived undelivered on 2026-12-27: the gap it was opened for does not exist, and the"
+		+ "machines under water stay the limitation they were"
+		REF @LIMITATION.SubmergedMachinesAreCountedAsDrawingPower
 	SPEC "on that save, the production and the consumption of the planet equal those the game"
 		+ "shows, or each gap is a machine named with its cause"
 	SPEC "a machine the game stops under water counts for nothing in the power of its planet, or"
@@ -3573,15 +3575,23 @@ TASK T203
 		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
 		+ "JsonableWorldObject saves no energy"
 		REF @GAME_RELEASE.2.210
+	SOURCE "Measured on 2026-12-27 on a private save of 2.210 against the energy window of the"
+		+ "game, on Skeo: production 22904.50 kW and consumption 12499.35 kW in both, to the"
+		+ "hundredth; the owner withdrew the observation of 2026-12-26 and ruled the archiving"
+		REF @GAME_RELEASE.2.210
 
 TASK T204
-	TITLE "Answer 404, uncached, for an unknown address under the asset folder"
-	STATUS draft
+	TITLE "Answer 404, uncached, for every unknown address of the site"
+	STATUS todo
 	TYPE fix
-	DESC "refine with the owner first: whether the other unknown addresses, which show the Not"
-		+ "Found page with 200, answer 404 as well"
+	CORRECTS 309
 	SPEC "on the Netlify preview, an address under /assets/ that names no file of the build answers"
 		+ "404, with no Cache-Control that lets a browser or a proxy keep it"
+	SPEC "on the Netlify preview, any other address that is neither a page nor a file of the site"
+		+ "answers 404 and shows the Not Found page, with no Cache-Control that lets a browser or a"
+		+ "proxy keep it"
+	SPEC "each page of the site opened by its address keeps the status it answers today, a"
+		+ "redirection included"
 	SPEC "a file of the build under /assets/ keeps the status, the type and the one-year immutable"
 		+ "cache it has today"
 	RATIONALE "The server renders the Not Found page for such an address and answers it with the"
@@ -3594,5 +3604,7 @@ TASK T204
 		+ "/assets/ on the preview of the Solid 2 migration; the same name outside the asset folder"
 		+ "answers 200 with no-cache"
 		PR 309
+	SOURCE "Owner ruling of 2026-12-27, refining the task: the 404 holds for every unknown address,"
+		+ "not for the asset folder alone"
 	SOURCE "Owner ruling of 2026-12-26: the defect predates the migration and is a task of its own"
 		PR 309
