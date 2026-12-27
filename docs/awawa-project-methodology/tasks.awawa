@@ -3546,10 +3546,12 @@ TASK T202
 
 TASK T203
 	TITLE "Match the power of a planet with the one the game shows in release 2.210"
-	STATUS draft
+	STATUS archived
+	ARCHIVED_ON 2026-12-27
 	TYPE fix
-	DESC "refine with the owner first: needs one save of 2.210 and, for the same planet, the energy"
-		+ "window of the game, which lists the machines, their number and their kW"
+	DESC "archived undelivered on 2026-12-27: the gap it was opened for does not exist, and the"
+		+ "machines under water stay the limitation they were"
+		REF @LIMITATION.SubmergedMachinesAreCountedAsDrawingPower
 	SPEC "on that save, the production and the consumption of the planet equal those the game"
 		+ "shows, or each gap is a machine named with its cause"
 	SPEC "a machine the game stops under water counts for nothing in the power of its planet, or"
@@ -3572,6 +3574,10 @@ TASK T203
 		+ "2026-12-26: RequireEnergy.CheckEnergyStatus sets the energy of a world object to 0 when"
 		+ "WaterHandler.IsUnderWater holds 2 meters above it and worksUnderWater is false;"
 		+ "JsonableWorldObject saves no energy"
+		REF @GAME_RELEASE.2.210
+	SOURCE "Measured on 2026-12-27 on a private save of 2.210 against the energy window of the"
+		+ "game, on Skeo: production 22904.50 kW and consumption 12499.35 kW in both, to the"
+		+ "hundredth; the owner withdrew the observation of 2026-12-26 and ruled the archiving"
 		REF @GAME_RELEASE.2.210
 
 TASK T204
