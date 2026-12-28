@@ -11,7 +11,6 @@ import {
 } from './scenarioSteps';
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
-const otherPlayerSaveFixturePath = locateTheFixture('other-player_valid.json');
 
 const sevenDaysDelay = 'retention-delay-0';
 const thirtyDaysDelay = 'retention-delay-1';
@@ -215,15 +214,14 @@ test.describe('Retention delay of the kept saves', () => {
       await openTheClearHistoryConfirmation(page);
       await page.getByTestId('clear-history-and-leave-the-save-open').click();
       await expect(page.getByTestId('kept-saves-empty')).toBeVisible();
-      await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
-      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json']);
+      await keepTheBaselineSave(page);
       await page.clock.setFixedTime(eightDaysLater);
 
       // Act
       await page.reload();
 
       // Assert
-      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json']);
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
     });
   });
 
