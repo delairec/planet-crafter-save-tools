@@ -11,6 +11,7 @@ import {preventDropOutsideAreas} from "~/lib/preventDropOutsideAreas";
 import {PAGE_PATHS} from "~/lib/pagePaths";
 import {version} from "../package.json";
 import {LoadedSaveProvider} from "~/providers/LoadedSaveProvider.tsx";
+import {KeptSavesProvider} from "~/providers/KeptSavesProvider.tsx";
 import {MergedSavesProvider} from "~/providers/MergedSavesProvider.tsx";
 import {PowerDisplayFormProvider} from "~/providers/PowerDisplayFormProvider.tsx";
 
@@ -49,11 +50,13 @@ export default function App() {
   return (
     <Loading>
       <MergedSavesProvider>
-        <PowerDisplayFormProvider>
-          <Router>
-            {(props) => <Layout {...props}/>}
-          </Router>
-        </PowerDisplayFormProvider>
+        <KeptSavesProvider>
+          <PowerDisplayFormProvider>
+            <Router>
+              {(props) => <Layout {...props}/>}
+            </Router>
+          </PowerDisplayFormProvider>
+        </KeptSavesProvider>
       </MergedSavesProvider>
     </Loading>
   );

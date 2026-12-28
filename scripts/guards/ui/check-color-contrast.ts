@@ -384,6 +384,13 @@ export const TOKEN_PAIRS: TokenPair[] = [
     background: 'canvas'
   },
   {
+    description: 'the warning shown before saves are kept in the browser, on its dialog',
+    file: 'packages/ui-save-manager/src/styles/loadSave.css',
+    selector: '.remember-saves-confirmation',
+    foreground: 'content',
+    background: 'surface-card'
+  },
+  {
     description: 'the hint beside a section title, on the page background',
     file: 'packages/ui-save-manager/src/styles/components.css',
     selector: '.section-title-hint',

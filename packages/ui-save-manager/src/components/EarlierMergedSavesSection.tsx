@@ -11,10 +11,10 @@ export default function EarlierMergedSavesSection(props: EarlierMergedSavesSecti
   return (
     <Show when={props.mergedSaves().length > 0}>
       <Card title={earlierMergedSavesTitle} testId="earlier-merged-saves">
-        <ul class="earlier-merged-saves">
+        <ul class="saves-list">
           <For each={props.mergedSaves()}>
             {(mergedSave, index) => (
-              <li class="earlier-merged-save" data-testid={`earlier-merged-save-${index()}`}>
+              <li class="saves-list-item" data-testid={`earlier-merged-save-${index()}`}>
                 <code data-testid={`earlier-merged-save-file-name-${index()}`}>{mergedSave.fileName}</code>
                 <a class="button-link button-compact" data-testid={`earlier-merged-save-download-${index()}`}
                    href={mergedSave.downloadUrl} download={mergedSave.fileName}>{mergeResultSectionDownloadLinkLabel}</a>

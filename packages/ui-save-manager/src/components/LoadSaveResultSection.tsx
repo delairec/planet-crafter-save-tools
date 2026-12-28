@@ -1,6 +1,6 @@
 import {Accessor, Show} from 'solid-js';
 import ValidationMessagesList from '~/components/validation/ValidationMessagesList';
-import {type LoadSaveResult} from '~/components/LoadSaveSection';
+import {type LoadSaveResult} from '~/hooks/useSaveLoad';
 import {displayRouteErrorsTitle, displayRouteFileInputLabel, displayRouteWarningsTitle} from '~/messages/displayRouteMessages';
 
 interface LoadSaveResultSectionProps {

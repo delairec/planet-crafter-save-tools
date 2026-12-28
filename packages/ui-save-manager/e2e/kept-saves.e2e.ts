@@ -2,7 +2,13 @@ import {readFile} from 'node:fs/promises';
 import {type Page} from '@playwright/test';
 import {breakTheKeptSaves} from './helpers/breakTheKeptSaves';
 import {failEveryCallOf} from './helpers/failEveryCallOf';
-import {failEveryStorageAccess} from './helpers/failEveryStorageAccess';
+import {
+  failEveryStorageAccess,
+  putTheStorageOutOfReach,
+  putTheStorageUnderControl,
+  putTheStorageWithinReach
+} from './helpers/controlTheStorage';
+import {holdEveryPaint} from './helpers/holdEveryPaint';
 import {expect, test} from './scenarioTest';
 import {
   findTheKeptSaveFileNames,
@@ -56,6 +62,7 @@ test.describe('Kept saves', () => {
       await expect(page.getByTestId('remember-saves')).toHaveText('Remember saves');
       await expect(page.getByTestId('remember-saves-confirmation')).toBeHidden();
       await expect(page.getByTestId('kept-saves-title')).toBeHidden();
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeHidden();
     });
   });
 
@@ -269,6 +276,23 @@ test.describe('Kept saves', () => {
     });
   });
 
+  test.describe('When a kept save is being loaded again', () => {
+    test('should show a busy indicator and keep the button out of reach', async ({page}) => {
+      // Arrange
+      await openTheLoadSavePageRememberingSaves(page);
+      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+      await holdEveryPaint(page);
+
+      // Act
+      await page.getByTestId('kept-save-load-again-0').click();
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-busy-indicator')).toBeVisible();
+      await expect(page.getByTestId('kept-save-load-again-0')).toBeDisabled();
+    });
+  });
+
   test.describe('When a kept save raising a warning is loaded again', () => {
     test('should show the warning as for a picked file', async ({page}) => {
       // Arrange
@@ -359,6 +383,38 @@ test.describe('Kept saves', () => {
 
       // Assert
       await expect(page.getByTestId('overview-identity-title')).toHaveText('Merged Save');
+    });
+
+    test('should withdraw the message once the storage answers again', async ({page}) => {
+      // Arrange
+      await failEveryStorageAccess(page);
+      await page.goto('/load-save');
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeVisible();
+      await putTheStorageWithinReach(page);
+
+      // Act
+      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
+
+      // Assert
+      await expect(page.getByTestId('remember-saves')).toBeVisible();
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeHidden();
+    });
+  });
+
+  test.describe('When the storage of the browser fails as the warning is confirmed', () => {
+    test('should close the warning, say so and still offer to remember saves', async ({page}) => {
+      // Arrange
+      await putTheStorageUnderControl(page);
+      await openTheRememberSavesWarning(page);
+      await putTheStorageOutOfReach(page);
+
+      // Act
+      await page.getByTestId('confirm-remember-saves').click();
+
+      // Assert
+      await expect(page.getByTestId('remember-saves-confirmation')).toBeHidden();
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeVisible();
+      await expect(page.getByTestId('remember-saves')).toBeVisible();
     });
   });
 });
