@@ -1373,7 +1373,8 @@ TASK T153
 
 TASK T154
 	TITLE "Let the reader choose how long the saves kept in the browser stay there"
-	STATUS todo
+	STATUS implemented
+	DELIVERED_BY 323
 	TYPE feat
 	SPEC "the Remember saves modal offers two retention delays, 7 days and 30 days, 7 days"
 		+ "preselected, and says that a kept save is removed once the delay has passed since it was"
