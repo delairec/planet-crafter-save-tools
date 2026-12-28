@@ -37,14 +37,16 @@ brigade project add . --name planet_crafter_save_tools --corpus-mode control --c
   && brigade project pause planet_crafter_save_tools
 ```
 
-La pause empêche tout lancement tant que les deux réglages suivants, qu'aucune commande de brigade n'écrit, ne sont pas
+La pause empêche tout lancement tant que les trois réglages suivants, qu'aucune commande de brigade n'écrit, ne sont pas
 posés dans `projects.awawa` du registre (`~/.config/brigade/` par défaut). Dans l'entité `PROJECT`, le scan de
 confidentialité refuse tout identifiant de compte Steam sauf ceux de la famille synthétique
-(@DECISION.SteamIdentifiersAreAnonymisedLikeNames) ; la `POLICY` laisse au propriétaire la fusion d'un plan :
+(@DECISION.SteamIdentifiersAreAnonymisedLikeNames), et `MERGE squash` remplace le `rebase` par défaut ; la `POLICY`
+laisse au propriétaire la fusion d'un plan :
 
 ```
 PROJECT planet_crafter_save_tools
 	…
+	MERGE squash
 	PRIVATE "76561[0-9]{12}"
 	PUBLIC "765611900000000[0-9]{2}"
 	STATUS paused
@@ -58,7 +60,7 @@ Puis, dans le registre :
 
 ```
 awawa fmt . && awawa lint --strict . \
-  && git commit -am "projects: planet_crafter_save_tools, its privacy patterns and its policy"
+  && git commit -am "projects: planet_crafter_save_tools, its merge method, its privacy patterns and its policy"
 ```
 
 ## Vérifier, lancer, mettre en pause
