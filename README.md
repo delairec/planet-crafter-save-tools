@@ -41,7 +41,9 @@
 - **Check a save** against the game's format, and see exactly which part is wrong, thanks to a validator running against
   your save before it is displayed.
 
-**Your saves stay on your computer.** Everything runs in your browser: the page never sends a save anywhere.
+**Your saves stay on your computer.** Everything runs in your browser: the page never sends a save anywhere. It keeps
+none of them either, unless you press "Remember saves": the last five you load then stay in this browser, ready to load
+again, until you remove them.
 
 ## Coming next
 

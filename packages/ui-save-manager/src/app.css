@@ -9,6 +9,7 @@
 @import "styles/shell/breadcrumb.css";
 @import "styles/shell/menu.css";
 @import "styles/home.css";
+@import "styles/loadSave.css";
 @import "styles/components.css";
 @import "styles/overview.css";
 @import "styles/players.css";
