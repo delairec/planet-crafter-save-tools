@@ -17,6 +17,7 @@ import {TerraformationPageViewModel} from "core-mapping/display/presentation/vie
 import {PlayersPageViewModel} from "core-mapping/display/presentation/viewModels/PlayersPageViewModel";
 import {SaveIdentityViewModel} from "core-mapping/display/presentation/viewModels/SaveIdentityViewModel";
 import {PlayersMenuViewModel} from "core-mapping/display/presentation/viewModels/PlayersMenuViewModel";
+import {type KeptSave} from "~/lib/KeptSave";
 import {LoadOutcome, settleLoad} from "~/lib/settleLoad";
 
 export interface LoadedSaveViewModels {
@@ -28,10 +29,7 @@ export interface LoadedSaveViewModels {
   playersMenu: Accessor<LoadOutcome<PlayersMenuViewModel> | undefined>;
   overviewPage: Accessor<LoadOutcome<OverviewPageViewModel> | undefined>;
 }
-export interface ValidatedSave {
-  content: string;
-  fileName: string;
-  fileSize: number;
+interface ValidatedSave extends KeptSave {
   warnings: SaveValidationMessageViewModel[];
 }
 

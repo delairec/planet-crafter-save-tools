@@ -3,7 +3,7 @@ import {measureTheHorizontalScrollOfThePage} from './helpers/measureTheHorizonta
 import {reachWithTheTabKey} from './helpers/reachWithTheTabKey';
 import {triggerSaveFileMerge} from './helpers/triggerSaveFileMerge';
 import {expect, test} from './scenarioTest';
-import {locateTheFixture, openThePageOfTheMenu, visualizeTheSave} from './scenarioSteps';
+import {findTheKeptSaveFileNames, locateTheFixture, openThePageOfTheMenu, rememberTheSaves, visualizeTheSave} from './scenarioSteps';
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 const otherPlayerSaveFixturePath = locateTheFixture('other-player_valid.json');
@@ -56,6 +56,38 @@ test.describe('Save manager at phone width', () => {
 
       // Assert
       await expect(page.getByTestId('save-file')).toBeVisible();
+      expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+    });
+  });
+
+  test.describe('When the Remember saves button is pressed on a screen 360 pixels wide', () => {
+    test('should fit the warning to the screen without a horizontal scroll', async ({page}) => {
+      // Arrange
+      await page.goto('/load-save');
+
+      // Act
+      await page.getByTestId('remember-saves').click();
+
+      // Assert
+      await expect(page.getByTestId('remember-saves-warning')).toBeVisible();
+      const confirmation = (await page.getByTestId('remember-saves-confirmation').boundingBox())!;
+      expect(confirmation.x).toBeGreaterThanOrEqual(wholeScreen.x);
+      expect(confirmation.x + confirmation.width).toBeLessThanOrEqual(wholeScreen.width);
+      expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+    });
+  });
+
+  test.describe('When a kept save is listed on a screen 360 pixels wide', () => {
+    test('should fit the list to the screen without a horizontal scroll', async ({page}) => {
+      // Arrange
+      await visualizeTheSave(page, otherPlayerSaveFixturePath);
+      await openThePageOfThePhoneMenu(page, 'Load another save');
+
+      // Act
+      await rememberTheSaves(page);
+
+      // Assert
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json']);
       expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
     });
   });
