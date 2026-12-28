@@ -4,26 +4,26 @@ import {type KeptSaves} from './KeptSave';
 
 describe('clearKeptSaves', () => {
   describe('When the reader still wants saves to be stored', () => {
-    it('should remove every kept save and be ready to keep the saves loaded next', () => {
+    it('should remove every kept save and be ready to keep the saves loaded next for the same delay', () => {
       // Arrange
-      const savesKeptBefore = [
+      const savesKeptBefore: KeptSaves = {retentionDelayInDays: 30, saves: [
         {fileName: 'Survival-2.json', fileSize: 20, content: 'second', loadedAt: 2},
         {fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}
-      ];
+      ]};
       const isStorageStopped = false;
 
       // Act
       const keptSaves = clearKeptSaves(savesKeptBefore, isStorageStopped);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([]);
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 30, saves: []});
     });
   });
 
   describe('When the reader stops the storage of saves', () => {
     it('should remove every kept save and no longer keep the saves loaded next', () => {
       // Arrange
-      const savesKeptBefore = [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}];
+      const savesKeptBefore: KeptSaves = {retentionDelayInDays: 30, saves: [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]};
       const isStorageStopped = true;
 
       // Act

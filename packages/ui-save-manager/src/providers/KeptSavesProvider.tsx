@@ -3,17 +3,20 @@ import {type JSX} from "@solidjs/web";
 import {clearKeptSaves} from "~/lib/clearKeptSaves";
 import {type KeptSave, type KeptSaves} from "~/lib/KeptSave";
 import {keepLoadedSave} from "~/lib/keepLoadedSave";
-import {readKeptSaves} from "~/lib/readKeptSaves";
+import {removeExpiredSaves} from "~/lib/removeExpiredSaves";
 import {removeKeptSave} from "~/lib/removeKeptSave";
+import {type RetentionDelayInDays} from "~/lib/retentionDelays";
 import {startKeepingSaves} from "~/lib/startKeepingSaves";
 import {updateKeptSaves} from "~/lib/updateKeptSaves";
 import {keptSaveNotRemovedMessage, keptSavesStorageFailedMessage, loadedSaveNotKeptMessage} from "~/messages/keptSavesMessages";
+
+const EXPIRY_CHECK_INTERVAL_IN_MILLISECONDS = 60_000;
 
 export interface SavesHistory {
   keptSaves: Accessor<KeptSaves>;
   isKeepingOffered: Accessor<boolean>;
   storageFailureMessage: Accessor<string | null>;
-  startKeepingSaves: (loadedSave: KeptSave | null) => void;
+  startKeepingSaves: (loadedSave: KeptSave | null, retentionDelayInDays: RetentionDelayInDays) => void;
   keepLoadedSave: (loadedSave: KeptSave) => void;
   removeKeptSave: (removedSave: KeptSave) => void;
   clearKeptSaves: (isStorageStopped: boolean) => Promise<void>;
@@ -27,6 +30,7 @@ interface KeptSavesProviderProps {
 
 export function KeptSavesProvider(props: KeptSavesProviderProps) {
   const [storedHistory, setStoredHistory] = createSignal<{keptSaves: KeptSaves} | null>(null);
+  const [currentTime, setCurrentTime] = createSignal<number>(Date.now());
   const [storageFailureMessage, setStorageFailureMessage] = createSignal<string | null>(null);
 
   const showTheStoredHistory = async (storageAccess: Promise<KeptSaves>) => {
@@ -45,17 +49,23 @@ export function KeptSavesProvider(props: KeptSavesProviderProps) {
   };
 
   onSettled(() => {
-    void showOnceStored(readKeptSaves(), keptSavesStorageFailedMessage);
+    void showOnceStored(
+      updateKeptSaves((storedSaves) => removeExpiredSaves(storedSaves, Date.now())),
+      keptSavesStorageFailedMessage
+    );
+    const expiryCheck = setInterval(() => setCurrentTime(Date.now()), EXPIRY_CHECK_INTERVAL_IN_MILLISECONDS);
+
+    return () => clearInterval(expiryCheck);
   });
 
-  const keptSaves = () => storedHistory()?.keptSaves;
+  const keptSaves = () => removeExpiredSaves(storedHistory()?.keptSaves, currentTime());
 
   const savesHistory: SavesHistory = {
     keptSaves,
     isKeepingOffered: () => storedHistory() !== null && !keptSaves(),
     storageFailureMessage,
-    startKeepingSaves: (loadedSave) => void showOnceStored(
-      updateKeptSaves((storedSaves) => startKeepingSaves(storedSaves, loadedSave)),
+    startKeepingSaves: (loadedSave, retentionDelayInDays) => void showOnceStored(
+      updateKeptSaves((storedSaves) => startKeepingSaves(storedSaves, loadedSave, retentionDelayInDays)),
       keptSavesStorageFailedMessage
     ),
     keepLoadedSave: (loadedSave) => void showOnceStored(

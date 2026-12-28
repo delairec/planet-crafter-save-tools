@@ -5167,13 +5167,12 @@ DECISION TheGameReleaseWatchHandsItsFindingsToBrigadeInOneStep
 		PR 314
 
 DECISION TheKeptSavesLiveInOneRecordOfABrowserDatabase
-	SPEC "the saves kept in the browser are one record of an IndexedDB database, the list of the"
-		+ "saves newest first; no list means that saves are not kept, an empty list that they are"
-		+ "and none is kept yet"
+	SPEC "the saves kept in the browser are one record of an IndexedDB database, the retention"
+		+ "delay and the list of the saves newest first; no such record means that saves are not"
+		+ "kept, an empty list that they are and none is kept yet"
 		IMPL "packages/ui-save-manager/src/lib/openSaveManagerDatabase.ts::export const"
 			+ "KEPT_SAVES_KEY = 'kept-saves';"
-		IMPL "packages/ui-save-manager/src/lib/KeptSave.ts::export type KeptSaves = KeptSave[] |"
-			+ "undefined;"
+		IMPL "packages/ui-save-manager/src/lib/KeptSave.ts::export type KeptSaves ="
 		ENFORCED_BY "packages/ui-save-manager/src/lib/startKeepingSaves.spec.ts::should be ready to"
 			+ "keep the saves loaded next"
 		ENFORCED_BY "packages/ui-save-manager/src/lib/keepLoadedSave.spec.ts::should keep nothing"
@@ -5267,3 +5266,33 @@ DECISION OneConfirmationClearsTheKeptSavesForBothButtons
 	SOURCE "Ruled while delivering T153, which asks for two buttons running the same code and"
 		+ "leaves the failure of the removal open"
 		PR 322
+
+DECISION AnExpiredSaveIsRemovedWhenAPageOpensAndHiddenWhileOneStaysOpen
+	SPEC "every page that opens removes the expired saves from the browser in the transaction that"
+		+ "reads the kept saves, before any is shown"
+		IMPL "packages/ui-save-manager/src/providers/KeptSavesProvider.tsx::updateKeptSaves((storedSaves)"
+			+ "=> removeExpiredSaves(storedSaves, Date.now()))"
+		ENFORCED_BY "packages/ui-save-manager/e2e/retention-delay.e2e.ts::should remove the save"
+			+ "from the browser"
+	SPEC "a page that stays open compares the kept saves with the clock every minute and hides the"
+		+ "expired ones; the next page that opens removes them from the browser"
+		IMPL "packages/ui-save-manager/src/providers/KeptSavesProvider.tsx::EXPIRY_CHECK_INTERVAL_IN_MILLISECONDS"
+			+ "= 60_000"
+		ENFORCED_BY "packages/ui-save-manager/e2e/retention-delay.e2e.ts::should no longer list the"
+			+ "save"
+	SPEC "the delay confirmed last holds for every kept save, those another tab kept under another"
+		+ "delay included"
+		IMPL "packages/ui-save-manager/src/lib/startKeepingSaves.ts::{retentionDelayInDays, saves:"
+			+ "keptSaves?.saves ?? []}"
+		ENFORCED_BY "packages/ui-save-manager/src/lib/startKeepingSaves.spec.ts::under the delay"
+			+ "chosen last"
+	REJECTED "a delay written in each kept save: a history cleared without stopping the storage"
+		+ "would lose the delay chosen"
+	REJECTED "a timer set for the moment a save expires: 30 days exceed the longest delay a browser"
+		+ "timer holds, about 24.8 days, beyond which it fires at once"
+	APPLIES_TO_PACKAGE @PACKAGE.ui_save_manager
+	APPLIES_TO_TASK @TASK.T154
+	RATIONALE "A tab can stay open longer than the delay, so a list read when it opened would still"
+		+ "show and load an expired save"
+	SOURCE "Ruled while delivering T154, which leaves open what a page left open shows and which"
+		+ "delay holds when two tabs confirm different ones"

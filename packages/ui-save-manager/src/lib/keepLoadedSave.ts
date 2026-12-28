@@ -9,7 +9,7 @@ export function keepLoadedSave(keptSaves: KeptSaves, loadedSave: KeptSave): Kept
   }
 
   const {fileName, fileSize, content, loadedAt} = loadedSave;
-  const otherSaves = keptSaves.filter((keptSave) => !isSameSave(keptSave, loadedSave));
+  const otherSaves = keptSaves.saves.filter((keptSave) => !isSameSave(keptSave, loadedSave));
 
-  return [{fileName, fileSize, content, loadedAt}, ...otherSaves].slice(0, KEPT_SAVES_LIMIT);
+  return {...keptSaves, saves: [{fileName, fileSize, content, loadedAt}, ...otherSaves].slice(0, KEPT_SAVES_LIMIT)};
 }

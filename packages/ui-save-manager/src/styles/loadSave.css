@@ -24,3 +24,18 @@
     margin-block-start: var(--space-md);
     margin-inline-start: auto;
 }
+
+.retention-delays {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.retention-delay {
+    margin-inline-end: var(--space-lg);
+}
+
+.retention-delay input {
+    margin: 0 var(--space-sm) 0 0;
+}

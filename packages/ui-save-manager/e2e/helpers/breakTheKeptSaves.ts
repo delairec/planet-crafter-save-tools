@@ -14,7 +14,8 @@ export async function breakTheKeptSaves(page: Page, brokenContent: string): Prom
       const history = transaction.objectStore('history');
       const reading = history.get('kept-saves');
       reading.onsuccess = () => {
-        history.put(reading.result.map((keptSave: object) => ({...keptSave, content})), 'kept-saves');
+        const saves = reading.result.saves.map((keptSave: object) => ({...keptSave, content}));
+        history.put({...reading.result, saves}, 'kept-saves');
       };
       transaction.onabort = () => reject(transaction.error);
       transaction.oncomplete = () => {

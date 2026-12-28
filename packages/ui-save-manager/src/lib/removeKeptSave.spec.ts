@@ -6,35 +6,35 @@ describe('removeKeptSave', () => {
   describe('When one of the kept saves is removed', () => {
     it('should leave the others, one of the same file name included', () => {
       // Arrange
-      const savesKeptBefore = [
+      const savesKeptBefore: KeptSaves = {retentionDelayInDays: 30, saves: [
         {fileName: 'Survival-1.json', fileSize: 20, content: 'of Chileny', loadedAt: 3},
         {fileName: 'Survival-1.json', fileSize: 10, content: 'of Salengor', loadedAt: 2},
         {fileName: 'Survival-2.json', fileSize: 10, content: 'of Salengor', loadedAt: 1}
-      ];
+      ]};
       const removedSave = {fileName: 'Survival-1.json', fileSize: 10, content: 'of Salengor', loadedAt: 2};
 
       // Act
       const keptSaves = removeKeptSave(savesKeptBefore, removedSave);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 30, saves: [
         {fileName: 'Survival-1.json', fileSize: 20, content: 'of Chileny', loadedAt: 3},
         {fileName: 'Survival-2.json', fileSize: 10, content: 'of Salengor', loadedAt: 1}
-      ]);
+      ]});
     });
   });
 
   describe('When the last kept save is removed', () => {
     it('should still be ready to keep the saves loaded next', () => {
       // Arrange
-      const savesKeptBefore = [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}];
+      const savesKeptBefore: KeptSaves = {retentionDelayInDays: 30, saves: [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]};
       const removedSave = {fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1};
 
       // Act
       const keptSaves = removeKeptSave(savesKeptBefore, removedSave);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([]);
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 30, saves: []});
     });
   });
 
