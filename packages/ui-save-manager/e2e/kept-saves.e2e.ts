@@ -13,11 +13,12 @@ import {
 import {failEveryPaintOfTheOpenPage, holdEveryPaint, releaseTheHeldPaints} from './helpers/controlThePaints';
 import {expect, test} from './scenarioTest';
 import {
+  expectSavesNotToBeKept,
   findTheKeptSaveFileNames,
   locateTheFixture,
+  openTheLoadSavePageRememberingSaves,
   openThePageOfTheMenu,
   openTheRememberSavesWarning,
-  rememberTheSaves,
   visualizeAndComeBackToTheLoadSavePage,
   visualizeTheSave
 } from './scenarioSteps';
@@ -34,11 +35,6 @@ const rememberSavesWarning =
 
 const fiveMinutesPastTwo = '2026-12-28T14:05:00Z';
 const twentyMinutesPastTwo = '2026-12-28T14:20:00Z';
-
-async function openTheLoadSavePageRememberingSaves(page: Page): Promise<void> {
-  await page.goto('/load-save');
-  await rememberTheSaves(page);
-}
 
 async function keepTheBaselineThenTheOtherPlayerSave(page: Page): Promise<void> {
   await openTheLoadSavePageRememberingSaves(page);
@@ -114,8 +110,7 @@ test.describe('Kept saves', () => {
       await page.reload();
 
       // Assert
-      await expect(page.getByTestId('remember-saves')).toBeVisible();
-      await expect(page.getByTestId('kept-saves-title')).toBeHidden();
+      await expectSavesNotToBeKept(page);
     });
   });
 

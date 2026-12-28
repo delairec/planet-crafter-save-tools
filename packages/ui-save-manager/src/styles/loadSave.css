@@ -19,28 +19,8 @@
     }
 }
 
-.remember-saves-confirmation {
-    --confirmation-max-width: 32rem;
-
-    max-width: min(var(--confirmation-max-width), calc(100% - var(--space-xxl)));
-    padding: var(--space-lg);
-    border: var(--border-card);
-    border-radius: var(--radius-sm);
-    background-color: var(--surface-card);
-    color: var(--content);
-}
-
-.remember-saves-confirmation::backdrop {
-    background-color: color-mix(in srgb, var(--canvas) 70%, transparent);
-}
-
-.remember-saves-confirmation h4 {
-    margin: 0;
-}
-
-.remember-saves-choices {
+.kept-saves-clear-history {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: var(--space-md);
+    margin-block-start: var(--space-md);
+    margin-inline-start: auto;
 }
