@@ -7,9 +7,14 @@ export const keptSavesTitle = 'Saves kept in this browser';
 export const noKeptSaveMessage = 'No save is kept yet. The next saves you load will be listed here.';
 export const loadKeptSaveAgainButtonLabel = 'Load again';
 export const keptSavesStorageFailedMessage = 'The saves kept in this browser are out of reach.';
+export const loadedSaveNotKeptMessage = 'The last save you loaded could not be kept in this browser.';
+export const keptSaveNotRemovedMessage = 'The save could not be removed from this browser.';
 
 /** @param {string} loadDate */
 export const resolveKeptSaveLoadDateLabel = (loadDate) => `Loaded on ${loadDate}`;
 
-/** @param {string} fileName */
-export const resolveRemoveKeptSaveButtonLabel = (fileName) => `Remove ${fileName} from this browser`;
+/**
+ * @param {string} fileName
+ * @param {string} loadDate
+ */
+export const resolveRemoveKeptSaveButtonLabel = (fileName, loadDate) => `Remove ${fileName}, loaded on ${loadDate}, from this browser`;

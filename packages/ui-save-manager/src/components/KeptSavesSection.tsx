@@ -6,7 +6,6 @@ import {useKeptSaves} from '~/hooks/useKeptSaves';
 import {useLoadedSave} from '~/hooks/useLoadedSave.ts';
 import {type SaveLoadHandlers, useSaveLoad} from '~/hooks/useSaveLoad';
 import {type KeptSave} from '~/lib/KeptSave';
-import {keptSavesStorageFailedMessage} from '~/messages/keptSavesMessages';
 
 export default function KeptSavesSection(props: SaveLoadHandlers) {
   const savesHistory = useKeptSaves();
@@ -29,8 +28,10 @@ export default function KeptSavesSection(props: SaveLoadHandlers) {
           </KeptSavesList>
         )}
       </Show>
-      <Show when={savesHistory.hasStorageFailed()}>
-        <p class="text-color-danger" data-testid="kept-saves-storage-failure-message">{keptSavesStorageFailedMessage}</p>
+      <Show when={savesHistory.storageFailureMessage()}>
+        {(storageFailureMessage) => (
+          <p class="text-color-danger" data-testid="kept-saves-storage-failure-message">{storageFailureMessage()}</p>
+        )}
       </Show>
     </section>
   );

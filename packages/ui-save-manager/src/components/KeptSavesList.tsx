@@ -32,12 +32,12 @@ export default function KeptSavesList(props: KeptSavesListProps) {
             {(keptSave, index) => (
               <li class="saves-list-item">
                 <code id={`${listId}-file-name-${index()}`} class="kept-save-file-name" data-testid={`kept-save-file-name-${index()}`}>{keptSave.fileName}</code>
-                <span data-testid={`kept-save-load-date-${index()}`}>{resolveKeptSaveLoadDateLabel(formatLoadDate(keptSave.loadedAt))}</span>
+                <span id={`${listId}-load-date-${index()}`} data-testid={`kept-save-load-date-${index()}`}>{resolveKeptSaveLoadDateLabel(formatLoadDate(keptSave.loadedAt))}</span>
                 <span class="kept-save-actions">
                   <button type="button" id={`${listId}-load-again-${index()}`} class="button-compact" data-testid={`kept-save-load-again-${index()}`}
-                          aria-labelledby={`${listId}-load-again-${index()} ${listId}-file-name-${index()}`}
+                          aria-labelledby={`${listId}-load-again-${index()} ${listId}-file-name-${index()} ${listId}-load-date-${index()}`}
                           disabled={props.isLoading} onClick={() => props.onLoadAgain(keptSave)}>{loadKeptSaveAgainButtonLabel}</button>
-                  <IconButton icon={crossIcon} label={resolveRemoveKeptSaveButtonLabel(keptSave.fileName)} testId={`kept-save-remove-${index()}`}
+                  <IconButton icon={crossIcon} label={resolveRemoveKeptSaveButtonLabel(keptSave.fileName, formatLoadDate(keptSave.loadedAt))} testId={`kept-save-remove-${index()}`}
                               onClick={() => props.onRemove(keptSave)} disabled={false}/>
                 </span>
               </li>
