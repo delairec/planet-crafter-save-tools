@@ -1306,19 +1306,38 @@ TASK T153
 
 TASK T154
 	TITLE "Let the reader choose how long the saves kept in the browser stay there"
-	STATUS draft
+	STATUS todo
 	TYPE feat
-	DESC "to be refined with the owner: the delays offered, the default, and whether the delay"
-		+ "counts from the load of a save or from its last load"
-	DESC "check whether Safari erases the storage of a site after seven days of use without a"
-		+ "visit, which would bound any delay offered"
-	SPEC "the Remember saves modal lets the reader choose a retention delay, and a kept save older"
-		+ "than that delay is removed from the browser"
+	SPEC "the Remember saves modal offers two retention delays, 7 days and 30 days, 7 days"
+		+ "preselected, and says that a kept save is removed once the delay has passed since it was"
+		+ "last loaded, and that the browser may remove it sooner"
+	SPEC "a kept save whose last load is older than the delay chosen is removed from the browser at"
+		+ "the next visit or reload of any page of the site, and the Load save page never lists it"
+		+ "nor loads it"
+	SPEC "loading a kept save again starts its delay anew"
+	SPEC "the delay chosen survives a reload of the page and a new visit, and a Clear history"
+		+ "confirmed without stopping the storage; once the storage is stopped, Remember saves"
+		+ "offers the choice again, 7 days preselected"
 	AFTER @TASK.T151
+	AFTER @TASK.T153
 	MILESTONE @MILESTONE.M13
+	RATIONALE "The saves kept carry the real names of the players on a computer others may use, so"
+		+ "the delay is short and always bounded. No page runs while the site is closed, so an"
+		+ "expired save is removed when the site is next opened. The delay is an upper bound:"
+		+ "Safari erases the storage a script writes after seven days of its use without a click, a"
+		+ "tap or a key press on the site. The delay is changed by stopping the storage with Clear"
+		+ "history, then confirming Remember saves again, so no other control sets it"
+		REF @TASK.T153
+		REF @URL.WebkitTrackingPrevention
 	SOURCE "Owner ruling of 2026-09-28 when T151 was refined: a retention delay set by the reader"
 		+ "when confirming the modal, a task of the same wave"
 		PR 211
+	SOURCE "Owner ruling of 2026-12-28 when the task was refined: 7 or 30 days, 7 by default,"
+		+ "counted from the last load, changed by clearing everything and starting again; a delay"
+		+ "without limit, 90 days and a selector beside the list were offered and not taken"
+	SOURCE "the seven-day removal of Safari, read on 2026-12-28 in the tracking prevention page of"
+		+ "WebKit"
+		REF @URL.WebkitTrackingPrevention
 
 TASK T156
 	TITLE "Plan the wave fixing the Clean Architecture violations"

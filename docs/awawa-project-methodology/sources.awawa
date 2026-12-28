@@ -265,3 +265,8 @@ URL SolidStartIsBuiltIntoSolid2
 URL Solid2FullstackTemplate
 	LOCATION "https://github.com/solidjs/templates/tree/main/solid-v2/fullstack"
 	DESC "official server-rendered template of Solid 2, without SolidStart, read on 2026-12-26"
+
+URL WebkitTrackingPrevention
+	DESC "the storage limits Safari applies to a site, the seven-day cap on script-writable storage"
+		+ "included"
+	LOCATION "https://webkit.org/tracking-prevention/"
