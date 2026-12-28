@@ -126,7 +126,6 @@
         display: inline-flex;
     }
 
-    .menu-dialog:not(.menu-dialog-open) .menu-clear-history,
     .menu-dialog:not(.menu-dialog-open) .menu-group {
         display: none;
     }

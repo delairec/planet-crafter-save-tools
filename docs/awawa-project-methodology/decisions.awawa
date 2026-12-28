@@ -5252,7 +5252,7 @@ DECISION OneConfirmationClearsTheKeptSavesForBothButtons
 	SPEC "at phone width the Clear history button folds with the pages of the menu, and pressing it"
 		+ "closes the menu before the confirmation opens"
 		IMPL "packages/ui-save-manager/src/styles/shell/menu.css::.menu-dialog:not(.menu-dialog-open)"
-			+ ".menu-clear-history,"
+			+ ".menu-group {"
 		IMPL "packages/ui-save-manager/src/components/shell/SaveManagerMenu.tsx::askToClearTheHistory"
 		ENFORCED_BY "packages/ui-save-manager/e2e/phone-width.e2e.ts::should fold the Clear history"
 			+ "button with the pages of the menu"

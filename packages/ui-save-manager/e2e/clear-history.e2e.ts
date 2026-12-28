@@ -2,11 +2,14 @@ import {type Page} from '@playwright/test';
 import {refuseEveryStorageWriteOfTheOpenPage} from './helpers/controlTheStorage';
 import {expect, test} from './scenarioTest';
 import {
+  expectSavesNotToBeKept,
   findTheKeptSaveFileNames,
   keepASaveAndLeaveItLoaded,
   keepASaveWithNoneLoaded,
   locateTheFixture,
   openTheClearHistoryConfirmation,
+  openTheClearHistoryConfirmationWithASaveLoaded,
+  openTheClearHistoryConfirmationWithNoneLoaded,
   openTheLoadSavePageRememberingSaves,
   openThePageOfTheMenu,
   visualizeAndComeBackToTheLoadSavePage,
@@ -31,6 +34,17 @@ async function expectClearHistoryBetween(page: Page, testIdAbove: string, testId
   expect(boxBelow.y).toBeGreaterThanOrEqual(clearHistoryBox.y + clearHistoryBox.height);
 }
 
+async function expectRememberSavesInPlaceOfClearHistory(page: Page): Promise<void> {
+  await expect(page.getByTestId('remember-saves')).toBeVisible();
+  await expect(page.getByTestId('clear-history')).toBeHidden();
+  await expect(page.getByTestId('kept-saves-clear-history')).toBeHidden();
+}
+
+async function askToClearTheHistoryWithTheBoxChecked(page: Page): Promise<void> {
+  await openTheClearHistoryConfirmationWithNoneLoaded(page, baselineSaveFixturePath);
+  await page.getByTestId('stop-storing-saves').check();
+}
+
 async function expectTheLoadSavePageWithoutTheLoadedSave(page: Page): Promise<void> {
   await expect(page).toHaveURL(/\/load-save$/);
   await expect(page.getByTestId('save-file')).toBeVisible();
@@ -50,9 +64,7 @@ test.describe('Clear history', () => {
       await openThePageOfTheMenu(page, 'Load another save');
 
       // Assert
-      await expect(page.getByTestId('remember-saves')).toBeVisible();
-      await expect(page.getByTestId('clear-history')).toBeHidden();
-      await expect(page.getByTestId('kept-saves-clear-history')).toBeHidden();
+      await expectRememberSavesInPlaceOfClearHistory(page);
     });
   });
 
@@ -181,9 +193,7 @@ test.describe('Clear history', () => {
 
     test('should ask anew with the box unchecked', async ({page}) => {
       // Arrange
-      await keepASaveWithNoneLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
-      await page.getByTestId('stop-storing-saves').check();
+      await askToClearTheHistoryWithTheBoxChecked(page);
       await page.getByTestId('cancel-clear-history').click();
 
       // Act
@@ -252,8 +262,7 @@ test.describe('Clear history', () => {
   test.describe('When the history is cleared and the loaded save left open', () => {
     test('should stay on the page of the loaded save', async ({page}) => {
       // Arrange
-      await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
+      await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
 
       // Act
       await page.getByTestId('clear-history-and-leave-the-save-open').click();
@@ -266,8 +275,7 @@ test.describe('Clear history', () => {
 
     test('should leave no kept save on the Load save page', async ({page}) => {
       // Arrange
-      await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
+      await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
       await page.getByTestId('clear-history-and-leave-the-save-open').click();
       await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
 
@@ -282,25 +290,19 @@ test.describe('Clear history', () => {
   test.describe('When the history is cleared with the box checked', () => {
     test('should withdraw both Clear history buttons and offer Remember saves again', async ({page}) => {
       // Arrange
-      await keepASaveWithNoneLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
-      await page.getByTestId('stop-storing-saves').check();
+      await askToClearTheHistoryWithTheBoxChecked(page);
 
       // Act
       await page.getByTestId('confirm-clear-history').click();
 
       // Assert
-      await expect(page.getByTestId('remember-saves')).toBeVisible();
-      await expect(page.getByTestId('clear-history')).toBeHidden();
-      await expect(page.getByTestId('kept-saves-clear-history')).toBeHidden();
+      await expectRememberSavesInPlaceOfClearHistory(page);
       await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
     });
 
     test('should no longer keep the saves loaded next', async ({page}) => {
       // Arrange
-      await keepASaveWithNoneLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
-      await page.getByTestId('stop-storing-saves').check();
+      await askToClearTheHistoryWithTheBoxChecked(page);
       await page.getByTestId('confirm-clear-history').click();
       await expect(page.getByTestId('remember-saves')).toBeVisible();
       await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
@@ -309,16 +311,14 @@ test.describe('Clear history', () => {
       await page.reload();
 
       // Assert
-      await expect(page.getByTestId('remember-saves')).toBeVisible();
-      await expect(page.getByTestId('kept-saves-title')).toBeHidden();
+      await expectSavesNotToBeKept(page);
     });
   });
 
   test.describe('When the history is cleared with the box unchecked', () => {
     test('should keep the saves loaded next', async ({page}) => {
       // Arrange
-      await keepASaveWithNoneLoaded(page, baselineSaveFixturePath);
-      await openTheClearHistoryConfirmation(page);
+      await openTheClearHistoryConfirmationWithNoneLoaded(page, baselineSaveFixturePath);
       await page.getByTestId('confirm-clear-history').click();
       await expect(page.getByTestId('kept-saves-empty')).toBeVisible();
 

@@ -5,22 +5,21 @@ import {reachWithTheTabKey} from '../helpers/reachWithTheTabKey';
 import {expect, test} from '../scenarioTest';
 import {
   keepASaveAndLeaveItLoaded,
-  keepASaveWithNoneLoaded,
   locateTheFixture,
   openTheClearHistoryConfirmation,
+  openTheClearHistoryConfirmationWithASaveLoaded,
+  openTheClearHistoryConfirmationWithNoneLoaded,
   visualizeTheSave
 } from '../scenarioSteps';
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 
 async function askWhatToClearWithASaveLoaded(page: Page): Promise<void> {
-  await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
-  await openTheClearHistoryConfirmation(page);
+  await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
 }
 
 async function askToClearTheHistoryWithNoSaveLoaded(page: Page): Promise<void> {
-  await keepASaveWithNoneLoaded(page, baselineSaveFixturePath);
-  await openTheClearHistoryConfirmation(page);
+  await openTheClearHistoryConfirmationWithNoneLoaded(page, baselineSaveFixturePath);
 }
 
 test.describe('Menu accessibility', () => {

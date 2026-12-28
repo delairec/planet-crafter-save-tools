@@ -13,6 +13,7 @@ import {
 import {failEveryPaintOfTheOpenPage, holdEveryPaint, releaseTheHeldPaints} from './helpers/controlThePaints';
 import {expect, test} from './scenarioTest';
 import {
+  expectSavesNotToBeKept,
   findTheKeptSaveFileNames,
   locateTheFixture,
   openTheLoadSavePageRememberingSaves,
@@ -109,8 +110,7 @@ test.describe('Kept saves', () => {
       await page.reload();
 
       // Assert
-      await expect(page.getByTestId('remember-saves')).toBeVisible();
-      await expect(page.getByTestId('kept-saves-title')).toBeHidden();
+      await expectSavesNotToBeKept(page);
     });
   });
 

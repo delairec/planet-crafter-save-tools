@@ -93,3 +93,18 @@ export async function openTheClearHistoryConfirmation(page: Page): Promise<void>
   await page.getByTestId('clear-history').click();
   await expect(page.getByTestId('clear-history-confirmation')).toBeVisible();
 }
+
+export async function openTheClearHistoryConfirmationWithASaveLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await keepASaveAndLeaveItLoaded(page, saveFixturePath);
+  await openTheClearHistoryConfirmation(page);
+}
+
+export async function openTheClearHistoryConfirmationWithNoneLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await keepASaveWithNoneLoaded(page, saveFixturePath);
+  await openTheClearHistoryConfirmation(page);
+}
+
+export async function expectSavesNotToBeKept(page: Page): Promise<void> {
+  await expect(page.getByTestId('remember-saves')).toBeVisible();
+  await expect(page.getByTestId('kept-saves-title')).toBeHidden();
+}

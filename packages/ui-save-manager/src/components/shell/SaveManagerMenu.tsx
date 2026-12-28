@@ -70,7 +70,9 @@ export default function SaveManagerMenu() {
             <SaveIdentity load={loadedSave.viewModels.saveIdentity} testId="save-identity"/>
           </Show>
           <Show when={savesHistory.keptSaves()}>
-            <button type="button" class="menu-clear-history" data-testid="clear-history" onClick={askToClearTheHistory}>{clearHistoryButtonLabel}</button>
+            <div class="menu-group">
+              <button type="button" data-testid="clear-history" onClick={askToClearTheHistory}>{clearHistoryButtonLabel}</button>
+            </div>
           </Show>
           <Show when={loadedSave.isSaveLoaded()}>
             <MenuGroup title={saveGroupTitle} testId="save-pages">
