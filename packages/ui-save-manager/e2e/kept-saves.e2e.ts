@@ -2,12 +2,15 @@ import {readFile} from 'node:fs/promises';
 import {type Page} from '@playwright/test';
 import {breakTheKeptSaves} from './helpers/breakTheKeptSaves';
 import {
+  abortEveryStorageRead,
   failEveryStorageAccess,
   putTheStorageOutOfReach,
   putTheStorageUnderControl,
-  putTheStorageWithinReach
+  putTheStorageWithinReach,
+  refuseEveryStorageWriteOfTheOpenPage,
+  upgradeTheStorageToALaterVersion
 } from './helpers/controlTheStorage';
-import {failEveryPaint, holdEveryPaint} from './helpers/controlThePaints';
+import {failEveryPaintOfTheOpenPage, holdEveryPaint, releaseTheHeldPaints} from './helpers/controlThePaints';
 import {expect, test} from './scenarioTest';
 import {
   findTheKeptSaveFileNames,
@@ -42,6 +45,19 @@ async function keepTheBaselineThenTheOtherPlayerSave(page: Page): Promise<void> 
   await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
   await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
   await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json', 'baseline_valid.json']);
+}
+
+async function keepTheBaselineSave(page: Page): Promise<void> {
+  await openTheLoadSavePageRememberingSaves(page);
+  await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
+  await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+}
+
+async function startLoadingTheBaselineAgainWithThePaintsHeld(page: Page): Promise<void> {
+  await keepTheBaselineSave(page);
+  await holdEveryPaint(page);
+  await page.getByTestId('kept-save-load-again-0').click();
+  await expect(page.getByTestId('kept-saves-busy-indicator')).toBeVisible();
 }
 
 test.use({timezoneId: 'UTC'});
@@ -273,9 +289,7 @@ test.describe('Kept saves', () => {
   test.describe('When a kept save is being loaded again', () => {
     test('should show a busy indicator and keep the button out of reach', async ({page}) => {
       // Arrange
-      await openTheLoadSavePageRememberingSaves(page);
-      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
-      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+      await keepTheBaselineSave(page);
       await holdEveryPaint(page);
 
       // Act
@@ -284,6 +298,20 @@ test.describe('Kept saves', () => {
       // Assert
       await expect(page.getByTestId('kept-saves-busy-indicator')).toBeVisible();
       await expect(page.getByTestId('kept-save-load-again-0')).toBeDisabled();
+    });
+  });
+
+  test.describe('When the load of a kept save completes', () => {
+    test('should end the busy state and open the Overview page on the save', async ({page}) => {
+      // Arrange
+      await startLoadingTheBaselineAgainWithThePaintsHeld(page);
+
+      // Act
+      await releaseTheHeldPaints(page);
+
+      // Assert
+      await expect(page.getByTestId('overview-identity-title')).toHaveText('Merged Save');
+      await expect(page).toHaveURL(/\/overview$/);
     });
   });
 
@@ -306,9 +334,7 @@ test.describe('Kept saves', () => {
   test.describe('When a kept save that no longer validates is loaded again', () => {
     test('should show its errors as for a picked file and stay on the Load save page', async ({page}) => {
       // Arrange
-      await openTheLoadSavePageRememberingSaves(page);
-      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
-      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+      await keepTheBaselineSave(page);
       await breakTheKeptSaves(page, await readFile(invalidSaveFixturePath, 'utf8'));
 
       // Act
@@ -324,10 +350,8 @@ test.describe('Kept saves', () => {
   test.describe('When loading a kept save again does not complete', () => {
     test('should say so under the list of the kept saves', async ({page}) => {
       // Arrange
-      await openTheLoadSavePageRememberingSaves(page);
-      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
-      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
-      await failEveryPaint(page);
+      await keepTheBaselineSave(page);
+      await failEveryPaintOfTheOpenPage(page);
 
       // Act
       await page.getByTestId('kept-save-load-again-0').click();
@@ -378,6 +402,18 @@ test.describe('Kept saves', () => {
       await expect(page.getByTestId('overview-identity-title')).toHaveText('Merged Save');
     });
 
+    test('should still say so once a save is visualized', async ({page}) => {
+      // Arrange
+      await failEveryStorageAccess(page);
+      await page.goto('/load-save');
+
+      // Act
+      await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText('The saves kept in this browser are out of reach.');
+    });
+
     test('should withdraw the message once the storage answers again', async ({page}) => {
       // Arrange
       await failEveryStorageAccess(page);
@@ -391,6 +427,64 @@ test.describe('Kept saves', () => {
       // Assert
       await expect(page.getByTestId('remember-saves')).toBeVisible();
       await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeHidden();
+    });
+  });
+
+  test.describe('When the browser refuses to open the storage', () => {
+    test('should say that the kept saves are out of reach', async ({page}) => {
+      // Arrange
+      await page.goto('/load-save');
+      await expect(page.getByTestId('remember-saves')).toBeVisible();
+      await upgradeTheStorageToALaterVersion(page);
+
+      // Act
+      await page.reload();
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText('The saves kept in this browser are out of reach.');
+    });
+  });
+
+  test.describe('When the browser aborts the reading of the kept saves', () => {
+    test('should say that they are out of reach', async ({page}) => {
+      // Arrange
+      await abortEveryStorageRead(page);
+
+      // Act
+      await page.goto('/load-save');
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText('The saves kept in this browser are out of reach.');
+    });
+  });
+
+  test.describe('When the browser refuses to store the save just loaded', () => {
+    test('should say that it is not kept and still list the others', async ({page}) => {
+      // Arrange
+      await keepTheBaselineSave(page);
+      await refuseEveryStorageWriteOfTheOpenPage(page);
+
+      // Act
+      await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText('The last save you loaded could not be kept in this browser.');
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+    });
+  });
+
+  test.describe('When the browser refuses to store the removal of a kept save', () => {
+    test('should say that it is not removed and still list it', async ({page}) => {
+      // Arrange
+      await keepTheBaselineSave(page);
+      await refuseEveryStorageWriteOfTheOpenPage(page);
+
+      // Act
+      await page.getByTestId('kept-save-remove-0').click();
+
+      // Assert
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText('The save could not be removed from this browser.');
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
     });
   });
 

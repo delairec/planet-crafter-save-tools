@@ -25,6 +25,8 @@ async function listAKeptSave(page: Page): Promise<void> {
   await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
 }
 
+test.use({timezoneId: 'UTC'});
+
 test.describe('Load another save page accessibility', () => {
   test.describe('When the Load another save page of a visualized save is opened', () => {
     test('should conform to WCAG 2 at levels A and AA', async ({page}) => {
@@ -100,13 +102,16 @@ test.describe('Load another save page accessibility', () => {
 
     describeTheColorRulesAuditInTheDarkColorScheme(listAKeptSave);
 
-    test('should name the save each of its buttons acts on', async ({page}) => {
+    test('should name the save each of its buttons acts on and the date it was loaded', async ({page}) => {
+      // Arrange
+      await page.clock.setFixedTime('2026-12-28T14:05:00Z');
+
       // Act
       await listAKeptSave(page);
 
       // Assert
-      await expect(page.getByTestId('kept-save-load-again-0')).toHaveAccessibleName('Load again baseline_valid.json');
-      await expect(page.getByTestId('kept-save-remove-0')).toHaveAccessibleName('Remove baseline_valid.json from this browser');
+      await expect(page.getByTestId('kept-save-load-again-0')).toHaveAccessibleName('Load again baseline_valid.json Loaded on 28 Dec 2026, 14:05');
+      await expect(page.getByTestId('kept-save-remove-0')).toHaveAccessibleName('Remove baseline_valid.json, loaded on 28 Dec 2026, 14:05, from this browser');
     });
   });
 });

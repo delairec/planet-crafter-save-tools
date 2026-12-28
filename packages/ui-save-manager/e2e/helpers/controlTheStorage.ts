@@ -37,3 +37,34 @@ export async function putTheStorageWithinReach(page: Page): Promise<void> {
     window.isStorageOutOfReach = false;
   });
 }
+
+export async function abortEveryStorageRead(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const readRecord = IDBObjectStore.prototype.get;
+    IDBObjectStore.prototype.get = function (this: IDBObjectStore, key: IDBValidKey) {
+      const reading = readRecord.call(this, key);
+      this.transaction.abort();
+      return reading;
+    };
+  });
+}
+
+export async function refuseEveryStorageWriteOfTheOpenPage(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    IDBObjectStore.prototype.put = function (this: IDBObjectStore, record: unknown, key: IDBValidKey) {
+      this.add(record, key);
+      return this.add(record, key);
+    };
+  });
+}
+
+export async function upgradeTheStorageToALaterVersion(page: Page): Promise<void> {
+  await page.evaluate(() => new Promise<void>((resolve, reject) => {
+    const opening = indexedDB.open('save-manager', 2);
+    opening.onerror = () => reject(opening.error);
+    opening.onsuccess = () => {
+      opening.result.close();
+      resolve();
+    };
+  }));
+}
