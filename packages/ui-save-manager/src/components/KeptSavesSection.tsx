@@ -15,7 +15,12 @@ export default function KeptSavesSection(props: SaveLoadHandlers) {
   const historyClearing = useHistoryClearing();
   const saveLoad = useSaveLoad(props);
 
-  const loadAgain = ({fileName, fileSize, content}: KeptSave) => {
+  const loadAgain = (keptSave: KeptSave) => {
+    if (!savesHistory.hideExpiredSaves()?.saves.includes(keptSave)) {
+      return;
+    }
+
+    const {fileName, fileSize, content} = keptSave;
     void saveLoad.loadSave({fileName, fileSize, readContent: () => content});
   };
 

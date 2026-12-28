@@ -1396,6 +1396,8 @@ TASK T154
 		IMPL "packages/ui-save-manager/e2e/retention-delay.e2e.ts::should remove the save from the"
 			+ "browser"
 		IMPL "packages/ui-save-manager/e2e/retention-delay.e2e.ts::should no longer list the save"
+		IMPL "packages/ui-save-manager/e2e/retention-delay.e2e.ts::should hide it instead of"
+			+ "loading it"
 	SPEC "loading a kept save again starts its delay anew"
 		IMPL "packages/ui-save-manager/src/lib/keepLoadedSave.spec.ts::should move it to the top at"
 			+ "its new load date"

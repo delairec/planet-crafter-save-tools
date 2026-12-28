@@ -1,4 +1,5 @@
 import {type Page} from '@playwright/test';
+import {refuseEveryStorageWriteOfThePagesOpenedNext} from './helpers/controlTheStorage';
 import {expect, test} from './scenarioTest';
 import {
   findTheKeptSaveFileNames,
@@ -11,11 +12,13 @@ import {
 } from './scenarioSteps';
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
+const otherPlayerSaveFixturePath = locateTheFixture('other-player_valid.json');
 
 const sevenDaysDelay = 'retention-delay-0';
 const thirtyDaysDelay = 'retention-delay-1';
 
 const firstLoad = '2026-12-01T14:00:00Z';
+const oneHourLater = '2026-12-01T15:00:00Z';
 const fiveDaysLater = '2026-12-06T14:00:00Z';
 const eightDaysLater = '2026-12-09T14:00:00Z';
 const elevenDaysLater = '2026-12-12T14:00:00Z';
@@ -157,6 +160,63 @@ test.describe('Retention delay of the kept saves', () => {
 
       // Assert
       await expectNoSaveToBeListed(page);
+    });
+  });
+
+  test.describe('When a kept save is loaded again as its 7 days have just passed, before the page hides it', () => {
+    test('should hide it instead of loading it', async ({page}) => {
+      // Arrange
+      await page.clock.install({time: firstLoad});
+      await openTheLoadSavePageRememberingSaves(page);
+      await keepTheBaselineSave(page);
+      await page.clock.pauseAt(oneHourLater);
+      await page.clock.setSystemTime(eightDaysLater);
+
+      // Act
+      await page.getByTestId('kept-save-load-again-0').click();
+
+      // Assert
+      await expectNoSaveToBeListed(page);
+      await expect(page.getByTestId('kept-saves-busy-indicator')).toBeHidden();
+      await expect(page).toHaveURL(/\/load-save$/);
+    });
+  });
+
+  test.describe('When the browser refuses every write as the page opens, no save being past its delay', () => {
+    test('should list the kept saves as usual', async ({page}) => {
+      // Arrange
+      await keepTheBaselineSaveForSevenDays(page);
+      await refuseEveryStorageWriteOfThePagesOpenedNext(page);
+
+      // Act
+      await page.reload();
+
+      // Assert
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
+      await expect(page.getByTestId('clear-history')).toBeVisible();
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toBeHidden();
+    });
+  });
+
+  test.describe('When the browser refuses to remove a save past its delay as the page opens', () => {
+    test('should say so, list the other saves and still offer to clear the history', async ({page}) => {
+      // Arrange
+      await keepTheBaselineSaveForSevenDays(page);
+      await page.clock.setFixedTime(fiveDaysLater);
+      await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json', 'baseline_valid.json']);
+      await refuseEveryStorageWriteOfThePagesOpenedNext(page);
+      await page.clock.setFixedTime(eightDaysLater);
+
+      // Act
+      await page.reload();
+
+      // Assert
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json']);
+      await expect(page.getByTestId('kept-saves-storage-failure-message')).toHaveText(
+        'A save kept past its delay could not be removed from this browser.'
+      );
+      await expect(page.getByTestId('clear-history')).toBeVisible();
     });
   });
 
