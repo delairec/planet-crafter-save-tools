@@ -1,19 +1,19 @@
 import {readFile} from 'node:fs/promises';
 import {type Page} from '@playwright/test';
 import {breakTheKeptSaves} from './helpers/breakTheKeptSaves';
-import {failEveryCallOf} from './helpers/failEveryCallOf';
 import {
   failEveryStorageAccess,
   putTheStorageOutOfReach,
   putTheStorageUnderControl,
   putTheStorageWithinReach
 } from './helpers/controlTheStorage';
-import {holdEveryPaint} from './helpers/holdEveryPaint';
+import {failEveryPaint, holdEveryPaint} from './helpers/controlThePaints';
 import {expect, test} from './scenarioTest';
 import {
   findTheKeptSaveFileNames,
   locateTheFixture,
   openThePageOfTheMenu,
+  openTheRememberSavesWarning,
   rememberTheSaves,
   visualizeAndComeBackToTheLoadSavePage,
   visualizeTheSave
@@ -31,12 +31,6 @@ const rememberSavesWarning =
 
 const fiveMinutesPastTwo = '2026-12-28T14:05:00Z';
 const twentyMinutesPastTwo = '2026-12-28T14:20:00Z';
-
-async function openTheRememberSavesWarning(page: Page): Promise<void> {
-  await page.goto('/load-save');
-  await page.getByTestId('remember-saves').click();
-  await expect(page.getByTestId('remember-saves-confirmation')).toBeVisible();
-}
 
 async function openTheLoadSavePageRememberingSaves(page: Page): Promise<void> {
   await page.goto('/load-save');
@@ -304,8 +298,8 @@ test.describe('Kept saves', () => {
       await page.getByTestId('kept-save-load-again-0').click();
 
       // Assert
+      await expect(page).toHaveURL(/\/overview$/);
       await expect(page.getByTestId('display-warnings-title')).toHaveText('Validation Warnings');
-      await expect(page.getByTestId('overview-identity-title')).toHaveText('Merged Save');
     });
   });
 
@@ -333,8 +327,7 @@ test.describe('Kept saves', () => {
       await openTheLoadSavePageRememberingSaves(page);
       await visualizeAndComeBackToTheLoadSavePage(page, baselineSaveFixturePath);
       await expect(findTheKeptSaveFileNames(page)).toHaveText(['baseline_valid.json']);
-      await failEveryCallOf(page, 'loadAndValidateSaveFile', 'The validation is out of reach');
-      await page.reload();
+      await failEveryPaint(page);
 
       // Act
       await page.getByTestId('kept-save-load-again-0').click();

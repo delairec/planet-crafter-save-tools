@@ -48,6 +48,12 @@ export function findTheBreadcrumbSteps(page: Page): Locator {
   return page.getByTestId(/^current-page-(?:group|name|subject)$/);
 }
 
+export async function openTheRememberSavesWarning(page: Page): Promise<void> {
+  await page.goto('/load-save');
+  await page.getByTestId('remember-saves').click();
+  await expect(page.getByTestId('remember-saves-confirmation')).toBeVisible();
+}
+
 export async function rememberTheSaves(page: Page): Promise<void> {
   await page.getByTestId('remember-saves').click();
   await page.getByTestId('confirm-remember-saves').click();

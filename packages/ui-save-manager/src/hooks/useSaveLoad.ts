@@ -3,7 +3,7 @@ import {loadAndValidateSaveFileController} from 'core-mapping/validation/composi
 import {SaveValidationMessageViewModel} from 'core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel';
 import {yieldToPaint} from '~/lib/yieldToPaint';
 
-export interface SaveToLoad {
+interface SaveToLoad {
   fileName: string;
   fileSize: number;
   readContent: () => string | Promise<string>;

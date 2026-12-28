@@ -29,7 +29,7 @@ export interface LoadedSaveViewModels {
   playersMenu: Accessor<LoadOutcome<PlayersMenuViewModel> | undefined>;
   overviewPage: Accessor<LoadOutcome<OverviewPageViewModel> | undefined>;
 }
-export interface ValidatedSave extends KeptSave {
+interface ValidatedSave extends KeptSave {
   warnings: SaveValidationMessageViewModel[];
 }
 

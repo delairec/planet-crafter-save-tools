@@ -6,6 +6,7 @@ import {
   findTheKeptSaveFileNames,
   locateTheFixture,
   openThePageOfTheMenu,
+  openTheRememberSavesWarning,
   rememberTheSaves,
   visualizeTheSave
 } from '../scenarioSteps';
@@ -16,12 +17,6 @@ async function openTheLoadAnotherSavePageOfAVisualizedSave(page: Page): Promise<
   await visualizeTheSave(page, baselineSaveFixturePath);
   await openThePageOfTheMenu(page, 'Load another save');
   await expect(page.getByTestId('save-file')).toBeVisible();
-}
-
-async function openTheRememberSavesWarning(page: Page): Promise<void> {
-  await page.goto('/load-save');
-  await page.getByTestId('remember-saves').click();
-  await expect(page.getByTestId('remember-saves-confirmation')).toBeVisible();
 }
 
 async function listAKeptSave(page: Page): Promise<void> {

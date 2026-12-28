@@ -5197,6 +5197,7 @@ DECISION TheKeptSavesLiveInOneRecordOfABrowserDatabase
 		REF @TASK.T154
 	SOURCE "Ruled while delivering T151, which asks for a browser database and leaves its shape"
 		+ "open"
+		PR 321
 
 DECISION AKeptSaveIsIdentifiedByItsFileNameAndItsContent
 	SPEC "a loaded save is the kept save of the same file name and the same content, and takes its"
@@ -5220,3 +5221,4 @@ DECISION AKeptSaveIsIdentifiedByItsFileNameAndItsContent
 		+ "beside its earlier state, told apart by the date it was loaded, until the limit of five"
 		+ "drops the older"
 	SOURCE "Ruled while delivering T151, which leaves open what makes two loads the same save"
+		PR 321
