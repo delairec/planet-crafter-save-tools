@@ -4,6 +4,7 @@
 
 - fix(ui-save-manager): answer 404, uncached, for every unknown address (#316)
 - fix(types): accept the null exit code of @types/bun 1.5.0 and drop the last override (#310)
+- refactor(ui-save-manager): migrate the save manager to Solid 2 without SolidStart (#309)
 
 ## 0.1.5 — 2026-12-21
 
