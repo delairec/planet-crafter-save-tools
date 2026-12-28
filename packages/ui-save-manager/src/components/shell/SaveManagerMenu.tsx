@@ -5,9 +5,12 @@ import FoldableMenu from '~/components/shell/FoldableMenu';
 import MenuGroup from '~/components/shell/MenuGroup';
 import PlayersMenu from '~/components/shell/PlayersMenu';
 import SaveIdentity from '~/components/shell/SaveIdentity';
+import {useHistoryClearing} from '~/hooks/useHistoryClearing';
+import {useKeptSaves} from '~/hooks/useKeptSaves';
 import {useLoadedSave} from '~/hooks/useLoadedSave.ts';
 import {PAGE_PATHS} from '~/lib/pagePaths';
 import {appNameHighlight, appNameLead} from '~/messages/appMessages';
+import {clearHistoryButtonLabel} from '~/messages/keptSavesMessages';
 import {
   configurationPageTitle,
   menuButtonLabel,
@@ -25,6 +28,8 @@ import {
 
 export default function SaveManagerMenu() {
   const loadedSave = useLoadedSave();
+  const savesHistory = useKeptSaves();
+  const historyClearing = useHistoryClearing();
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = createSignal(false);
   const menuDialogId = createUniqueId();
@@ -43,6 +48,11 @@ export default function SaveManagerMenu() {
     }
   }
 
+  function askToClearTheHistory() {
+    closeTheMenu();
+    historyClearing.askForConfirmation();
+  }
+
   return (
     <div class="menu">
       <header class="menu-header">
@@ -58,6 +68,13 @@ export default function SaveManagerMenu() {
           </MenuGroup>
           <Show when={loadedSave.isSaveLoaded()}>
             <SaveIdentity load={loadedSave.viewModels.saveIdentity} testId="save-identity"/>
+          </Show>
+          <Show when={savesHistory.keptSaves()}>
+            <div class="menu-group">
+              <button type="button" data-testid="clear-history" onClick={askToClearTheHistory}>{clearHistoryButtonLabel}</button>
+            </div>
+          </Show>
+          <Show when={loadedSave.isSaveLoaded()}>
             <MenuGroup title={saveGroupTitle} testId="save-pages">
               <a href={PAGE_PATHS.overviewPath} data-testid="overview-page-link">{overviewPageTitle}</a>
               <a href={PAGE_PATHS.configurationPath} data-testid="configuration-page-link">{configurationPageTitle}</a>
