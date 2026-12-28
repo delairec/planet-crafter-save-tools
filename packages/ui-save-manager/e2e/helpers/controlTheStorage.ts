@@ -49,13 +49,19 @@ export async function abortEveryStorageRead(page: Page): Promise<void> {
   });
 }
 
+function refuseEveryStorageWrite(): void {
+  IDBObjectStore.prototype.put = function (this: IDBObjectStore, record: unknown, key: IDBValidKey) {
+    this.add(record, key);
+    return this.add(record, key);
+  };
+}
+
 export async function refuseEveryStorageWriteOfTheOpenPage(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    IDBObjectStore.prototype.put = function (this: IDBObjectStore, record: unknown, key: IDBValidKey) {
-      this.add(record, key);
-      return this.add(record, key);
-    };
-  });
+  await page.evaluate(refuseEveryStorageWrite);
+}
+
+export async function refuseEveryStorageWriteOfThePagesOpenedNext(page: Page): Promise<void> {
+  await page.addInitScript(refuseEveryStorageWrite);
 }
 
 export async function upgradeTheStorageToALaterVersion(page: Page): Promise<void> {

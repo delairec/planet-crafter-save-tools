@@ -1,3 +1,5 @@
+import {type RetentionDelayInDays} from './retentionDelays';
+
 export interface KeptSave {
   fileName: string;
   fileSize: number;
@@ -5,4 +7,4 @@ export interface KeptSave {
   loadedAt: number;
 }
 
-export type KeptSaves = KeptSave[] | undefined;
+export type KeptSaves = {retentionDelayInDays: RetentionDelayInDays; saves: KeptSave[]} | undefined;

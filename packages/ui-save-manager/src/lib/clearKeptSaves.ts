@@ -5,5 +5,5 @@ export function clearKeptSaves(keptSaves: KeptSaves, isStorageStopped: boolean):
     return undefined;
   }
 
-  return [];
+  return {...keptSaves, saves: []};
 }

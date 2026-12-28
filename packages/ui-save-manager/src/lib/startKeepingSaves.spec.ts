@@ -4,16 +4,17 @@ import {startKeepingSaves} from './startKeepingSaves';
 
 describe('startKeepingSaves', () => {
   describe('When no save is loaded', () => {
-    it('should be ready to keep the saves loaded next', () => {
+    it('should be ready to keep the saves loaded next for the delay chosen', () => {
       // Arrange
       const savesNotKept = undefined;
       const noLoadedSave = null;
+      const retentionDelayInDays = 30;
 
       // Act
-      const keptSaves = startKeepingSaves(savesNotKept, noLoadedSave);
+      const keptSaves = startKeepingSaves(savesNotKept, noLoadedSave, retentionDelayInDays);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([]);
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 30, saves: []});
     });
   });
 
@@ -22,26 +23,28 @@ describe('startKeepingSaves', () => {
       // Arrange
       const savesNotKept = undefined;
       const loadedSave = {fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1};
+      const retentionDelayInDays = 30;
 
       // Act
-      const keptSaves = startKeepingSaves(savesNotKept, loadedSave);
+      const keptSaves = startKeepingSaves(savesNotKept, loadedSave, retentionDelayInDays);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]);
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 30, saves: [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]});
     });
   });
 
   describe('When another tab of the browser keeps saves already', () => {
-    it('should leave the saves it kept in place', () => {
+    it('should leave the saves it kept in place, under the delay chosen last', () => {
       // Arrange
-      const savesKeptByTheOtherTab = [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}];
+      const savesKeptByTheOtherTab: KeptSaves = {retentionDelayInDays: 30, saves: [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]};
       const noLoadedSave = null;
+      const retentionDelayInDays = 7;
 
       // Act
-      const keptSaves = startKeepingSaves(savesKeptByTheOtherTab, noLoadedSave);
+      const keptSaves = startKeepingSaves(savesKeptByTheOtherTab, noLoadedSave, retentionDelayInDays);
 
       // Assert
-      expect<KeptSaves>(keptSaves).toEqual([{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]);
+      expect<KeptSaves>(keptSaves).toEqual({retentionDelayInDays: 7, saves: [{fileName: 'Survival-1.json', fileSize: 10, content: 'first', loadedAt: 1}]});
     });
   });
 });

@@ -67,6 +67,18 @@ test.describe('Load another save page accessibility', () => {
       await expect(page.getByTestId('remember-saves-confirmation')).toHaveAccessibleDescription(/anyone using this computer/);
     });
 
+    test('should name the choice of the retention delay and describe it by what becomes of a kept save', async ({page}) => {
+      // Act
+      await openTheRememberSavesWarning(page);
+
+      // Assert
+      await expect(page.getByTestId('retention-delays')).toHaveRole('group');
+      await expect(page.getByTestId('retention-delays')).toHaveAccessibleName('Keep each save for');
+      await expect(page.getByTestId('retention-delays')).toHaveAccessibleDescription(/removed once this delay has passed/);
+      await expect(page.getByTestId('retention-delay-0')).toHaveAccessibleName('7 days');
+      await expect(page.getByTestId('retention-delay-1')).toHaveAccessibleName('30 days');
+    });
+
     test('should put the focus on Cancel, the choice that keeps nothing', async ({page}) => {
       // Act
       await openTheRememberSavesWarning(page);

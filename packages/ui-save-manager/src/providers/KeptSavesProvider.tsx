@@ -2,18 +2,29 @@ import {Accessor, createContext, createSignal, onSettled} from "solid-js";
 import {type JSX} from "@solidjs/web";
 import {clearKeptSaves} from "~/lib/clearKeptSaves";
 import {type KeptSave, type KeptSaves} from "~/lib/KeptSave";
+import {hasExpiredSave} from "~/lib/hasExpiredSave";
 import {keepLoadedSave} from "~/lib/keepLoadedSave";
 import {readKeptSaves} from "~/lib/readKeptSaves";
+import {removeExpiredSaves} from "~/lib/removeExpiredSaves";
 import {removeKeptSave} from "~/lib/removeKeptSave";
+import {type RetentionDelayInDays} from "~/lib/retentionDelays";
 import {startKeepingSaves} from "~/lib/startKeepingSaves";
 import {updateKeptSaves} from "~/lib/updateKeptSaves";
-import {keptSaveNotRemovedMessage, keptSavesStorageFailedMessage, loadedSaveNotKeptMessage} from "~/messages/keptSavesMessages";
+import {
+  expiredSaveNotRemovedMessage,
+  keptSaveNotRemovedMessage,
+  keptSavesStorageFailedMessage,
+  loadedSaveNotKeptMessage
+} from "~/messages/keptSavesMessages";
+
+const EXPIRY_CHECK_INTERVAL_IN_MILLISECONDS = 1_000;
 
 export interface SavesHistory {
   keptSaves: Accessor<KeptSaves>;
   isKeepingOffered: Accessor<boolean>;
   storageFailureMessage: Accessor<string | null>;
-  startKeepingSaves: (loadedSave: KeptSave | null) => void;
+  hideExpiredSaves: () => KeptSaves;
+  startKeepingSaves: (loadedSave: KeptSave | null, retentionDelayInDays: RetentionDelayInDays) => void;
   keepLoadedSave: (loadedSave: KeptSave) => void;
   removeKeptSave: (removedSave: KeptSave) => void;
   clearKeptSaves: (isStorageStopped: boolean) => Promise<void>;
@@ -27,6 +38,7 @@ interface KeptSavesProviderProps {
 
 export function KeptSavesProvider(props: KeptSavesProviderProps) {
   const [storedHistory, setStoredHistory] = createSignal<{keptSaves: KeptSaves} | null>(null);
+  const [currentTime, setCurrentTime] = createSignal<number>(Date.now());
   const [storageFailureMessage, setStorageFailureMessage] = createSignal<string | null>(null);
 
   const showTheStoredHistory = async (storageAccess: Promise<KeptSaves>) => {
@@ -35,27 +47,56 @@ export function KeptSavesProvider(props: KeptSavesProviderProps) {
     setStorageFailureMessage(null);
   };
 
+  const reportTheStorageFailure = (error: unknown, failureMessage: string) => {
+    console.error(error);
+    setStorageFailureMessage(failureMessage);
+  };
+
   const showOnceStored = async (storageAccess: Promise<KeptSaves>, failureMessage: string) => {
     try {
       await showTheStoredHistory(storageAccess);
     } catch (error) {
-      console.error(error);
-      setStorageFailureMessage(failureMessage);
+      reportTheStorageFailure(error, failureMessage);
     }
   };
 
+  const openTheStoredHistory = async () => {
+    const storedHistoryAtOpening = {keptSaves: await readKeptSaves()};
+    if (!hasExpiredSave(storedHistoryAtOpening.keptSaves, Date.now())) {
+      setStoredHistory(storedHistoryAtOpening);
+      return;
+    }
+
+    try {
+      await showTheStoredHistory(updateKeptSaves((storedSaves) => removeExpiredSaves(storedSaves, Date.now())));
+    } catch (error) {
+      setStoredHistory(storedHistoryAtOpening);
+      reportTheStorageFailure(error, expiredSaveNotRemovedMessage);
+    }
+  };
+
+  const hideExpiredSaves = () => {
+    const checkTime = Date.now();
+    setCurrentTime(checkTime);
+    return removeExpiredSaves(storedHistory()?.keptSaves, checkTime);
+  };
+
   onSettled(() => {
-    void showOnceStored(readKeptSaves(), keptSavesStorageFailedMessage);
+    openTheStoredHistory().catch((error) => reportTheStorageFailure(error, keptSavesStorageFailedMessage));
+    const expiryCheck = setInterval(hideExpiredSaves, EXPIRY_CHECK_INTERVAL_IN_MILLISECONDS);
+
+    return () => clearInterval(expiryCheck);
   });
 
-  const keptSaves = () => storedHistory()?.keptSaves;
+  const keptSaves = () => removeExpiredSaves(storedHistory()?.keptSaves, currentTime());
 
   const savesHistory: SavesHistory = {
     keptSaves,
     isKeepingOffered: () => storedHistory() !== null && !keptSaves(),
     storageFailureMessage,
-    startKeepingSaves: (loadedSave) => void showOnceStored(
-      updateKeptSaves((storedSaves) => startKeepingSaves(storedSaves, loadedSave)),
+    hideExpiredSaves,
+    startKeepingSaves: (loadedSave, retentionDelayInDays) => void showOnceStored(
+      updateKeptSaves((storedSaves) => startKeepingSaves(storedSaves, loadedSave, retentionDelayInDays)),
       keptSavesStorageFailedMessage
     ),
     keepLoadedSave: (loadedSave) => void showOnceStored(
