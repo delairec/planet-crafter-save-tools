@@ -5266,3 +5266,4 @@ DECISION OneConfirmationClearsTheKeptSavesForBothButtons
 	APPLIES_TO_TASK @TASK.T153
 	SOURCE "Ruled while delivering T153, which asks for two buttons running the same code and"
 		+ "leaves the failure of the removal open"
+		PR 322
