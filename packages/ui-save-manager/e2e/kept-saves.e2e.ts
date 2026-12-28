@@ -15,9 +15,9 @@ import {expect, test} from './scenarioTest';
 import {
   findTheKeptSaveFileNames,
   locateTheFixture,
+  openTheLoadSavePageRememberingSaves,
   openThePageOfTheMenu,
   openTheRememberSavesWarning,
-  rememberTheSaves,
   visualizeAndComeBackToTheLoadSavePage,
   visualizeTheSave
 } from './scenarioSteps';
@@ -34,11 +34,6 @@ const rememberSavesWarning =
 
 const fiveMinutesPastTwo = '2026-12-28T14:05:00Z';
 const twentyMinutesPastTwo = '2026-12-28T14:20:00Z';
-
-async function openTheLoadSavePageRememberingSaves(page: Page): Promise<void> {
-  await page.goto('/load-save');
-  await rememberTheSaves(page);
-}
 
 async function keepTheBaselineThenTheOtherPlayerSave(page: Page): Promise<void> {
   await openTheLoadSavePageRememberingSaves(page);

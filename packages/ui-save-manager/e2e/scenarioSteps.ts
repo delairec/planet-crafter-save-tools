@@ -69,3 +69,27 @@ export async function visualizeAndComeBackToTheLoadSavePage(page: Page, saveFixt
 export function findTheKeptSaveFileNames(page: Page): Locator {
   return page.getByTestId(/^kept-save-file-name-\d+$/);
 }
+
+export async function openTheLoadSavePageRememberingSaves(page: Page): Promise<void> {
+  await page.goto('/load-save');
+  await rememberTheSaves(page);
+}
+
+export async function keepASaveAndLeaveItLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await openTheLoadSavePageRememberingSaves(page);
+  await visualizeSave(page, saveFixturePath);
+  await expect(page.getByTestId('overview-identity-title')).toBeVisible();
+}
+
+export async function keepASaveWithNoneLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await openTheLoadSavePageRememberingSaves(page);
+  await visualizeAndComeBackToTheLoadSavePage(page, saveFixturePath);
+  await expect(findTheKeptSaveFileNames(page)).toHaveCount(1);
+  await page.reload();
+  await expect(findTheKeptSaveFileNames(page)).toHaveCount(1);
+}
+
+export async function openTheClearHistoryConfirmation(page: Page): Promise<void> {
+  await page.getByTestId('clear-history').click();
+  await expect(page.getByTestId('clear-history-confirmation')).toBeVisible();
+}
