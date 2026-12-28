@@ -24,14 +24,15 @@ export default function ClearHistoryConfirmation(props: ClearHistoryConfirmation
   const [isStorageStopped, setIsStorageStopped] = createSignal<boolean>(false);
   const [hasRemovalFailed, setHasRemovalFailed] = createSignal<boolean>(false);
 
-  const holdTheDialog = (dialog: HTMLDialogElement) => {
-    confirmation = dialog;
-    props.ref(dialog);
-  };
-
   const forgetTheAnswer = () => {
     setIsStorageStopped(false);
     setHasRemovalFailed(false);
+  };
+
+  const holdTheDialog = (dialog: HTMLDialogElement) => {
+    confirmation = dialog;
+    dialog.addEventListener('close', forgetTheAnswer);
+    props.ref(dialog);
   };
 
   const clearHistory = async (onCleared: () => void) => {
@@ -49,7 +50,7 @@ export default function ClearHistoryConfirmation(props: ClearHistoryConfirmation
   const clearHistoryAndCloseTheSave = () => void clearHistory(loadedSave.unloadSave);
 
   return (
-    <Confirmation ref={holdTheDialog} title={clearHistoryConfirmationTitle} warning={clearHistoryWarning} testId="clear-history" onClose={forgetTheAnswer}>
+    <Confirmation ref={holdTheDialog} title={clearHistoryConfirmationTitle} warning={clearHistoryWarning} testId="clear-history">
       <label class="checkbox-field" data-testid="stop-storing-saves-label">
         <input type="checkbox" data-testid="stop-storing-saves" checked={isStorageStopped()}
                onChange={(event) => setIsStorageStopped(event.currentTarget.checked)}/>
