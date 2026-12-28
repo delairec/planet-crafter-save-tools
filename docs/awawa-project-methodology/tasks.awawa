@@ -1215,7 +1215,8 @@ TASK T146
 
 TASK T151
 	TITLE "Offer on the Load save page to load again a save loaded before"
-	STATUS todo
+	STATUS implemented
+	DELIVERED_BY 321
 	TYPE feat
 	SPEC "while saves are not kept, the Load save page offers a Remember saves button; it opens a"
 		+ "modal warning that the saves kept, player names included, stay in this browser for"
