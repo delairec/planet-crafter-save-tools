@@ -1236,9 +1236,10 @@ TASK T151
 		+ "saves carry the real names of the players, so nothing is kept until the reader asks for"
 		+ "it by a button, never by a modal opening on its own, and a refusal leaves nothing to"
 		+ "record. Loading a kept save again takes the path of a picked file, so no second load"
-		+ "path exists. The storage this task builds is the one T152 needs to survive a reload, and"
-		+ "the one T153 clears and T154 bounds in time"
-		REF @TASK.T152
+		+ "path exists. The storage this task builds is the one T153 clears and T154 bounds in"
+		+ "time. An address entered by hand reloads the application and still drops the loaded save"
+		+ "and a merge result not yet downloaded: that loss is accepted, a storage nobody asked for"
+		+ "being the only way to prevent it"
 		REF @TASK.T153
 		REF @TASK.T154
 		REF @DECISION.SectionControllersReceiveTheValidatedText
@@ -1250,10 +1251,12 @@ TASK T151
 
 TASK T152
 	TITLE "Keep the loaded save and the merge result when an address is entered by hand"
-	STATUS draft
+	STATUS archived
+	ARCHIVED_ON 2026-12-27
 	TYPE fix
-	DESC "asked by the owner in the review of pull request 211 on 2026-09-28: entering an address"
-		+ "in the address bar reloads the application and drops what is held in memory"
+	DESC "archived undelivered on 2026-12-27: the loss is accepted, since preventing it means"
+		+ "storing the loaded save and the merge result in the browser without the consent of the"
+		+ "reader"
 	SPEC "entering the address of a page by hand while a save is loaded opens that page on the same"
 		+ "save, and a merge result not yet downloaded is still offered"
 	AFTER @TASK.T151
@@ -1265,6 +1268,10 @@ TASK T152
 	SOURCE "Owner review of pull request 211: fixed in this pull request if small, a task of wave"
 		+ "10 otherwise; keeping the save across a reload needs a browser storage the pull request"
 		+ "does not have"
+		PR 211
+	SOURCE "Owner ruling of 2026-12-27: the task is dropped; the owner had asked in the review of"
+		+ "pull request 211 that an address entered by hand lose nothing, never that a reload be"
+		+ "survived, and the browser cannot give one without the other"
 		PR 211
 
 TASK T153
@@ -2727,7 +2734,6 @@ TASK T188
 		+ "page, whichever lands second builds on the first"
 		REF @TASK.T151
 		REF @TASK.T153
-		REF @TASK.T152
 	SPEC "the Load save page has the structure of the Merge two saves page: its title is the"
 		+ "section title over the form, a hint beside it, and the form sits in a card with one"
 		+ "visible drop zone and the button that loads the save in the primary pink"
