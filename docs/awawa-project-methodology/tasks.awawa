@@ -1303,7 +1303,8 @@ TASK T152
 
 TASK T153
 	TITLE "Let the reader clear the saves kept in the browser from every page"
-	STATUS todo
+	STATUS implemented
+	DELIVERED_BY 322
 	TYPE feat
 	SPEC "while saves are kept, the left menu shows a Clear history button on every page, under the"
 		+ "save identity when a save is loaded and at the same place in the menu when none is"
