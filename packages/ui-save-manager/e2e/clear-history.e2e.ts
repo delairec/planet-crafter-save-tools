@@ -45,6 +45,12 @@ async function askToClearTheHistoryWithTheBoxChecked(page: Page): Promise<void> 
   await page.getByTestId('stop-storing-saves').check();
 }
 
+async function clearTheHistoryLeavingTheSaveOpen(page: Page): Promise<void> {
+  await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
+  await page.getByTestId('clear-history-and-leave-the-save-open').click();
+  await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
+}
+
 async function expectTheLoadSavePageWithoutTheLoadedSave(page: Page): Promise<void> {
   await expect(page).toHaveURL(/\/load-save$/);
   await expect(page.getByTestId('save-file')).toBeVisible();
@@ -275,9 +281,7 @@ test.describe('Clear history', () => {
 
     test('should leave no kept save on the Load save page', async ({page}) => {
       // Arrange
-      await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
-      await page.getByTestId('clear-history-and-leave-the-save-open').click();
-      await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
+      await clearTheHistoryLeavingTheSaveOpen(page);
 
       // Act
       await openThePageOfTheMenu(page, 'Load another save');
