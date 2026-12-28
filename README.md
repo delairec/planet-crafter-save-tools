@@ -43,7 +43,7 @@
 
 **Your saves stay on your computer.** Everything runs in your browser: the page never sends a save anywhere. It keeps
 none of them either, unless you press "Remember saves": the last five you load then stay in this browser, ready to load
-again, until you remove them.
+again, until you remove them one by one or all at once with "Clear history".
 
 ## Coming next
 

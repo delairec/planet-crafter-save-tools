@@ -131,3 +131,29 @@
 .section-title-aside {
     margin-inline-start: auto;
 }
+
+.confirmation {
+    --confirmation-max-width: 32rem;
+
+    max-width: min(var(--confirmation-max-width), calc(100% - var(--space-xxl)));
+    padding: var(--space-lg);
+    border: var(--border-card);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-card);
+    color: var(--content);
+}
+
+.confirmation::backdrop {
+    background-color: color-mix(in srgb, var(--canvas) 70%, transparent);
+}
+
+.confirmation h4 {
+    margin: 0;
+}
+
+.confirmation-choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-md);
+}

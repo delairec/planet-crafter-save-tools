@@ -1,5 +1,6 @@
 import {Accessor, createContext, createSignal, onSettled} from "solid-js";
 import {type JSX} from "@solidjs/web";
+import {clearKeptSaves} from "~/lib/clearKeptSaves";
 import {type KeptSave, type KeptSaves} from "~/lib/KeptSave";
 import {keepLoadedSave} from "~/lib/keepLoadedSave";
 import {readKeptSaves} from "~/lib/readKeptSaves";
@@ -15,6 +16,7 @@ export interface SavesHistory {
   startKeepingSaves: (loadedSave: KeptSave | null) => void;
   keepLoadedSave: (loadedSave: KeptSave) => void;
   removeKeptSave: (removedSave: KeptSave) => void;
+  clearKeptSaves: (isStorageStopped: boolean) => Promise<void>;
 }
 
 export const KeptSavesContext = createContext<SavesHistory>();
@@ -27,11 +29,15 @@ export function KeptSavesProvider(props: KeptSavesProviderProps) {
   const [storedHistory, setStoredHistory] = createSignal<{keptSaves: KeptSaves} | null>(null);
   const [storageFailureMessage, setStorageFailureMessage] = createSignal<string | null>(null);
 
+  const showTheStoredHistory = async (storageAccess: Promise<KeptSaves>) => {
+    const keptSaves = await storageAccess;
+    setStoredHistory({keptSaves});
+    setStorageFailureMessage(null);
+  };
+
   const showOnceStored = async (storageAccess: Promise<KeptSaves>, failureMessage: string) => {
     try {
-      const keptSaves = await storageAccess;
-      setStoredHistory({keptSaves});
-      setStorageFailureMessage(null);
+      await showTheStoredHistory(storageAccess);
     } catch (error) {
       console.error(error);
       setStorageFailureMessage(failureMessage);
@@ -59,6 +65,9 @@ export function KeptSavesProvider(props: KeptSavesProviderProps) {
     removeKeptSave: (removedSave) => void showOnceStored(
       updateKeptSaves((storedSaves) => removeKeptSave(storedSaves, removedSave)),
       keptSaveNotRemovedMessage
+    ),
+    clearKeptSaves: (isStorageStopped) => showTheStoredHistory(
+      updateKeptSaves((storedSaves) => clearKeptSaves(storedSaves, isStorageStopped))
     )
   };
 

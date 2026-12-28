@@ -11,6 +11,7 @@ import {preventDropOutsideAreas} from "~/lib/preventDropOutsideAreas";
 import {PAGE_PATHS} from "~/lib/pagePaths";
 import {version} from "../package.json";
 import {LoadedSaveProvider} from "~/providers/LoadedSaveProvider.tsx";
+import {HistoryClearingProvider} from "~/providers/HistoryClearingProvider.tsx";
 import {KeptSavesProvider} from "~/providers/KeptSavesProvider.tsx";
 import {MergedSavesProvider} from "~/providers/MergedSavesProvider.tsx";
 import {PowerDisplayFormProvider} from "~/providers/PowerDisplayFormProvider.tsx";
@@ -28,17 +29,19 @@ const Layout: Component<RouteSectionProps> = (props) => {
           <ApplicationTitle class="text-center drop-shadow-engraved">{appName}</ApplicationTitle>
         </header>
       </Show>
-      <div class={["container rounded-lg shell", {"shell-without-menu": !!isHomePage()}]}>
-        <Show when={!isHomePage()}>
-          <SaveManagerMenu/>
-        </Show>
-        <main class="shell-page">
-          <HomeDisclaimer/>
-          <Loading>
-            {props.children}
-          </Loading>
-        </main>
-      </div>
+      <HistoryClearingProvider>
+        <div class={["container rounded-lg shell", {"shell-without-menu": !!isHomePage()}]}>
+          <Show when={!isHomePage()}>
+            <SaveManagerMenu/>
+          </Show>
+          <main class="shell-page">
+            <HomeDisclaimer/>
+            <Loading>
+              {props.children}
+            </Loading>
+          </main>
+        </div>
+      </HistoryClearingProvider>
       <footer class="application-version" data-testid="application-version">
         {resolveVersionLabel(version)}
       </footer>
