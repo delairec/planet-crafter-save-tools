@@ -9,7 +9,7 @@ MILESTONE M7
 MILESTONE M13
 	TITLE "save-manager-history"
 	SUBJECT "keep the saves loaded in the browser, once the reader asks for it"
-	STATUS active
+	STATUS reached
 	DESC "the save manager keeps the saves loaded in the browser once the reader asks for it, lists"
 		+ "them on the Load save page to load them again or remove them, and lets the reader clear"
 		+ "them and bound how long they stay"
