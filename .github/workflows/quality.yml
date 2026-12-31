@@ -19,11 +19,11 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
-      - uses: fallow-rs/fallow@24e8f4ba29795d510fa75364f3ed530817eb8e83 # v3.59.1
+      - uses: fallow-rs/fallow@3378684aca41d3248103fc624ccf29ab9953df48 # v4.0.0
         with:
           command: audit
           format: github-summary
-      - uses: fallow-rs/fallow@24e8f4ba29795d510fa75364f3ed530817eb8e83 # v3.59.1
+      - uses: fallow-rs/fallow@3378684aca41d3248103fc624ccf29ab9953df48 # v4.0.0
         with:
           command: health
           format: github-summary
