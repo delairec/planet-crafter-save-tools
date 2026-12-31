@@ -72,6 +72,15 @@ test.describe('Menu accessibility', () => {
     });
 
     describeTheColorRulesAuditInTheDarkColorScheme(askWhatToClearWithASaveLoaded);
+
+    test('should name the checkbox closing the loaded save by its label', async ({page}) => {
+      // Act
+      await askWhatToClearWithASaveLoaded(page);
+
+      // Assert
+      await expect(page.getByTestId('close-the-loaded-save')).toHaveRole('checkbox');
+      await expect(page.getByTestId('close-the-loaded-save')).toHaveAccessibleName('Close the loaded save');
+    });
   });
 
   test.describe('When the Clear history confirmation is open with no save loaded', () => {

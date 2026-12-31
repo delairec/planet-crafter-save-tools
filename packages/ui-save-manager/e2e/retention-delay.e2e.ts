@@ -272,7 +272,7 @@ test.describe('Retention delay of the kept saves', () => {
       // Arrange
       await keepTheBaselineSaveForThirtyDays(page);
       await openTheClearHistoryConfirmation(page);
-      await page.getByTestId('clear-history-and-leave-the-save-open').click();
+      await page.getByTestId('confirm-clear-history').click();
       await expect(page.getByTestId('kept-saves-empty')).toBeVisible();
       await keepTheBaselineSave(page);
       await page.clock.setFixedTime(eightDaysLater);

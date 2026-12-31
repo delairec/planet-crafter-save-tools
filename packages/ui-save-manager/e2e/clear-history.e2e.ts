@@ -40,14 +40,14 @@ async function expectRememberSavesInPlaceOfClearHistory(page: Page): Promise<voi
   await expect(page.getByTestId('kept-saves-clear-history')).toBeHidden();
 }
 
-async function askToClearTheHistoryWithTheBoxChecked(page: Page): Promise<void> {
+async function askToClearTheHistoryAndStopTheStorage(page: Page): Promise<void> {
   await openTheClearHistoryConfirmationWithNoneLoaded(page, baselineSaveFixturePath);
   await page.getByTestId('stop-storing-saves').check();
 }
 
 async function clearTheHistoryLeavingTheSaveOpen(page: Page): Promise<void> {
   await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
-  await page.getByTestId('clear-history-and-leave-the-save-open').click();
+  await page.getByTestId('confirm-clear-history').click();
   await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
 }
 
@@ -143,10 +143,9 @@ test.describe('Clear history', () => {
       await expect(page.getByTestId('clear-history-warning')).toHaveText(clearHistoryWarning);
       await expect(page.getByTestId('stop-storing-saves-label')).toHaveText('Stop storing saves in this browser');
       await expect(page.getByTestId('stop-storing-saves')).not.toBeChecked();
-      await expect(page.getByTestId('confirm-clear-history')).toHaveText('Confirm');
+      await expect(page.getByTestId('confirm-clear-history')).toHaveText('Clear');
       await expect(page.getByTestId('cancel-clear-history')).toHaveText('Cancel');
-      await expect(page.getByTestId('clear-history-and-close-the-save')).toBeHidden();
-      await expect(page.getByTestId('clear-history-and-leave-the-save-open')).toBeHidden();
+      await expect(page.getByTestId('close-the-loaded-save-label')).toBeHidden();
     });
   });
 
@@ -165,7 +164,7 @@ test.describe('Clear history', () => {
   });
 
   test.describe('When it is pressed with a save loaded', () => {
-    test('should ask whether to close the loaded save, to leave it open or to cancel', async ({page}) => {
+    test('should offer to close the loaded save, then to stop storing saves', async ({page}) => {
       // Arrange
       await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
 
@@ -173,19 +172,24 @@ test.describe('Clear history', () => {
       await page.getByTestId('clear-history').click();
 
       // Assert
-      await expect(page.getByTestId('clear-history-and-close-the-save')).toHaveText('Clear and close the loaded save');
-      await expect(page.getByTestId('clear-history-and-leave-the-save-open')).toHaveText('Clear and leave the loaded save open');
+      await expect(page.getByTestId('clear-history-confirmation').locator('label')).toHaveText([
+        'Close the loaded save',
+        'Stop storing saves in this browser'
+      ]);
+      await expect(page.getByTestId('close-the-loaded-save')).not.toBeChecked();
+      await expect(page.getByTestId('stop-storing-saves')).not.toBeChecked();
+      await expect(page.getByTestId('confirm-clear-history')).toHaveText('Clear');
       await expect(page.getByTestId('cancel-clear-history')).toHaveText('Cancel');
-      await expect(page.getByTestId('confirm-clear-history')).toBeHidden();
     });
   });
 
-  test.describe('When the confirmation is cancelled with its box checked', () => {
+  test.describe('When the confirmation is cancelled with its boxes checked', () => {
     test('should close it and leave the kept saves and the loaded save as they are', async ({page}) => {
       // Arrange
       await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
       await openThePageOfTheMenu(page, 'Load another save');
       await openTheClearHistoryConfirmation(page);
+      await page.getByTestId('close-the-loaded-save').check();
       await page.getByTestId('stop-storing-saves').check();
 
       // Act
@@ -197,15 +201,18 @@ test.describe('Clear history', () => {
       await expect(page.getByTestId('save-identity-file-name')).toHaveText('baseline_valid.json');
     });
 
-    test('should ask anew with the box unchecked', async ({page}) => {
+    test('should ask anew with the boxes unchecked', async ({page}) => {
       // Arrange
-      await askToClearTheHistoryWithTheBoxChecked(page);
+      await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
+      await page.getByTestId('close-the-loaded-save').check();
+      await page.getByTestId('stop-storing-saves').check();
       await page.getByTestId('cancel-clear-history').click();
 
       // Act
       await openTheClearHistoryConfirmation(page);
 
       // Assert
+      await expect(page.getByTestId('close-the-loaded-save')).not.toBeChecked();
       await expect(page.getByTestId('stop-storing-saves')).not.toBeChecked();
     });
   });
@@ -239,9 +246,10 @@ test.describe('Clear history', () => {
         await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
         await openThePageOfTheMenu(page, pageName);
         await openTheClearHistoryConfirmation(page);
+        await page.getByTestId('close-the-loaded-save').check();
 
         // Act
-        await page.getByTestId('clear-history-and-close-the-save').click();
+        await page.getByTestId('confirm-clear-history').click();
 
         // Assert
         await expectTheLoadSavePageWithoutTheLoadedSave(page);
@@ -256,9 +264,10 @@ test.describe('Clear history', () => {
       await page.getByTestId('more-players').click();
       await expect(page.getByTestId('players-count')).toBeVisible();
       await openTheClearHistoryConfirmation(page);
+      await page.getByTestId('close-the-loaded-save').check();
 
       // Act
-      await page.getByTestId('clear-history-and-close-the-save').click();
+      await page.getByTestId('confirm-clear-history').click();
 
       // Assert
       await expectTheLoadSavePageWithoutTheLoadedSave(page);
@@ -271,7 +280,7 @@ test.describe('Clear history', () => {
       await openTheClearHistoryConfirmationWithASaveLoaded(page, baselineSaveFixturePath);
 
       // Act
-      await page.getByTestId('clear-history-and-leave-the-save-open').click();
+      await page.getByTestId('confirm-clear-history').click();
 
       // Assert
       await expect(page.getByTestId('clear-history-confirmation')).toBeHidden();
@@ -291,10 +300,10 @@ test.describe('Clear history', () => {
     });
   });
 
-  test.describe('When the history is cleared with the box checked', () => {
+  test.describe('When the history is cleared with the storage box checked', () => {
     test('should withdraw both Clear history buttons and offer Remember saves again', async ({page}) => {
       // Arrange
-      await askToClearTheHistoryWithTheBoxChecked(page);
+      await askToClearTheHistoryAndStopTheStorage(page);
 
       // Act
       await page.getByTestId('confirm-clear-history').click();
@@ -306,7 +315,7 @@ test.describe('Clear history', () => {
 
     test('should no longer keep the saves loaded next', async ({page}) => {
       // Arrange
-      await askToClearTheHistoryWithTheBoxChecked(page);
+      await askToClearTheHistoryAndStopTheStorage(page);
       await page.getByTestId('confirm-clear-history').click();
       await expect(page.getByTestId('remember-saves')).toBeVisible();
       await visualizeAndComeBackToTheLoadSavePage(page, otherPlayerSaveFixturePath);
@@ -319,7 +328,7 @@ test.describe('Clear history', () => {
     });
   });
 
-  test.describe('When the history is cleared with the box unchecked', () => {
+  test.describe('When the history is cleared with the storage box unchecked', () => {
     test('should keep the saves loaded next', async ({page}) => {
       // Arrange
       await openTheClearHistoryConfirmationWithNoneLoaded(page, baselineSaveFixturePath);
@@ -340,9 +349,10 @@ test.describe('Clear history', () => {
       await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
       await refuseEveryStorageWriteOfTheOpenPage(page);
       await openTheClearHistoryConfirmation(page);
+      await page.getByTestId('close-the-loaded-save').check();
 
       // Act
-      await page.getByTestId('clear-history-and-close-the-save').click();
+      await page.getByTestId('confirm-clear-history').click();
 
       // Assert
       await expect(page.getByTestId('clear-history-failure-message')).toHaveText('The saves could not be removed from this browser.');
