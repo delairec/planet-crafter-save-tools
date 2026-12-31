@@ -27,7 +27,7 @@ export default function KeptSavesList(props: KeptSavesListProps) {
   return (
     <Card title={keptSavesTitle} testId="kept-saves">
       <Show when={props.keptSaves.length > 0} fallback={<p class="text-color-muted" data-testid="kept-saves-empty">{noKeptSaveMessage}</p>}>
-        <ul class="saves-list">
+        <ul class="saves-list kept-saves-list">
           <For each={props.keptSaves}>
             {(keptSave, index) => (
               <li class="saves-list-item">

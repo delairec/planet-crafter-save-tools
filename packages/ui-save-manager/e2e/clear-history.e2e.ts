@@ -172,7 +172,7 @@ test.describe('Clear history', () => {
       await page.getByTestId('clear-history').click();
 
       // Assert
-      await expect(page.getByTestId('clear-history-confirmation').locator('label')).toHaveText([
+      await expect(page.getByTestId(/^(?:close-the-loaded-save|stop-storing-saves)-label$/)).toHaveText([
         'Close the loaded save',
         'Stop storing saves in this browser'
       ]);

@@ -151,6 +151,14 @@
     margin: 0;
 }
 
+.confirmation-options {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-block-end: var(--space-lg);
+}
+
 .confirmation-choices {
     display: flex;
     flex-wrap: wrap;

@@ -13,6 +13,21 @@
 }
 
 @media (min-width: 769px) {
+    .kept-saves-list {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+    }
+
+    .kept-saves-list .saves-list-item {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+    }
+
+    .kept-saves-list .kept-save-file-name {
+        justify-self: start;
+    }
+
     .kept-save-actions .tooltip {
         right: 0;
         left: auto;

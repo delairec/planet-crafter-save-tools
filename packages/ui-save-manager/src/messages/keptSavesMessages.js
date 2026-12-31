@@ -15,9 +15,9 @@ export const expiredSaveNotRemovedMessage = 'A save kept past its delay could no
 export const clearHistoryButtonLabel = 'Clear history';
 export const clearHistoryConfirmationTitle = 'Clear the saves kept in this browser?';
 export const clearHistoryWarning = 'Every save kept in this browser will be removed. The save files on this computer are left untouched.';
+export const closeTheLoadedSaveLabel = 'Close the loaded save';
 export const stopStoringSavesLabel = 'Stop storing saves in this browser';
-export const clearHistoryAndCloseTheSaveButtonLabel = 'Clear and close the loaded save';
-export const clearHistoryAndLeaveTheSaveOpenButtonLabel = 'Clear and leave the loaded save open';
+export const confirmClearHistoryButtonLabel = 'Clear';
 export const keptSavesNotRemovedMessage = 'The saves could not be removed from this browser.';
 
 /** @param {number} delayInDays */
