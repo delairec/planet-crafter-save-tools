@@ -4,11 +4,10 @@ import {useKeptSaves} from '~/hooks/useKeptSaves';
 import {useLoadedSave} from '~/hooks/useLoadedSave.ts';
 import {
   cancelButtonLabel,
-  clearHistoryAndCloseTheSaveButtonLabel,
-  clearHistoryAndLeaveTheSaveOpenButtonLabel,
   clearHistoryConfirmationTitle,
   clearHistoryWarning,
-  confirmButtonLabel,
+  closeTheLoadedSaveLabel,
+  confirmClearHistoryButtonLabel,
   keptSavesNotRemovedMessage,
   stopStoringSavesLabel
 } from '~/messages/keptSavesMessages';
@@ -21,10 +20,12 @@ export default function ClearHistoryConfirmation(props: ClearHistoryConfirmation
   let confirmation!: HTMLDialogElement;
   const savesHistory = useKeptSaves();
   const loadedSave = useLoadedSave();
+  const [isLoadedSaveToClose, setIsLoadedSaveToClose] = createSignal<boolean>(false);
   const [isStorageStopped, setIsStorageStopped] = createSignal<boolean>(false);
   const [hasRemovalFailed, setHasRemovalFailed] = createSignal<boolean>(false);
 
   const forgetTheAnswer = () => {
+    setIsLoadedSaveToClose(false);
     setIsStorageStopped(false);
     setHasRemovalFailed(false);
   };
@@ -35,10 +36,12 @@ export default function ClearHistoryConfirmation(props: ClearHistoryConfirmation
     props.ref(dialog);
   };
 
-  const clearHistory = async (onCleared: () => void) => {
+  const clearHistory = async () => {
     try {
       await savesHistory.clearKeptSaves(isStorageStopped());
-      onCleared();
+      if (isLoadedSaveToClose()) {
+        loadedSave.unloadSave();
+      }
       confirmation.close();
     } catch (error) {
       console.error(error);
@@ -46,26 +49,25 @@ export default function ClearHistoryConfirmation(props: ClearHistoryConfirmation
     }
   };
 
-  const clearHistoryAlone = () => void clearHistory(() => {});
-  const clearHistoryAndCloseTheSave = () => void clearHistory(loadedSave.unloadSave);
-
   return (
     <Confirmation ref={holdTheDialog} title={clearHistoryConfirmationTitle} warning={clearHistoryWarning} testId="clear-history">
-      <label class="checkbox-field" data-testid="stop-storing-saves-label">
-        <input type="checkbox" data-testid="stop-storing-saves" checked={isStorageStopped()}
-               onChange={(event) => setIsStorageStopped(event.currentTarget.checked)}/>
-        {stopStoringSavesLabel}
-      </label>
+      <div class="confirmation-options">
+        <Show when={loadedSave.isSaveLoaded()}>
+          <label class="checkbox-field" data-testid="close-the-loaded-save-label">
+            <input type="checkbox" data-testid="close-the-loaded-save" checked={isLoadedSaveToClose()}
+                   onChange={(event) => setIsLoadedSaveToClose(event.currentTarget.checked)}/>
+            {closeTheLoadedSaveLabel}
+          </label>
+        </Show>
+        <label class="checkbox-field" data-testid="stop-storing-saves-label">
+          <input type="checkbox" data-testid="stop-storing-saves" checked={isStorageStopped()}
+                 onChange={(event) => setIsStorageStopped(event.currentTarget.checked)}/>
+          {stopStoringSavesLabel}
+        </label>
+      </div>
       <div class="confirmation-choices">
         <button type="button" autofocus data-testid="cancel-clear-history" onClick={() => confirmation.close()}>{cancelButtonLabel}</button>
-        <Show when={loadedSave.isSaveLoaded()} fallback={
-          <button type="button" class="button-neon-pink" data-testid="confirm-clear-history" onClick={clearHistoryAlone}>{confirmButtonLabel}</button>
-        }>
-          <button type="button" class="button-neon-pink" data-testid="clear-history-and-leave-the-save-open"
-                  onClick={clearHistoryAlone}>{clearHistoryAndLeaveTheSaveOpenButtonLabel}</button>
-          <button type="button" class="button-neon-pink" data-testid="clear-history-and-close-the-save"
-                  onClick={clearHistoryAndCloseTheSave}>{clearHistoryAndCloseTheSaveButtonLabel}</button>
-        </Show>
+        <button type="button" class="button-neon-pink" data-testid="confirm-clear-history" onClick={clearHistory}>{confirmClearHistoryButtonLabel}</button>
       </div>
       <Show when={hasRemovalFailed()}>
         <p class="text-color-danger" data-testid="clear-history-failure-message">{keptSavesNotRemovedMessage}</p>
