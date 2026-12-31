@@ -1,14 +1,11 @@
-import {createSignal, onCleanup, onSettled, Show} from 'solid-js';
-import {loadAndValidateSaveFileController} from 'core-mapping/validation/composition/compositionRoot';
-import {SaveValidationMessageViewModel} from 'core-mapping/save/presentation/viewModels/SaveValidationMessageViewModel';
-import Spinner from '~/components/structure/Spinner';
+import {createSignal, onSettled, Show} from 'solid-js';
+import SaveLoadProgress from '~/components/SaveLoadProgress';
 import DropZone from '~/components/structure/DropZone';
 import SaveFileField from '~/components/structure/SaveFileField';
 import SectionTitle from '~/components/structure/SectionTitle';
+import {type SaveLoadHandlers, useSaveLoad} from '~/hooks/useSaveLoad';
 import {selectFileInInput} from '~/lib/selectFileInInput';
-import {yieldToPaint} from '~/lib/yieldToPaint';
 import {
-  displayRouteCallFailedMessage,
   displayRouteDisplayTitle,
   displayRouteFileInputLabel,
   displayRouteHint,
@@ -17,26 +14,8 @@ import {
 } from '~/messages/displayRouteMessages';
 import {saveDropHint, tooManyFilesForOneSaveMessage} from '~/messages/dropZoneMessages';
 
-export interface LoadSaveResult {
-  fileName: string;
-  fileSize: number;
-  content: string;
-  isValid: boolean;
-  errors: SaveValidationMessageViewModel[];
-  warnings: SaveValidationMessageViewModel[];
-}
-
-interface LoadSaveSectionProps {
-  onLoadStarted: () => void;
-  onLoadResult: (result: LoadSaveResult) => void;
-}
-
-export default function LoadSaveSection(props: LoadSaveSectionProps) {
+export default function LoadSaveSection(props: SaveLoadHandlers) {
   let fileInputElement!: HTMLInputElement;
-  let isDisposed = false;
-  onCleanup(() => {
-    isDisposed = true;
-  });
 
   const [isReady, setIsReady] = createSignal<boolean>(false);
   onSettled(() => {
@@ -44,12 +23,10 @@ export default function LoadSaveSection(props: LoadSaveSectionProps) {
   });
 
   const [file, setFile] = createSignal<File | null>(null);
-  const [isLoading, setIsLoading] = createSignal<boolean>(false);
-  const [hasLoadCallFailed, setHasLoadCallFailed] = createSignal<boolean>(false);
+  const saveLoad = useSaveLoad(props);
 
   const handleFileChange = (event: Event & {currentTarget: HTMLInputElement}) => {
-    setHasLoadCallFailed(false);
-    props.onLoadStarted();
+    saveLoad.clearLastLoad();
     setFile(event.currentTarget.files?.[0] ?? null);
   };
 
@@ -59,31 +36,7 @@ export default function LoadSaveSection(props: LoadSaveSectionProps) {
       return;
     }
 
-    setHasLoadCallFailed(false);
-    props.onLoadStarted();
-    setIsLoading(true);
-    try {
-      await yieldToPaint();
-
-      const content = await selectedFile.text();
-      const viewModel = await loadAndValidateSaveFileController.loadAndValidateSaveFile(selectedFile.name, content);
-
-      if (!isDisposed) {
-        props.onLoadResult({
-          fileName: selectedFile.name,
-          fileSize: selectedFile.size,
-          content,
-          isValid: viewModel.status === 'valid',
-          errors: viewModel.errors,
-          warnings: viewModel.warnings
-        });
-      }
-    } catch (error) {
-      console.error(error);
-      setHasLoadCallFailed(true);
-    } finally {
-      setIsLoading(false);
-    }
+    await saveLoad.loadSave({fileName: selectedFile.name, fileSize: selectedFile.size, readContent: () => selectedFile.text()});
   };
 
   return (
@@ -99,14 +52,9 @@ export default function LoadSaveSection(props: LoadSaveSectionProps) {
           </DropZone>
           <div class="save-form-actions">
             <button class="button-neon-pink save-form-submit" data-testid="visualize" onClick={handleVisualize}
-                    disabled={!file() || isLoading()}>{displayRouteSubmitButtonLabel}</button>
+                    disabled={!file() || saveLoad.isLoading()}>{displayRouteSubmitButtonLabel}</button>
           </div>
-          <Show when={isLoading()}>
-            <Spinner testId="display-busy-indicator"/>
-          </Show>
-          <Show when={hasLoadCallFailed()}>
-            <p class="text-color-danger" data-testid="display-failure-message">{displayRouteCallFailedMessage}</p>
-          </Show>
+          <SaveLoadProgress saveLoad={saveLoad} testId="display"/>
         </div>
       </Show>
     </>

@@ -3,7 +3,15 @@ import {measureTheHorizontalScrollOfThePage} from './helpers/measureTheHorizonta
 import {reachWithTheTabKey} from './helpers/reachWithTheTabKey';
 import {triggerSaveFileMerge} from './helpers/triggerSaveFileMerge';
 import {expect, test} from './scenarioTest';
-import {locateTheFixture, openThePageOfTheMenu, visualizeTheSave} from './scenarioSteps';
+import {
+  findTheKeptSaveFileNames,
+  keepASaveAndLeaveItLoaded,
+  locateTheFixture,
+  openTheClearHistoryConfirmation,
+  openThePageOfTheMenu,
+  rememberTheSaves,
+  visualizeTheSave
+} from './scenarioSteps';
 
 const baselineSaveFixturePath = locateTheFixture('baseline_valid.json');
 const otherPlayerSaveFixturePath = locateTheFixture('other-player_valid.json');
@@ -57,6 +65,70 @@ test.describe('Save manager at phone width', () => {
       // Assert
       await expect(page.getByTestId('save-file')).toBeVisible();
       expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+    });
+  });
+
+  test.describe('When the Remember saves button is pressed on a screen 360 pixels wide', () => {
+    test('should fit the warning to the screen without a horizontal scroll', async ({page}) => {
+      // Arrange
+      await page.goto('/load-save');
+
+      // Act
+      await page.getByTestId('remember-saves').click();
+
+      // Assert
+      await expect(page.getByTestId('remember-saves-warning')).toBeVisible();
+      const confirmation = (await page.getByTestId('remember-saves-confirmation').boundingBox())!;
+      expect(confirmation.x).toBeGreaterThanOrEqual(wholeScreen.x);
+      expect(confirmation.x + confirmation.width).toBeLessThanOrEqual(wholeScreen.width);
+      expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+    });
+  });
+
+  test.describe('When a kept save is listed on a screen 360 pixels wide', () => {
+    test('should fit the list to the screen without a horizontal scroll', async ({page}) => {
+      // Arrange
+      await visualizeTheSave(page, otherPlayerSaveFixturePath);
+      await openThePageOfThePhoneMenu(page, 'Load another save');
+
+      // Act
+      await rememberTheSaves(page);
+
+      // Assert
+      await expect(findTheKeptSaveFileNames(page)).toHaveText(['other-player_valid.json']);
+      expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+    });
+  });
+
+  test.describe('When a save is loaded while saves are kept on a screen 360 pixels wide', () => {
+    test('should fold the Clear history button with the pages of the menu', async ({page}) => {
+      // Arrange
+      await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
+      await expect(page.getByTestId('clear-history')).toBeHidden();
+
+      // Act
+      await page.getByTestId('menu-button').click();
+
+      // Assert
+      await expect(page.getByTestId('clear-history')).toBeVisible();
+    });
+  });
+
+  test.describe('When Clear history is pressed in the open menu on a screen 360 pixels wide', () => {
+    test('should close the menu and fit the confirmation to the screen without a horizontal scroll', async ({page}) => {
+      // Arrange
+      await keepASaveAndLeaveItLoaded(page, baselineSaveFixturePath);
+      await page.getByTestId('menu-button').click();
+
+      // Act
+      await openTheClearHistoryConfirmation(page);
+
+      // Assert
+      const confirmation = (await page.getByTestId('clear-history-confirmation').boundingBox())!;
+      expect(confirmation.x).toBeGreaterThanOrEqual(wholeScreen.x);
+      expect(confirmation.x + confirmation.width).toBeLessThanOrEqual(wholeScreen.width);
+      expect(await measureTheHorizontalScrollOfThePage(page)).toBe(noHorizontalScroll);
+      await expect(page.getByTestId('overview-page-link')).toBeHidden();
     });
   });
 

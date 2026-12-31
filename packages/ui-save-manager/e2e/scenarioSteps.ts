@@ -1,5 +1,5 @@
 import {join} from 'node:path';
-import {type Locator, type Page} from '@playwright/test';
+import {expect, type Locator, type Page} from '@playwright/test';
 import {triggerSaveFileMerge} from './helpers/triggerSaveFileMerge';
 import {visualizeSave} from './helpers/visualizeSave';
 
@@ -46,4 +46,65 @@ export async function openThePageOfTheMenu(page: Page, pageName: string): Promis
 
 export function findTheBreadcrumbSteps(page: Page): Locator {
   return page.getByTestId(/^current-page-(?:group|name|subject)$/);
+}
+
+export async function openTheRememberSavesWarning(page: Page): Promise<void> {
+  await page.goto('/load-save');
+  await page.getByTestId('remember-saves').click();
+  await expect(page.getByTestId('remember-saves-confirmation')).toBeVisible();
+}
+
+export async function rememberTheSaves(page: Page): Promise<void> {
+  await page.getByTestId('remember-saves').click();
+  await page.getByTestId('confirm-remember-saves').click();
+  await expect(page.getByTestId('kept-saves-title')).toBeVisible();
+}
+
+export async function visualizeAndComeBackToTheLoadSavePage(page: Page, saveFixturePath: string): Promise<void> {
+  await visualizeSave(page, saveFixturePath);
+  await expect(page.getByTestId('overview-identity-title')).toBeVisible();
+  await openThePageOfTheMenu(page, 'Load another save');
+}
+
+export function findTheKeptSaveFileNames(page: Page): Locator {
+  return page.getByTestId(/^kept-save-file-name-\d+$/);
+}
+
+export async function openTheLoadSavePageRememberingSaves(page: Page): Promise<void> {
+  await page.goto('/load-save');
+  await rememberTheSaves(page);
+}
+
+export async function keepASaveAndLeaveItLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await openTheLoadSavePageRememberingSaves(page);
+  await visualizeSave(page, saveFixturePath);
+  await expect(page.getByTestId('overview-identity-title')).toBeVisible();
+}
+
+export async function keepASaveWithNoneLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await openTheLoadSavePageRememberingSaves(page);
+  await visualizeAndComeBackToTheLoadSavePage(page, saveFixturePath);
+  await expect(findTheKeptSaveFileNames(page)).toHaveCount(1);
+  await page.reload();
+  await expect(findTheKeptSaveFileNames(page)).toHaveCount(1);
+}
+
+export async function openTheClearHistoryConfirmation(page: Page): Promise<void> {
+  await page.getByTestId('clear-history').click();
+  await expect(page.getByTestId('clear-history-confirmation')).toBeVisible();
+}
+
+export async function openTheClearHistoryConfirmationWithASaveLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await keepASaveAndLeaveItLoaded(page, saveFixturePath);
+  await openTheClearHistoryConfirmation(page);
+}
+
+export async function openTheClearHistoryConfirmationWithNoneLoaded(page: Page, saveFixturePath: string): Promise<void> {
+  await keepASaveWithNoneLoaded(page, saveFixturePath);
+  await openTheClearHistoryConfirmation(page);
+}
+
+export async function expectSavesNotToBeKept(page: Page): Promise<void> {
+  await expect(page.getByTestId('remember-saves')).toBeVisible();
+  await expect(page.getByTestId('kept-saves-title')).toBeHidden();
 }

@@ -384,6 +384,13 @@ export const TOKEN_PAIRS: TokenPair[] = [
     background: 'canvas'
   },
   {
+    description: 'the text of a confirmation, on its dialog',
+    file: 'packages/ui-save-manager/src/styles/components.css',
+    selector: '.confirmation',
+    foreground: 'content',
+    background: 'surface-card'
+  },
+  {
     description: 'the hint beside a section title, on the page background',
     file: 'packages/ui-save-manager/src/styles/components.css',
     selector: '.section-title-hint',

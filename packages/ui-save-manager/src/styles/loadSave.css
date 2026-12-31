@@ -1,0 +1,41 @@
+.kept-saves-section {
+    margin-block: var(--space-lg);
+}
+
+.kept-save-file-name {
+    overflow-wrap: anywhere;
+}
+
+.kept-save-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+@media (min-width: 769px) {
+    .kept-save-actions .tooltip {
+        right: 0;
+        left: auto;
+    }
+}
+
+.kept-saves-clear-history {
+    display: flex;
+    margin-block-start: var(--space-md);
+    margin-inline-start: auto;
+}
+
+.retention-delays {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.retention-delay {
+    margin-inline-end: var(--space-lg);
+}
+
+.retention-delay input {
+    margin: 0 var(--space-sm) 0 0;
+}
